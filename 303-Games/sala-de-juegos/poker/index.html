@@ -77,9 +77,16 @@
     </div>
     <div class="feedback" id="feedback" aria-live="polite" hidden></div>
     <div class="range-panel" id="range-panel" hidden>
-      <div class="range-heading"><h2>Tabla de referencia · 13×13</h2><span id="range-label"></span></div>
+      <div class="range-heading"><h2 id="range-title">Tabla de referencia · 13×13</h2><span id="range-label"></span></div>
+      <div class="range-views" id="range-views" role="group" aria-label="Vista de la tabla" hidden>
+        <button type="button" class="range-view active" data-view="equity" aria-pressed="true">Tu equity por mano</button>
+        <button type="button" class="range-view" data-view="villain" aria-pressed="false">Rango estimado del rival</button>
+      </div>
       <div class="range-grid" id="range-grid"></div>
-      <p class="range-legend"><span class="legend-call">Call</span><span class="legend-raise">Subida</span><span class="legend-fold">Fold</span><span class="legend-hero">Tu mano</span></p>
+      <p class="range-legend" id="range-legend"><span class="legend-call">Call</span><span class="legend-raise">Subida</span><span class="legend-fold">Fold</span><span class="legend-hero">Tu mano</span></p>
+      <p class="range-legend equity-legend" id="equity-legend" hidden><span class="eq-l5">≥ 80 %</span><span class="eq-l4">60-80</span><span class="eq-l3">45-60</span><span class="eq-l2">30-45</span><span class="eq-l1">15-30</span><span class="eq-l0">&lt; 15 %</span><span class="legend-hero">Tu mano</span></p>
+      <p class="range-legend villain-legend" id="villain-legend" hidden><span class="vr-l3">Mucho peso</span><span class="vr-l2">Medio</span><span class="vr-l1">Poco</span><span class="legend-fold">Fuera del rango</span></p>
+      <div class="range-note" id="range-note" hidden></div>
     </div>
     <div class="hand-summary" id="hand-summary" hidden></div>
     </div>
@@ -120,6 +127,7 @@
           <option value="rfi">Apertura (con tamaño)</option>
           <option value="3bet" selected>3-bet: decisión y tamaño</option>
           <option value="def">Defensa contra 3-bet</option>
+          <option value="mw">Multibote: squeeze u overcall (aprox.)</option>
           <option value="leaks">Repasar mis fugas</option>
           <option value="pushfold">Push/fold (torneo)</option>
         </select>
@@ -230,6 +238,7 @@
       <li>Los rivales tienen perfil: por defecto, mixto (2 GTO aprox., 1 Roca, 1 Station y 1 Maníaco). Tu nota sigue midiéndose contra la referencia, y el «Por qué» te dice cómo aprovechar a cada uno.</li>
       <li>En Entrenamiento recibes decisiones del spot elegido, sin jugar toda la mano.</li>
       <li>La puntuación preflop compara tu acción con tablas calibradas con una referencia de solver (las frecuencias globales coinciden; mano a mano es aproximado). En manos frontera, con estrategia mixta, las dos opciones puntúan.</li>
+      <li><strong>Tablas derivadas (aproximadas):</strong> multibote (squeeze u overcall tras apertura y call), cold 4-bet, contra 4-bet y contra 5-bet no tienen referencia publicada fiable. Se derivan de las tablas de referencia con reglas fijas: en multibote las manos de valor hacen más squeeze (tamaño: 3-bet normal + una apertura por cada call), los faroles bajan y el overcall se queda sobre todo con parejas y suited (la BB, que cierra la acción, paga más); contra un 5-bet all-in se paga si la equity contra su rango supera el precio (≈ 39 %). La nota se marca como aproximada. Los botes con limp siguen sin evaluar.</li>
       <li>Postflop se estima equity por Monte Carlo y se compara con las pot odds; este cálculo no es GTO.</li>
       <li>Cada subida preflop se puntúa por la acción y por el tamaño: nota = acción × factor del tamaño.</li>
       <li>Los bots usan las mismas tablas preflop, continúan con menos manos contra subidas grandes y postflop juegan contra tu rango, nunca contra tus cartas.</li>

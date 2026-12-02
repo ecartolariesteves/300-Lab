@@ -104,10 +104,37 @@
     }
     return (wins+ties/2)/iterations;
   }
+  /* Equity de cada una de las 169 manos contra un rango en un board (para la tabla de equity postflop).
+     Para cada mano se reparten las simulaciones entre sus combinaciones posibles (sin cartas del board).
+     Devuelve { "AKs": 0.62, … }; las manos sin combinaciones posibles no aparecen. */
+  function classEquities(villainRange, board=[], iterationsPerHand=120, seed=777) {
+    const out={}, dead=new Set(board), R='AKQJT98765432', S=SUITS;
+    for(let i=0;i<13;i++)for(let j=0;j<13;j++){
+      const name=i===j?R[i]+R[j]:i<j?R[i]+R[j]+'s':R[j]+R[i]+'o';
+      const hi=R[Math.min(i,j)], lo=R[Math.max(i,j)], combos=[];
+      for(let a=0;a<4;a++)for(let b=0;b<4;b++){
+        if(i===j&&b<=a)continue;
+        if(i<j&&a!==b)continue;
+        if(i>j&&a===b)continue;
+        const c=[hi+S[a],lo+S[b]];
+        if(!dead.has(c[0])&&!dead.has(c[1]))combos.push(c);
+      }
+      if(!combos.length)continue;
+      const per=Math.max(8,Math.ceil(iterationsPerHand/combos.length));
+      let sum=0,n=0;
+      combos.forEach((c,k)=>{
+        const pool=villainRange.filter(x=>x.cards[0]!==c[0]&&x.cards[0]!==c[1]&&x.cards[1]!==c[0]&&x.cards[1]!==c[1]);
+        if(!pool.length)return;
+        sum+=equity(c,pool,board,per,seed+i*131+j*17+k)*per;n+=per;
+      });
+      if(n)out[name]=sum/n;
+    }
+    return out;
+  }
   function deal(seed) {
     const random=seed==null?Math.random:rng(seed);
     const deck=shuffle(makeDeck(),random);
     return {deck,hands:Array.from({length:6},(_,i)=>deck.slice(i*2,i*2+2)),board:deck.slice(12,17)};
   }
-  return {RANKS,SUITS,makeDeck,shuffle,rng,rank,evaluate7,compare,combinations,handClass,expandChart,equity,deal};
+  return {RANKS,SUITS,makeDeck,shuffle,rng,rank,evaluate7,compare,combinations,handClass,expandChart,equity,classEquities,deal};
 });

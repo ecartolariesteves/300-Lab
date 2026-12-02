@@ -31,4 +31,17 @@ const threePairs=E.evaluate7(['Kh','Kd','Qs','Qc','Jh','Jd','2c']);
 assert(threePairs.category===2&&threePairs.kickers.join()==='13,12,11','Con tres parejas el kicker debe ser la tercera pareja');
 const beatsKicker=E.compare(E.evaluate7(['Kh','Kd','Qs','Qc','Jh','Jd','2c']),E.evaluate7(['Kh','Kd','Qs','Qc','Th','3d','2c']));
 assert(beatsKicker>0,'K-Q con kicker J debe ganar a K-Q con kicker T');
-console.log('✔ Motor validado: categorías, wheel, kickers, empates y equity Monte Carlo');
+// Equity de las 169 manos contra un rango en un board (tabla de equity postflop)
+const board=['7s','2d','9h'];
+const villain=E.expandChart({AA:{raise:1},KK:{raise:1},AKs:{raise:1}},board);
+const q=E.classEquities(villain,board,160,3);
+assert(Object.keys(q).length===169,'deben salir las 169 manos (ninguna está bloqueada del todo con 3 cartas distintas)');
+assert(q.AA>0.8,'AA contra KK/AKs/AA debe ser favorita: '+q.AA);
+assert(q.QQ>0.15&&q.QQ<0.4,'QQ gana a AKs pero pierde contra AA y KK: '+q.QQ);
+assert(q['72o']>0.65,'dobles parejas en 7-2-9: '+q['72o']);
+assert(q['22']>0.85,'trío de doses: '+q['22']);
+// Con un board de río completo una mano sin combinaciones posibles no aparece
+const river=['As','Ah','Ad','Kc','Kd'];
+const qr=E.classEquities(E.expandChart({QQ:{raise:1}},river),river,40,1);
+assert(qr.AA===undefined&&qr.AKs===undefined&&qr.AKo!==undefined,'AA y AKs son imposibles con tres Ases y dos Reyes en la mesa (AKo sí: el As que queda con un Rey)');
+console.log('✔ Motor validado: categorías, wheel, kickers, empates, equity Monte Carlo y equity por mano contra un rango');
