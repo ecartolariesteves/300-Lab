@@ -226,6 +226,11 @@ select,textarea{font:500 .92rem var(--f-body);color:var(--ink);background:var(--
 }
 
 /* ---------- Torneo ---------- */
+.tour-zone{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:8px 0 0;padding:9px 12px;border-radius:10px;border:1px solid var(--line);border-left:6px solid var(--zone,var(--line));font-size:.9rem;line-height:1.35}
+.tour-zone .zone-chip{font:800 .78rem var(--f-mono);text-transform:uppercase;letter-spacing:.04em;padding:3px 8px;border-radius:999px;background:var(--zone,var(--line));color:var(--bg)}
+.tour-zone .zone-tip{flex-basis:100%;color:var(--muted);font-size:.82rem}
+.zone-deep{--zone:var(--n2)}.zone-mid{--zone:var(--n1)}.zone-short{--zone:#B7791F}.zone-push{--zone:#C2410C}.zone-critical{--zone:var(--n3)}
+.zone-line{border-left:4px solid var(--zone,var(--line));padding-left:8px}
 .tour-panel {
   grid-template-columns: repeat(4, 1fr);
 }

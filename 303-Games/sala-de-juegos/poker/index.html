@@ -100,10 +100,11 @@
       <div class="readout"><label>Jugadores</label><output id="tour-players">6</output></div>
       <div class="readout"><label>Tu stack</label><output id="tour-stack">1.500</output></div>
     </div>
+    <div class="tour-zone" id="tour-zone" aria-live="polite" hidden></div>
     <div class="settings-card tour-lobby" id="tour-lobby">
       <h2>Sit &amp; Go · 6 jugadores</h2>
       <p class="muted">Torneo de práctica sin dinero real: 1.500 fichas cada uno, ciegas que suben y antes desde el nivel 4. Premios simulados: 1.º 65 %, 2.º 35 %.</p>
-      <p class="muted">Con 4-15 bb se puntúa con tablas de push/fold; con 16-25 bb, la resubida all-in contra una apertura (y el call cuando te resuben); con 60 bb o más, con las tablas de cash. Todo en fichas y sin ICM. El resto, sin evaluar.</p>
+      <p class="muted">Se puntúa según tu stack: con 4-15 bb, push/fold; con 16-25 bb, tablas de torneo a 20 bb (apertura pequeña, all-in o call contra una apertura y all-in o fold contra un 3-bet); con 26-59 bb, tablas de torneo a 40 bb; con 60 bb o más, las de cash. Todo en fichas, sin ICM. La zona de tu stack aparece bajo el marcador. Limps y multibote, sin evaluar.</p>
       <div class="tournament-controls">
         <label>Subir de nivel cada
           <select id="tournament-level-speed">
@@ -234,7 +235,7 @@
   <section class="notes">
     <div><h2>Cómo estudiar</h2><ul>
       <li>En Mesa juegas manos completas y el botón avanza una posición después de cada mano.</li>
-      <li>En Torneo juegas un Sit &amp; Go de 6: las ciegas suben y con 15 bb o menos se puntúa el push/fold (all-in o fold) con tablas de equilibrio aproximado, sin ICM.</li>
+      <li>En Torneo juegas un Sit &amp; Go de 6: las ciegas suben y la evaluación cambia con tu stack. Bajo el marcador ves tu zona (Profundo, Medio, Corto, Push/fold o Crítico), la media de la mesa y tu puesto en fichas. Con 4-15 bb: push/fold; con 16-25 bb y con 26-59 bb: tablas de torneo a 20 y 40 bb (apertura de 2,2 bb, la SB limpea mucho, all-in contra aperturas y 4-bet = all-in); con 60 bb o más: tablas de cash. Las aperturas por profundidad están calibradas con referencias de solver publicadas; el resto es aproximado. Todo en fichas, sin ICM.</li>
       <li>Los rivales tienen perfil: por defecto, mixto (2 GTO aprox., 1 Roca, 1 Station y 1 Maníaco). Tu nota sigue midiéndose contra la referencia, y el «Por qué» te dice cómo aprovechar a cada uno.</li>
       <li>En Entrenamiento recibes decisiones del spot elegido, sin jugar toda la mano.</li>
       <li>La puntuación preflop compara tu acción con tablas calibradas con una referencia de solver (las frecuencias globales coinciden; mano a mano es aproximado). En manos frontera, con estrategia mixta, las dos opciones puntúan.</li>

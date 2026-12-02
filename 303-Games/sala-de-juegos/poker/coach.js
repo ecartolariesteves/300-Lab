@@ -9,7 +9,7 @@
   root.PokerCoach = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this, function (EVAL, SIZING) {
   const ORDER = ['UTG', 'HJ', 'CO', 'BTN', 'SB', 'BB'];
-  const NAME = { fold: 'fold', call: 'call', raise: 'abrir', '3bet': '3-bet', '4bet': '4-bet', '5bet': '5-bet all-in' };
+  const NAME = { fold: 'fold', call: 'call', raise: 'abrir', '3bet': '3-bet', '4bet': '4-bet', '5bet': '5-bet all-in', allin: 'all-in', limp: 'limp' };
   // Nombre de la subida y de la siguiente en cada spot
   const RAISE = { 'Contra 3-bet': ['4-bet', '5-bet'], 'Cold 4-bet': ['4-bet', '5-bet'], 'Contra 4-bet': ['5-bet all-in', 'call del all-in'], 'Multibote': ['squeeze', '4-bet'] };
   const VILLAIN_RANGE = { 'Contra apertura': 'apertura', 'Multibote': 'apertura', 'Contra 3-bet': '3-bet', 'Cold 4-bet': '3-bet', 'Contra 4-bet': '4-bet', 'Contra 5-bet': 'all-in' };
@@ -93,7 +93,10 @@
      ctx: { spot, hand, heroPos, villainPos, chart, freq, chosen, score,
             due, pot (bote antes de pagar), equity (0-1 o null), villainRange (fracción de manos o null) } */
   function whyPreflop(ctx) {
-    const { spot, hand, heroPos, villainPos, chart, freq, chosen, due, pot, equity, villainRange } = ctx;
+    const { spot: spotFull, hand, heroPos, villainPos, chart, freq, chosen, due, pot, equity, villainRange } = ctx;
+    // Los spots de torneo (16-59 bb) se explican como los de cash, más lo propio de la profundidad
+    const tour = /\(torneo\)$/.test(spotFull);
+    const spot = spotFull.replace(' (torneo)', '');
     const lines = [];
     const sorted = Object.entries(freq).sort((a, b) => b[1] - a[1]);
     const [ref, refFreq] = sorted[0];
@@ -103,10 +106,16 @@
     // Jugadores que aún hablan después de ti (sin contar al que subió)
     const behind = ORDER.slice(ORDER.indexOf(heroPos) + 1).filter((p) => p !== villainPos);
 
+    if (tour && ctx.stack) lines.push('Torneo con ' + fmt(ctx.stack) + ' bb efectivos (tabla de ' + (ctx.band === 'T20' ? '20' : '40') + ' bb): con menos fichas cada decisión arriesga una parte mayor de tu stack. ' +
+      (ctx.band === 'T20' ? 'A esta profundidad se abre pequeño, contra una apertura se resube all-in o se paga (casi no hay 3-bet pequeño) y contra un 3-bet se va all-in o se foldea.' : 'A esta profundidad se abre a 2-2,2 bb, la BB defiende muchísimo por el ante y el precio, y el 4-bet ya es all-in.'));
     if (spot === 'Apertura') {
-      const r = rangeStats(chart, spot);
+      const r = rangeStats(chart, spotFull);
       lines.push('Quedan ' + behind.length + ' jugadores por hablar (' + behind.join(', ') + '). Desde ' + heroPos + ' la referencia abre el ' + pct(r.raise) + ' de las manos: cuantos menos jugadores quedan detrás, más manos se abren.');
-      lines.push(ref === 'raise'
+      if (tour && heroPos === 'SB') lines.push(ref === 'limp'
+        ? 'Limp: en el torneo, con ante, la SB completa con muchas manos. Pagas 0,5 bb para ver el flop contra la BB; subirlas sería caro y foldearlas regala un bote con ante.'
+        : ref === 'allin' ? 'All-in: con unas 20 bb, las manos medianas (parejas pequeñas, Ax, conectores) van all-in desde la SB: ganan mucho cuando la BB foldea y no quieren enfrentarse a un 3-bet después de subir.'
+        : ref === 'raise' ? 'Subida: la SB sube con lo mejor por valor y con algunas de las peores manos jugables como farol (polarizado); las medianas limpean.' : 'Fold: ni para limpear: la mano juega mal contra la BB.');
+      else lines.push(ref === 'raise'
         ? 'Abrir ' + hand + ' gana: muchas veces todos foldean y te llevas las ciegas, y si te pagan juegas con la iniciativa' + (heroPos === 'BTN' ? ' y con posición en todas las calles.' : '.')
         : 'Con ' + behind.length + ' jugadores detrás, a menudo alguno tiene una mano que domina a ' + hand + '. No llega al rango de apertura: fold.');
     } else {
@@ -134,6 +143,10 @@
           parts.push('Por eso la referencia juega estas manos solo a veces o con 3-bet las mejores, y foldea el resto.');
           lines.push(parts.join(' '));
         }
+      } else if (ref === 'allin') {
+        lines.push('All-in: ' + (spot === 'Contra 3-bet' ? 'con este stack no hay 4-bet pequeño, el 4-bet es all-in. ' : '') +
+          'ganas el bote sin ver el flop cuando foldean (fold equity) y, si te pagan, ' + (equity != null ? 'tienes ' + pct(equity) + ' contra su rango de subida (algo menos contra el de call). ' : 'la mano tiene equity suficiente. ') +
+          'Pagar con ella dejaría un bote grande con poco stack detrás y te haría jugar sin posición o contra un rango fuerte.');
       } else if (ref === 'call') {
         const price = equity == null ? 'tienes precio' : equity >= need ? 'tienes precio (' + pct(equity) + ' frente al ' + pct(need) + ' necesario)'
           : 'tu equity bruta (' + pct(equity) + ') queda algo por debajo del precio (' + pct(need) + '), pero se paga por lo que ganas después cuando ligas (pot odds implícitas)';
@@ -153,7 +166,7 @@
     const chosenFreq = freq[chosen] || 0;
     if (chosen === 'fold' && freq.fold < 0.5) lines.push('Has foldeado una mano que la referencia juega el ' + pct(1 - freq.fold) + ' de las veces: renuncias al valor que tiene jugarla.');
     else if (chosen !== 'fold' && chosen !== 'limp' && chosenFreq === 0) lines.push('La referencia nunca hace ' + NAME[chosen] + ' con ' + hand + ' aquí: a largo plazo pierde dinero frente a ' + NAME[ref] + '.');
-    const near = neighbors(chart, hand, spot);
+    const near = neighbors(chart, hand, spotFull);
     if (near.length) lines.push('Manos parecidas → ' + near.join(' · ') + '.');
     return lines;
   }

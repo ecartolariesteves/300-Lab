@@ -10,12 +10,16 @@
   const SPOT_ACTIONS = {
     'Apertura': ['raise'], 'Contra apertura': ['call', '3bet'], 'Contra 3-bet': ['call', '4bet'],
     // Spots con tablas derivadas (aproximadas, derived.json)
-    'Multibote': ['call', '3bet'], 'Cold 4-bet': ['call', '4bet'], 'Contra 4-bet': ['call', '5bet'], 'Contra 5-bet': ['call']
+    'Multibote': ['call', '3bet'], 'Cold 4-bet': ['call', '4bet'], 'Contra 4-bet': ['call', '5bet'], 'Contra 5-bet': ['call'],
+    // Torneo con 16-59 bb (depth.json): la SB puede limpear y hay all-in en cualquier spot
+    'Apertura (torneo)': ['raise', 'limp', 'allin'], 'Contra apertura (torneo)': ['call', '3bet', 'allin'], 'Contra 3-bet (torneo)': ['call', 'allin']
   };
-  const SIZING_SPOT = { 'Apertura': 'open', 'Contra apertura': '3bet', 'Contra 3-bet': '4bet', 'Multibote': 'squeeze', 'Cold 4-bet': '4bet' };
-  const DERIVED_SPOTS = ['Multibote', 'Cold 4-bet', 'Contra 4-bet', 'Contra 5-bet'];
+  const SIZING_SPOT = { 'Apertura': 'open', 'Contra apertura': '3bet', 'Contra 3-bet': '4bet', 'Multibote': 'squeeze', 'Cold 4-bet': '4bet',
+    'Apertura (torneo)': 'open-t', 'Contra apertura (torneo)': '3bet' };
+  const TOURNAMENT_SPOTS = ['Apertura (torneo)', 'Contra apertura (torneo)', 'Contra 3-bet (torneo)'];
+  const DERIVED_SPOTS = ['Multibote', 'Cold 4-bet', 'Contra 4-bet', 'Contra 5-bet', ...TOURNAMENT_SPOTS];
   // Nombre de la subida en cada spot
-  const RAISE_NAME = { 'Contra apertura': '3bet', 'Contra 3-bet': '4bet', 'Multibote': '3bet', 'Cold 4-bet': '4bet', 'Contra 4-bet': '5bet', 'Contra 5-bet': 'call' };
+  const RAISE_NAME = { 'Contra apertura (torneo)': '3bet', 'Contra apertura': '3bet', 'Contra 3-bet': '4bet', 'Multibote': '3bet', 'Cold 4-bet': '4bet', 'Contra 4-bet': '5bet', 'Contra 5-bet': 'call' };
 
   // Frecuencias de la tabla para una mano, con el fold como resto hasta 1
   function frequencies(chart, hand, spot) {
@@ -30,6 +34,9 @@
      una subida es 'raise' en la apertura, '3bet' contra una apertura y '4bet' contra un 3-bet.
      En la v1 este paso faltaba y todos los 3-bets puntuaban 0. */
   function chartAction(action, spot) {
+    // En el torneo el all-in es una acción propia; contra un 3-bet cualquier subida es all-in (4-bet = all-in)
+    if (TOURNAMENT_SPOTS.includes(spot) && action === 'allin') return 'allin';
+    if (spot === 'Contra 3-bet (torneo)' && action === 'raise') return 'allin';
     if (action === 'raise' || action === 'bet' || action === 'allin') return RAISE_NAME[spot] || 'raise';
     return action;
   }
@@ -49,8 +56,8 @@
   function evaluatePreflop(ctx) {
     const { chart, hand, spot, heroPos, villainPos, raiseTo, sizeTo, callers = 0 } = ctx;
     const freq = frequencies(chart, hand, spot);
-    // Limp: pagar 1 bb sin que nadie haya subido. La referencia juega raise o fold.
-    if (ctx.action === 'limp') {
+    // Limp: pagar 1 bb sin que nadie haya subido. La referencia juega raise o fold (salvo la SB en el torneo).
+    if (ctx.action === 'limp' && !(SPOT_ACTIONS[spot] || []).includes('limp')) {
       return { evaluated: true, freq, action: 'limp', actionScore: 0, score: 0, verdict: 'Error', sizing: null,
         note: `La referencia no limpea desde ${heroPos}: juega raise o fold.` };
     }
@@ -59,7 +66,7 @@
     let sizing = null, score = a.score;
     const isRaise = action === 'raise' || action === '3bet' || action === '4bet';
     if (isRaise && Number.isFinite(sizeTo) && SIZING_SPOT[spot]) {
-      sizing = PokerSizing.sizingFactor(SIZING_SPOT[spot], heroPos, villainPos, raiseTo, sizeTo, callers);
+      sizing = PokerSizing.sizingFactor(SIZING_SPOT[spot], heroPos, villainPos, raiseTo, sizeTo, SIZING_SPOT[spot] === 'open-t' ? ctx.band : callers);
       score = PokerSizing.combinedScore(a.score, sizing.factor);
     }
     return { evaluated: true, freq, action, actionScore: a.score, score, verdict: verdictOf(score), actionVerdict: a.verdict, sizing, derived: DERIVED_SPOTS.includes(spot) };
@@ -123,5 +130,5 @@
     return { changed, skipped };
   }
 
-  return { RANKS, SPOT_ACTIONS, DERIVED_SPOTS, frequencies, chartAction, actionScore, verdictOf, evaluatePreflop, isDoubtful, handAt, bluffBreakeven, spr, potOdds, chartNameOf, rescoreDecisions };
+  return { RANKS, SPOT_ACTIONS, DERIVED_SPOTS, TOURNAMENT_SPOTS, frequencies, chartAction, actionScore, verdictOf, evaluatePreflop, isDoubtful, handAt, bluffBreakeven, spr, potOdds, chartNameOf, rescoreDecisions };
 });

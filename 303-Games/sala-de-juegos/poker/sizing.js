@@ -5,7 +5,8 @@
    - 3-bet: 3× la apertura en posición; 4× sin posición (SB, y BB contra UTG-BTN).
      La BB contra la SB sí tiene posición: 3×.
    - 4-bet: 2,2× el 3-bet en posición; 2,5× sin posición.
-   - Squeeze (apertura + calls): el 3-bet de referencia + 1 apertura más por cada jugador que pagó. */
+   - Squeeze (apertura + calls): el 3-bet de referencia + 1 apertura más por cada jugador que pagó.
+   - Torneo con 16-59 bb ('open-t'): apertura 2,2 bb; la SB, 3 bb con unas 20 bb y 3,5 bb con unas 40 bb. */
 (function (root, factory) {
   const api = factory();
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
@@ -24,6 +25,10 @@
     if (spot === 'open') {
       const ref = heroPos === 'SB' ? 3 : 2.5;
       return { ref, low: ref - 0.5, high: ref + 0.5, unit: 'bb', note: heroPos === 'SB' ? 'Desde la SB se abre algo más grande (3 bb) porque jugarás sin posición contra la BB.' : 'La apertura estándar en 6-max a 100 bb es 2,5 bb.' };
+    }
+    if (spot === 'open-t') {
+      const sb = heroPos === 'SB', ref = sb ? (callers === 'T20' ? 3 : 3.5) : 2.2;
+      return { ref, low: sb ? ref - 0.5 : 2, high: sb ? ref + 0.5 : 2.5, unit: 'bb', note: sb ? 'En el torneo la SB sube algo más grande porque juega sin posición contra la BB (y limpea muchas manos).' : 'En el torneo, con ante y menos stack, se abre más pequeño: 2-2,2 bb. Arriesgas menos para robar ciegas y antes.' };
     }
     const ip = inPosition(heroPos, villainPos);
     if (spot === '3bet') {
@@ -60,6 +65,7 @@
   function presets(spot, heroPos, villainPos, raiseTo, stackPlusBet = 100, callers = 0) {
     const cap = (v) => Math.min(Math.round(v * 10) / 10, stackPlusBet);
     if (spot === 'open') return (heroPos === 'SB' ? [2.5, 3, 3.5] : [2, 2.5, 3]).map(cap);
+    if (spot === 'open-t') return (heroPos === 'SB' ? [2.5, 3, 3.5, 4] : [2, 2.2, 2.5]).map(cap);
     if (spot === '3bet') return [2.5, 3, 3.5, 4, 4.5].map((m) => cap(raiseTo * m));
     if (spot === 'squeeze') return [3, 4, 5, 6].map((m) => cap(raiseTo * (m + callers - 1)));
     if (spot === '4bet') return [2.2, 2.5].map((m) => cap(raiseTo * m)).concat([stackPlusBet]);
