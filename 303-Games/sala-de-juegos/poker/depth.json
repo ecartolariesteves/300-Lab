@@ -1,0 +1,14790 @@
+{
+ "version": 1,
+ "edition": 1,
+ "name": "Tablas de torneo por profundidad (aproximadas)",
+ "bands": {
+  "T20": [
+   16,
+   25
+  ],
+  "T40": [
+   26,
+   59
+  ]
+ },
+ "openTo": {
+  "T20": 2.2,
+  "T40": 2.2,
+  "SB": {
+   "T20": 3,
+   "T40": 3.5
+  }
+ },
+ "notes": "Torneo, chip EV sin ICM, con ante. Totales calibrados con referencias publicadas (aperturas de GTO Ranges+, SB y 4-bet de gtopreflop.com, BB y BTN a 40 bb de poker.academy); el reparto mano a mano y los spots sin referencia se derivan con las reglas de tools/build-depth.mjs.",
+ "charts": {
+  "T20_RFI_UTG": {
+   "22": {
+    "raise": 1
+   },
+   "33": {
+    "raise": 1
+   },
+   "44": {
+    "raise": 1
+   },
+   "55": {
+    "raise": 1
+   },
+   "66": {
+    "raise": 1
+   },
+   "77": {
+    "raise": 1
+   },
+   "88": {
+    "raise": 1
+   },
+   "99": {
+    "raise": 1
+   },
+   "AA": {
+    "raise": 1
+   },
+   "AKs": {
+    "raise": 1
+   },
+   "AKo": {
+    "raise": 1
+   },
+   "AQs": {
+    "raise": 1
+   },
+   "AQo": {
+    "raise": 1
+   },
+   "AJs": {
+    "raise": 1
+   },
+   "AJo": {
+    "raise": 1
+   },
+   "ATs": {
+    "raise": 1
+   },
+   "ATo": {
+    "raise": 1
+   },
+   "A9s": {
+    "raise": 1
+   },
+   "A9o": {
+    "raise": 1
+   },
+   "A8s": {
+    "raise": 1
+   },
+   "A7s": {
+    "raise": 1
+   },
+   "A6s": {
+    "raise": 1
+   },
+   "A5s": {
+    "raise": 1
+   },
+   "A4s": {
+    "raise": 1
+   },
+   "A3s": {
+    "raise": 1
+   },
+   "A2s": {
+    "raise": 1
+   },
+   "KK": {
+    "raise": 1
+   },
+   "KQs": {
+    "raise": 1
+   },
+   "KQo": {
+    "raise": 1
+   },
+   "KJs": {
+    "raise": 1
+   },
+   "KJo": {
+    "raise": 1
+   },
+   "KTs": {
+    "raise": 1
+   },
+   "KTo": {
+    "raise": 1
+   },
+   "K9s": {
+    "raise": 1
+   },
+   "K8s": {
+    "raise": 1
+   },
+   "K7s": {
+    "raise": 1
+   },
+   "QQ": {
+    "raise": 1
+   },
+   "QJs": {
+    "raise": 1
+   },
+   "QJo": {
+    "raise": 1
+   },
+   "QTs": {
+    "raise": 1
+   },
+   "QTo": {
+    "raise": 0.25
+   },
+   "Q9s": {
+    "raise": 1
+   },
+   "JJ": {
+    "raise": 1
+   },
+   "JTs": {
+    "raise": 1
+   },
+   "J9s": {
+    "raise": 1
+   },
+   "TT": {
+    "raise": 1
+   },
+   "T9s": {
+    "raise": 1
+   },
+   "98s": {
+    "raise": 1
+   },
+   "87s": {
+    "raise": 1
+   },
+   "76s": {
+    "raise": 1
+   }
+  },
+  "T20_RFI_HJ": {
+   "22": {
+    "raise": 1
+   },
+   "33": {
+    "raise": 1
+   },
+   "44": {
+    "raise": 1
+   },
+   "55": {
+    "raise": 1
+   },
+   "66": {
+    "raise": 1
+   },
+   "77": {
+    "raise": 1
+   },
+   "88": {
+    "raise": 1
+   },
+   "99": {
+    "raise": 1
+   },
+   "AA": {
+    "raise": 1
+   },
+   "AKs": {
+    "raise": 1
+   },
+   "AKo": {
+    "raise": 1
+   },
+   "AQs": {
+    "raise": 1
+   },
+   "AQo": {
+    "raise": 1
+   },
+   "AJs": {
+    "raise": 1
+   },
+   "AJo": {
+    "raise": 1
+   },
+   "ATs": {
+    "raise": 1
+   },
+   "ATo": {
+    "raise": 1
+   },
+   "A9s": {
+    "raise": 1
+   },
+   "A9o": {
+    "raise": 1
+   },
+   "A8s": {
+    "raise": 1
+   },
+   "A8o": {
+    "raise": 1
+   },
+   "A7s": {
+    "raise": 1
+   },
+   "A6s": {
+    "raise": 1
+   },
+   "A5s": {
+    "raise": 1
+   },
+   "A4s": {
+    "raise": 1
+   },
+   "A3s": {
+    "raise": 1
+   },
+   "A2s": {
+    "raise": 1
+   },
+   "KK": {
+    "raise": 1
+   },
+   "KQs": {
+    "raise": 1
+   },
+   "KQo": {
+    "raise": 1
+   },
+   "KJs": {
+    "raise": 1
+   },
+   "KJo": {
+    "raise": 1
+   },
+   "KTs": {
+    "raise": 1
+   },
+   "KTo": {
+    "raise": 1
+   },
+   "K9s": {
+    "raise": 1
+   },
+   "K8s": {
+    "raise": 1
+   },
+   "K7s": {
+    "raise": 1
+   },
+   "K6s": {
+    "raise": 0.7
+   },
+   "QQ": {
+    "raise": 1
+   },
+   "QJs": {
+    "raise": 1
+   },
+   "QJo": {
+    "raise": 1
+   },
+   "QTs": {
+    "raise": 1
+   },
+   "QTo": {
+    "raise": 1
+   },
+   "Q9s": {
+    "raise": 1
+   },
+   "Q8s": {
+    "raise": 1
+   },
+   "JJ": {
+    "raise": 1
+   },
+   "JTs": {
+    "raise": 1
+   },
+   "JTo": {
+    "raise": 1
+   },
+   "J9s": {
+    "raise": 1
+   },
+   "TT": {
+    "raise": 1
+   },
+   "T9s": {
+    "raise": 1
+   },
+   "T8s": {
+    "raise": 1
+   },
+   "98s": {
+    "raise": 1
+   },
+   "87s": {
+    "raise": 1
+   },
+   "76s": {
+    "raise": 1
+   },
+   "65s": {
+    "raise": 1
+   }
+  },
+  "T20_RFI_CO": {
+   "22": {
+    "raise": 1
+   },
+   "33": {
+    "raise": 1
+   },
+   "44": {
+    "raise": 1
+   },
+   "55": {
+    "raise": 1
+   },
+   "66": {
+    "raise": 1
+   },
+   "77": {
+    "raise": 1
+   },
+   "88": {
+    "raise": 1
+   },
+   "99": {
+    "raise": 1
+   },
+   "AA": {
+    "raise": 1
+   },
+   "AKs": {
+    "raise": 1
+   },
+   "AKo": {
+    "raise": 1
+   },
+   "AQs": {
+    "raise": 1
+   },
+   "AQo": {
+    "raise": 1
+   },
+   "AJs": {
+    "raise": 1
+   },
+   "AJo": {
+    "raise": 1
+   },
+   "ATs": {
+    "raise": 1
+   },
+   "ATo": {
+    "raise": 1
+   },
+   "A9s": {
+    "raise": 1
+   },
+   "A9o": {
+    "raise": 1
+   },
+   "A8s": {
+    "raise": 1
+   },
+   "A8o": {
+    "raise": 1
+   },
+   "A7s": {
+    "raise": 1
+   },
+   "A7o": {
+    "raise": 1
+   },
+   "A6s": {
+    "raise": 1
+   },
+   "A5s": {
+    "raise": 1
+   },
+   "A5o": {
+    "raise": 1
+   },
+   "A4s": {
+    "raise": 1
+   },
+   "A3s": {
+    "raise": 1
+   },
+   "A2s": {
+    "raise": 1
+   },
+   "KK": {
+    "raise": 1
+   },
+   "KQs": {
+    "raise": 1
+   },
+   "KQo": {
+    "raise": 1
+   },
+   "KJs": {
+    "raise": 1
+   },
+   "KJo": {
+    "raise": 1
+   },
+   "KTs": {
+    "raise": 1
+   },
+   "KTo": {
+    "raise": 1
+   },
+   "K9s": {
+    "raise": 1
+   },
+   "K9o": {
+    "raise": 1
+   },
+   "K8s": {
+    "raise": 1
+   },
+   "K7s": {
+    "raise": 1
+   },
+   "K6s": {
+    "raise": 1
+   },
+   "K5s": {
+    "raise": 1
+   },
+   "K4s": {
+    "raise": 1
+   },
+   "QQ": {
+    "raise": 1
+   },
+   "QJs": {
+    "raise": 1
+   },
+   "QJo": {
+    "raise": 1
+   },
+   "QTs": {
+    "raise": 1
+   },
+   "QTo": {
+    "raise": 1
+   },
+   "Q9s": {
+    "raise": 1
+   },
+   "Q8s": {
+    "raise": 1
+   },
+   "Q7s": {
+    "raise": 1
+   },
+   "JJ": {
+    "raise": 1
+   },
+   "JTs": {
+    "raise": 1
+   },
+   "JTo": {
+    "raise": 1
+   },
+   "J9s": {
+    "raise": 1
+   },
+   "J8s": {
+    "raise": 1
+   },
+   "TT": {
+    "raise": 1
+   },
+   "T9s": {
+    "raise": 1
+   },
+   "T9o": {
+    "raise": 0.75
+   },
+   "T8s": {
+    "raise": 1
+   },
+   "98s": {
+    "raise": 1
+   },
+   "97s": {
+    "raise": 1
+   },
+   "87s": {
+    "raise": 1
+   },
+   "86s": {
+    "raise": 1
+   },
+   "76s": {
+    "raise": 1
+   },
+   "75s": {
+    "raise": 1
+   },
+   "65s": {
+    "raise": 1
+   },
+   "54s": {
+    "raise": 1
+   }
+  },
+  "T20_RFI_BTN": {
+   "22": {
+    "raise": 1
+   },
+   "33": {
+    "raise": 1
+   },
+   "44": {
+    "raise": 1
+   },
+   "55": {
+    "raise": 1
+   },
+   "66": {
+    "raise": 1
+   },
+   "77": {
+    "raise": 1
+   },
+   "88": {
+    "raise": 1
+   },
+   "99": {
+    "raise": 1
+   },
+   "AA": {
+    "raise": 1
+   },
+   "AKs": {
+    "raise": 1
+   },
+   "AKo": {
+    "raise": 1
+   },
+   "AQs": {
+    "raise": 1
+   },
+   "AQo": {
+    "raise": 1
+   },
+   "AJs": {
+    "raise": 1
+   },
+   "AJo": {
+    "raise": 1
+   },
+   "ATs": {
+    "raise": 1
+   },
+   "ATo": {
+    "raise": 1
+   },
+   "A9s": {
+    "raise": 1
+   },
+   "A9o": {
+    "raise": 1
+   },
+   "A8s": {
+    "raise": 1
+   },
+   "A8o": {
+    "raise": 1
+   },
+   "A7s": {
+    "raise": 1
+   },
+   "A7o": {
+    "raise": 1
+   },
+   "A6s": {
+    "raise": 1
+   },
+   "A6o": {
+    "raise": 1
+   },
+   "A5s": {
+    "raise": 1
+   },
+   "A5o": {
+    "raise": 1
+   },
+   "A4s": {
+    "raise": 1
+   },
+   "A4o": {
+    "raise": 1
+   },
+   "A3s": {
+    "raise": 1
+   },
+   "A3o": {
+    "raise": 1
+   },
+   "A2s": {
+    "raise": 1
+   },
+   "A2o": {
+    "raise": 1
+   },
+   "KK": {
+    "raise": 1
+   },
+   "KQs": {
+    "raise": 1
+   },
+   "KQo": {
+    "raise": 1
+   },
+   "KJs": {
+    "raise": 1
+   },
+   "KJo": {
+    "raise": 1
+   },
+   "KTs": {
+    "raise": 1
+   },
+   "KTo": {
+    "raise": 1
+   },
+   "K9s": {
+    "raise": 1
+   },
+   "K9o": {
+    "raise": 1
+   },
+   "K8s": {
+    "raise": 1
+   },
+   "K8o": {
+    "raise": 0.8
+   },
+   "K7s": {
+    "raise": 1
+   },
+   "K6s": {
+    "raise": 1
+   },
+   "K5s": {
+    "raise": 1
+   },
+   "K4s": {
+    "raise": 1
+   },
+   "K3s": {
+    "raise": 1
+   },
+   "K2s": {
+    "raise": 1
+   },
+   "QQ": {
+    "raise": 1
+   },
+   "QJs": {
+    "raise": 1
+   },
+   "QJo": {
+    "raise": 1
+   },
+   "QTs": {
+    "raise": 1
+   },
+   "QTo": {
+    "raise": 1
+   },
+   "Q9s": {
+    "raise": 1
+   },
+   "Q9o": {
+    "raise": 1
+   },
+   "Q8s": {
+    "raise": 1
+   },
+   "Q7s": {
+    "raise": 1
+   },
+   "Q6s": {
+    "raise": 1
+   },
+   "Q5s": {
+    "raise": 1
+   },
+   "Q4s": {
+    "raise": 1
+   },
+   "JJ": {
+    "raise": 1
+   },
+   "JTs": {
+    "raise": 1
+   },
+   "JTo": {
+    "raise": 1
+   },
+   "J9s": {
+    "raise": 1
+   },
+   "J9o": {
+    "raise": 1
+   },
+   "J8s": {
+    "raise": 1
+   },
+   "J7s": {
+    "raise": 1
+   },
+   "J6s": {
+    "raise": 1
+   },
+   "TT": {
+    "raise": 1
+   },
+   "T9s": {
+    "raise": 1
+   },
+   "T9o": {
+    "raise": 1
+   },
+   "T8s": {
+    "raise": 1
+   },
+   "T7s": {
+    "raise": 1
+   },
+   "98s": {
+    "raise": 1
+   },
+   "97s": {
+    "raise": 1
+   },
+   "96s": {
+    "raise": 1
+   },
+   "87s": {
+    "raise": 1
+   },
+   "86s": {
+    "raise": 1
+   },
+   "76s": {
+    "raise": 1
+   },
+   "75s": {
+    "raise": 1
+   },
+   "65s": {
+    "raise": 1
+   },
+   "64s": {
+    "raise": 1
+   },
+   "54s": {
+    "raise": 1
+   },
+   "53s": {
+    "raise": 1
+   }
+  },
+  "T20_RFI_SB": {
+   "22": {
+    "allin": 1
+   },
+   "33": {
+    "allin": 1
+   },
+   "44": {
+    "allin": 1
+   },
+   "55": {
+    "allin": 1
+   },
+   "66": {
+    "raise": 1
+   },
+   "77": {
+    "raise": 1
+   },
+   "88": {
+    "raise": 1
+   },
+   "99": {
+    "raise": 1
+   },
+   "AA": {
+    "raise": 1
+   },
+   "AKs": {
+    "raise": 1
+   },
+   "AKo": {
+    "raise": 1
+   },
+   "AQs": {
+    "raise": 1
+   },
+   "AQo": {
+    "raise": 1
+   },
+   "AJs": {
+    "raise": 1
+   },
+   "AJo": {
+    "raise": 1
+   },
+   "ATs": {
+    "raise": 1
+   },
+   "ATo": {
+    "raise": 1
+   },
+   "A9s": {
+    "raise": 1
+   },
+   "A9o": {
+    "allin": 1
+   },
+   "A8s": {
+    "raise": 1
+   },
+   "A8o": {
+    "limp": 1
+   },
+   "A7s": {
+    "allin": 1
+   },
+   "A7o": {
+    "limp": 1
+   },
+   "A6s": {
+    "allin": 1
+   },
+   "A6o": {
+    "limp": 1
+   },
+   "A5s": {
+    "allin": 1
+   },
+   "A5o": {
+    "limp": 1
+   },
+   "A4s": {
+    "allin": 1
+   },
+   "A4o": {
+    "limp": 1
+   },
+   "A3s": {
+    "allin": 1
+   },
+   "A3o": {
+    "limp": 1
+   },
+   "A2s": {
+    "allin": 1
+   },
+   "A2o": {
+    "limp": 1
+   },
+   "KK": {
+    "raise": 1
+   },
+   "KQs": {
+    "raise": 1
+   },
+   "KQo": {
+    "allin": 1
+   },
+   "KJs": {
+    "raise": 1
+   },
+   "KJo": {
+    "allin": 1
+   },
+   "KTs": {
+    "raise": 0.1,
+    "allin": 0.9
+   },
+   "KTo": {
+    "allin": 1
+   },
+   "K9s": {
+    "allin": 1
+   },
+   "K9o": {
+    "limp": 1
+   },
+   "K8s": {
+    "allin": 1
+   },
+   "K8o": {
+    "limp": 1
+   },
+   "K7s": {
+    "allin": 0.55,
+    "limp": 0.45
+   },
+   "K7o": {
+    "limp": 1
+   },
+   "K6s": {
+    "limp": 1
+   },
+   "K6o": {
+    "limp": 1
+   },
+   "K5s": {
+    "limp": 1
+   },
+   "K5o": {
+    "limp": 1
+   },
+   "K4s": {
+    "limp": 1
+   },
+   "K4o": {
+    "limp": 1
+   },
+   "K3s": {
+    "limp": 1
+   },
+   "K3o": {
+    "limp": 1
+   },
+   "K2s": {
+    "limp": 1
+   },
+   "K2o": {
+    "limp": 1
+   },
+   "QQ": {
+    "raise": 1
+   },
+   "QJs": {
+    "allin": 1
+   },
+   "QJo": {
+    "allin": 1
+   },
+   "QTs": {
+    "allin": 1
+   },
+   "QTo": {
+    "limp": 1
+   },
+   "Q9s": {
+    "allin": 1
+   },
+   "Q9o": {
+    "limp": 1
+   },
+   "Q8s": {
+    "limp": 1
+   },
+   "Q8o": {
+    "limp": 1
+   },
+   "Q7s": {
+    "limp": 1
+   },
+   "Q7o": {
+    "limp": 1
+   },
+   "Q6s": {
+    "limp": 1
+   },
+   "Q6o": {
+    "limp": 1
+   },
+   "Q5s": {
+    "limp": 1
+   },
+   "Q5o": {
+    "limp": 1
+   },
+   "Q4s": {
+    "limp": 1
+   },
+   "Q4o": {
+    "limp": 1
+   },
+   "Q3s": {
+    "limp": 1
+   },
+   "Q3o": {
+    "limp": 1
+   },
+   "Q2s": {
+    "limp": 1
+   },
+   "Q2o": {
+    "limp": 1
+   },
+   "JJ": {
+    "raise": 1
+   },
+   "JTs": {
+    "allin": 1
+   },
+   "JTo": {
+    "limp": 1
+   },
+   "J9s": {
+    "allin": 1
+   },
+   "J9o": {
+    "limp": 1
+   },
+   "J8s": {
+    "limp": 1
+   },
+   "J8o": {
+    "limp": 1
+   },
+   "J7s": {
+    "limp": 1
+   },
+   "J7o": {
+    "limp": 1
+   },
+   "J6s": {
+    "limp": 1
+   },
+   "J6o": {
+    "limp": 1
+   },
+   "J5s": {
+    "limp": 1
+   },
+   "J5o": {
+    "limp": 1
+   },
+   "J4s": {
+    "limp": 1
+   },
+   "J4o": {
+    "limp": 1
+   },
+   "J3s": {
+    "limp": 1
+   },
+   "J3o": {
+    "limp": 1
+   },
+   "J2s": {
+    "limp": 1
+   },
+   "J2o": {
+    "limp": 1
+   },
+   "TT": {
+    "raise": 1
+   },
+   "T9s": {
+    "allin": 1
+   },
+   "T9o": {
+    "limp": 1
+   },
+   "T8s": {
+    "limp": 1
+   },
+   "T8o": {
+    "limp": 1
+   },
+   "T7s": {
+    "limp": 1
+   },
+   "T7o": {
+    "limp": 1
+   },
+   "T6s": {
+    "limp": 1
+   },
+   "T6o": {
+    "limp": 1
+   },
+   "T5s": {
+    "limp": 1
+   },
+   "T5o": {
+    "limp": 1
+   },
+   "T4s": {
+    "limp": 1
+   },
+   "T4o": {
+    "limp": 1
+   },
+   "T3s": {
+    "limp": 1
+   },
+   "T3o": {
+    "limp": 1
+   },
+   "T2s": {
+    "limp": 1
+   },
+   "T2o": {
+    "limp": 1
+   },
+   "98s": {
+    "allin": 1
+   },
+   "98o": {
+    "limp": 1
+   },
+   "97s": {
+    "limp": 1
+   },
+   "97o": {
+    "limp": 1
+   },
+   "96s": {
+    "limp": 1
+   },
+   "96o": {
+    "limp": 1
+   },
+   "95s": {
+    "limp": 1
+   },
+   "95o": {
+    "limp": 1
+   },
+   "94s": {
+    "limp": 1
+   },
+   "94o": {
+    "limp": 1
+   },
+   "93s": {
+    "limp": 1
+   },
+   "93o": {
+    "raise": 1
+   },
+   "92s": {
+    "limp": 1
+   },
+   "92o": {
+    "raise": 1
+   },
+   "87s": {
+    "allin": 1
+   },
+   "87o": {
+    "limp": 1
+   },
+   "86s": {
+    "limp": 1
+   },
+   "86o": {
+    "limp": 1
+   },
+   "85s": {
+    "limp": 1
+   },
+   "85o": {
+    "limp": 1
+   },
+   "84s": {
+    "limp": 1
+   },
+   "84o": {
+    "raise": 1
+   },
+   "83s": {
+    "limp": 1
+   },
+   "82s": {
+    "raise": 1
+   },
+   "76s": {
+    "allin": 1
+   },
+   "76o": {
+    "limp": 1
+   },
+   "75s": {
+    "limp": 1
+   },
+   "75o": {
+    "raise": 0.45,
+    "limp": 0.55
+   },
+   "74s": {
+    "limp": 1
+   },
+   "74o": {
+    "raise": 1
+   },
+   "73s": {
+    "raise": 1
+   },
+   "65s": {
+    "limp": 1
+   },
+   "65o": {
+    "raise": 1
+   },
+   "64s": {
+    "limp": 1
+   },
+   "63s": {
+    "raise": 1
+   },
+   "54s": {
+    "limp": 1
+   },
+   "54o": {
+    "raise": 1
+   },
+   "53s": {
+    "limp": 1
+   },
+   "43s": {
+    "limp": 1
+   }
+  },
+  "T20_VS_OPEN_HJ_vs_UTG": {
+   "44": {
+    "allin": 1
+   },
+   "55": {
+    "allin": 1
+   },
+   "66": {
+    "allin": 1
+   },
+   "77": {
+    "allin": 1
+   },
+   "88": {
+    "allin": 1
+   },
+   "99": {
+    "allin": 1
+   },
+   "AA": {
+    "3bet": 0.3,
+    "allin": 0.7
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 1
+   },
+   "AQs": {
+    "allin": 1
+   },
+   "AQo": {
+    "allin": 1
+   },
+   "AJs": {
+    "allin": 1
+   },
+   "AJo": {
+    "allin": 1
+   },
+   "ATs": {
+    "allin": 1
+   },
+   "A9s": {
+    "allin": 1
+   },
+   "A8s": {
+    "call": 0.25
+   },
+   "A7s": {
+    "call": 0.15
+   },
+   "KK": {
+    "3bet": 0.3,
+    "allin": 0.7
+   },
+   "KQs": {
+    "allin": 1
+   },
+   "KQo": {
+    "allin": 1
+   },
+   "KJs": {
+    "allin": 1
+   },
+   "KTs": {
+    "allin": 1
+   },
+   "K9s": {
+    "call": 0.3
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "allin": 1
+   },
+   "QTs": {
+    "allin": 1
+   },
+   "Q9s": {
+    "call": 0.25
+   },
+   "JJ": {
+    "allin": 1
+   },
+   "JTs": {
+    "allin": 1
+   },
+   "J9s": {
+    "call": 0.3
+   },
+   "TT": {
+    "allin": 1
+   },
+   "T9s": {
+    "allin": 1
+   },
+   "98s": {
+    "call": 0.4
+   },
+   "87s": {
+    "call": 0.3
+   },
+   "76s": {
+    "call": 0.25
+   },
+   "65s": {
+    "call": 0.2
+   }
+  },
+  "T20_VS_OPEN_CO_vs_UTG": {
+   "44": {
+    "allin": 1
+   },
+   "55": {
+    "allin": 1
+   },
+   "66": {
+    "allin": 1
+   },
+   "77": {
+    "allin": 1
+   },
+   "88": {
+    "allin": 1
+   },
+   "99": {
+    "allin": 1
+   },
+   "AA": {
+    "3bet": 0.3,
+    "allin": 0.7
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 1
+   },
+   "AQs": {
+    "allin": 1
+   },
+   "AQo": {
+    "allin": 1
+   },
+   "AJs": {
+    "allin": 1
+   },
+   "AJo": {
+    "allin": 1
+   },
+   "ATs": {
+    "allin": 1
+   },
+   "A9s": {
+    "allin": 1
+   },
+   "A8s": {
+    "call": 0.25
+   },
+   "A7s": {
+    "call": 0.2
+   },
+   "KK": {
+    "3bet": 0.3,
+    "allin": 0.7
+   },
+   "KQs": {
+    "allin": 1
+   },
+   "KQo": {
+    "allin": 1
+   },
+   "KJs": {
+    "allin": 1
+   },
+   "KJo": {
+    "call": 0.15
+   },
+   "KTs": {
+    "allin": 1
+   },
+   "K9s": {
+    "call": 0.35
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "allin": 1
+   },
+   "QTs": {
+    "allin": 1
+   },
+   "Q9s": {
+    "call": 0.25
+   },
+   "JJ": {
+    "allin": 1
+   },
+   "JTs": {
+    "allin": 1
+   },
+   "J9s": {
+    "call": 0.35
+   },
+   "TT": {
+    "allin": 1
+   },
+   "T9s": {
+    "allin": 1
+   },
+   "98s": {
+    "call": 0.45
+   },
+   "87s": {
+    "call": 0.35
+   },
+   "76s": {
+    "call": 0.25
+   },
+   "65s": {
+    "call": 0.2
+   }
+  },
+  "T20_VS_OPEN_BTN_vs_UTG": {
+   "22": {
+    "call": 0.15
+   },
+   "33": {
+    "call": 0.15
+   },
+   "44": {
+    "allin": 1
+   },
+   "55": {
+    "allin": 1
+   },
+   "66": {
+    "allin": 1
+   },
+   "77": {
+    "allin": 1
+   },
+   "88": {
+    "allin": 1
+   },
+   "99": {
+    "allin": 1
+   },
+   "AA": {
+    "3bet": 0.3,
+    "allin": 0.7
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 1
+   },
+   "AQs": {
+    "allin": 1
+   },
+   "AQo": {
+    "allin": 1
+   },
+   "AJs": {
+    "allin": 1
+   },
+   "AJo": {
+    "allin": 1
+   },
+   "ATs": {
+    "allin": 1
+   },
+   "A9s": {
+    "allin": 1
+   },
+   "A8s": {
+    "call": 0.4
+   },
+   "A7s": {
+    "call": 0.25
+   },
+   "KK": {
+    "3bet": 0.3,
+    "allin": 0.7
+   },
+   "KQs": {
+    "allin": 1
+   },
+   "KQo": {
+    "allin": 1
+   },
+   "KJs": {
+    "allin": 1
+   },
+   "KJo": {
+    "call": 0.2
+   },
+   "KTs": {
+    "allin": 1
+   },
+   "K9s": {
+    "call": 0.5
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "allin": 1
+   },
+   "QJo": {
+    "call": 0.15
+   },
+   "QTs": {
+    "allin": 1
+   },
+   "Q9s": {
+    "call": 0.4
+   },
+   "JJ": {
+    "allin": 1
+   },
+   "JTs": {
+    "allin": 1
+   },
+   "J9s": {
+    "call": 0.5
+   },
+   "TT": {
+    "allin": 1
+   },
+   "T9s": {
+    "allin": 1
+   },
+   "98s": {
+    "call": 0.85
+   },
+   "87s": {
+    "call": 0.5
+   },
+   "76s": {
+    "call": 0.4
+   },
+   "65s": {
+    "call": 0.3
+   }
+  },
+  "T20_VS_OPEN_SB_vs_UTG": {
+   "22": {
+    "call": 0.1
+   },
+   "33": {
+    "call": 0.15
+   },
+   "44": {
+    "allin": 1
+   },
+   "55": {
+    "allin": 1
+   },
+   "66": {
+    "allin": 1
+   },
+   "77": {
+    "allin": 1
+   },
+   "88": {
+    "allin": 1
+   },
+   "99": {
+    "allin": 1
+   },
+   "AA": {
+    "3bet": 0.3,
+    "allin": 0.7
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 1
+   },
+   "AQs": {
+    "allin": 1
+   },
+   "AQo": {
+    "allin": 1
+   },
+   "AJs": {
+    "allin": 1
+   },
+   "AJo": {
+    "allin": 1
+   },
+   "ATs": {
+    "allin": 1
+   },
+   "A9s": {
+    "allin": 1
+   },
+   "A8s": {
+    "call": 0.15
+   },
+   "KK": {
+    "3bet": 0.3,
+    "allin": 0.7
+   },
+   "KQs": {
+    "allin": 1
+   },
+   "KQo": {
+    "allin": 1
+   },
+   "KJs": {
+    "allin": 1
+   },
+   "KTs": {
+    "allin": 1
+   },
+   "K9s": {
+    "call": 0.2
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "allin": 1
+   },
+   "QTs": {
+    "allin": 1
+   },
+   "Q9s": {
+    "call": 0.15
+   },
+   "JJ": {
+    "allin": 1
+   },
+   "JTs": {
+    "allin": 1
+   },
+   "J9s": {
+    "call": 0.2
+   },
+   "TT": {
+    "allin": 1
+   },
+   "T9s": {
+    "allin": 1
+   },
+   "98s": {
+    "call": 0.2
+   },
+   "87s": {
+    "call": 0.15
+   },
+   "76s": {
+    "call": 0.1
+   }
+  },
+  "T20_VS_OPEN_BB_vs_UTG": {
+   "22": {
+    "call": 1
+   },
+   "33": {
+    "call": 1
+   },
+   "44": {
+    "call": 1
+   },
+   "55": {
+    "call": 1
+   },
+   "66": {
+    "call": 1
+   },
+   "77": {
+    "allin": 1
+   },
+   "88": {
+    "allin": 1
+   },
+   "99": {
+    "allin": 1
+   },
+   "AA": {
+    "3bet": 0.3,
+    "allin": 0.7
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 1
+   },
+   "AQs": {
+    "allin": 1
+   },
+   "AQo": {
+    "allin": 1
+   },
+   "AJs": {
+    "allin": 1
+   },
+   "AJo": {
+    "allin": 1
+   },
+   "ATs": {
+    "call": 1
+   },
+   "ATo": {
+    "call": 1
+   },
+   "A9s": {
+    "call": 1
+   },
+   "A9o": {
+    "call": 1
+   },
+   "A8s": {
+    "call": 1
+   },
+   "A8o": {
+    "call": 1
+   },
+   "A7s": {
+    "call": 1
+   },
+   "A7o": {
+    "call": 1
+   },
+   "A6s": {
+    "call": 1
+   },
+   "A6o": {
+    "call": 1
+   },
+   "A5s": {
+    "call": 1
+   },
+   "A5o": {
+    "call": 1
+   },
+   "A4s": {
+    "call": 1
+   },
+   "A4o": {
+    "call": 1
+   },
+   "A3s": {
+    "call": 1
+   },
+   "A3o": {
+    "call": 1
+   },
+   "A2s": {
+    "call": 1
+   },
+   "A2o": {
+    "call": 1
+   },
+   "KK": {
+    "3bet": 0.3,
+    "allin": 0.7
+   },
+   "KQs": {
+    "call": 1
+   },
+   "KQo": {
+    "call": 1
+   },
+   "KJs": {
+    "call": 1
+   },
+   "KJo": {
+    "call": 1
+   },
+   "KTs": {
+    "call": 1
+   },
+   "KTo": {
+    "call": 1
+   },
+   "K9s": {
+    "call": 1
+   },
+   "K9o": {
+    "call": 1
+   },
+   "K8s": {
+    "call": 1
+   },
+   "K8o": {
+    "call": 0.7
+   },
+   "K7s": {
+    "call": 1
+   },
+   "K7o": {
+    "call": 0.15
+   },
+   "K6s": {
+    "call": 1
+   },
+   "K5s": {
+    "call": 1
+   },
+   "K4s": {
+    "call": 1
+   },
+   "K3s": {
+    "call": 1
+   },
+   "K2s": {
+    "call": 1
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "call": 1
+   },
+   "QJo": {
+    "call": 1
+   },
+   "QTs": {
+    "call": 1
+   },
+   "QTo": {
+    "call": 1
+   },
+   "Q9s": {
+    "call": 1
+   },
+   "Q9o": {
+    "call": 1
+   },
+   "Q8s": {
+    "call": 1
+   },
+   "Q8o": {
+    "call": 0.2
+   },
+   "Q7s": {
+    "call": 1
+   },
+   "Q6s": {
+    "call": 1
+   },
+   "Q5s": {
+    "call": 1
+   },
+   "Q4s": {
+    "call": 0.25
+   },
+   "Q3s": {
+    "call": 0.2
+   },
+   "Q2s": {
+    "call": 0.15
+   },
+   "JJ": {
+    "allin": 1
+   },
+   "JTs": {
+    "call": 1
+   },
+   "JTo": {
+    "call": 1
+   },
+   "J9s": {
+    "call": 1
+   },
+   "J9o": {
+    "call": 1
+   },
+   "J8s": {
+    "call": 1
+   },
+   "J8o": {
+    "call": 0.2
+   },
+   "J7s": {
+    "call": 1
+   },
+   "J6s": {
+    "call": 0.3
+   },
+   "J5s": {
+    "call": 0.25
+   },
+   "TT": {
+    "allin": 1
+   },
+   "T9s": {
+    "call": 1
+   },
+   "T9o": {
+    "call": 1
+   },
+   "T8s": {
+    "call": 1
+   },
+   "T8o": {
+    "call": 0.25
+   },
+   "T7s": {
+    "call": 1
+   },
+   "T6s": {
+    "call": 0.3
+   },
+   "98s": {
+    "call": 1
+   },
+   "98o": {
+    "call": 0.2
+   },
+   "97s": {
+    "call": 1
+   },
+   "97o": {
+    "call": 0.15
+   },
+   "96s": {
+    "call": 1
+   },
+   "95s": {
+    "call": 0.25
+   },
+   "87s": {
+    "call": 1
+   },
+   "87o": {
+    "call": 0.2
+   },
+   "86s": {
+    "call": 1
+   },
+   "85s": {
+    "call": 1
+   },
+   "84s": {
+    "call": 0.2
+   },
+   "76s": {
+    "call": 1
+   },
+   "76o": {
+    "call": 0.15
+   },
+   "75s": {
+    "call": 1
+   },
+   "74s": {
+    "call": 0.25
+   },
+   "73s": {
+    "call": 0.15
+   },
+   "65s": {
+    "call": 1
+   },
+   "63s": {
+    "call": 0.2
+   },
+   "54s": {
+    "call": 1
+   },
+   "53s": {
+    "call": 0.35
+   },
+   "52s": {
+    "call": 0.2
+   },
+   "43s": {
+    "call": 0.3
+   },
+   "42s": {
+    "call": 0.15
+   }
+  },
+  "T20_VS_OPEN_CO_vs_HJ": {
+   "33": {
+    "allin": 1
+   },
+   "44": {
+    "allin": 1
+   },
+   "55": {
+    "allin": 1
+   },
+   "66": {
+    "allin": 1
+   },
+   "77": {
+    "allin": 1
+   },
+   "88": {
+    "allin": 1
+   },
+   "99": {
+    "allin": 1
+   },
+   "AA": {
+    "3bet": 0.3,
+    "allin": 0.7
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 1
+   },
+   "AQs": {
+    "allin": 1
+   },
+   "AQo": {
+    "allin": 1
+   },
+   "AJs": {
+    "allin": 1
+   },
+   "AJo": {
+    "allin": 1
+   },
+   "ATs": {
+    "allin": 1
+   },
+   "ATo": {
+    "allin": 1
+   },
+   "A9s": {
+    "allin": 1
+   },
+   "A8s": {
+    "allin": 1
+   },
+   "A7s": {
+    "allin": 1
+   },
+   "A6s": {
+    "allin": 1
+   },
+   "A5s": {
+    "allin": 1
+   },
+   "A4s": {
+    "allin": 1
+   },
+   "KK": {
+    "3bet": 0.3,
+    "allin": 0.7
+   },
+   "KQs": {
+    "allin": 1
+   },
+   "KQo": {
+    "allin": 1
+   },
+   "KJs": {
+    "allin": 1
+   },
+   "KJo": {
+    "call": 0.15
+   },
+   "KTs": {
+    "allin": 1
+   },
+   "K9s": {
+    "call": 0.45
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "allin": 1
+   },
+   "QTs": {
+    "allin": 1
+   },
+   "Q9s": {
+    "call": 0.3
+   },
+   "JJ": {
+    "allin": 1
+   },
+   "JTs": {
+    "allin": 1
+   },
+   "J9s": {
+    "allin": 1
+   },
+   "TT": {
+    "allin": 1
+   },
+   "T9s": {
+    "allin": 1
+   },
+   "98s": {
+    "call": 0.55
+   },
+   "87s": {
+    "call": 0.45
+   },
+   "76s": {
+    "call": 0.3
+   },
+   "65s": {
+    "call": 0.25
+   }
+  },
+  "T20_VS_OPEN_BTN_vs_HJ": {
+   "22": {
+    "call": 0.15
+   },
+   "33": {
+    "allin": 1
+   },
+   "44": {
+    "allin": 1
+   },
+   "55": {
+    "allin": 1
+   },
+   "66": {
+    "allin": 1
+   },
+   "77": {
+    "allin": 1
+   },
+   "88": {
+    "allin": 1
+   },
+   "99": {
+    "allin": 1
+   },
+   "AA": {
+    "3bet": 0.3,
+    "allin": 0.7
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 1
+   },
+   "AQs": {
+    "allin": 1
+   },
+   "AQo": {
+    "allin": 1
+   },
+   "AJs": {
+    "allin": 1
+   },
+   "AJo": {
+    "allin": 1
+   },
+   "ATs": {
+    "allin": 1
+   },
+   "ATo": {
+    "allin": 1
+   },
+   "A9s": {
+    "allin": 1
+   },
+   "A8s": {
+    "allin": 1
+   },
+   "A7s": {
+    "allin": 1
+   },
+   "A6s": {
+    "allin": 1
+   },
+   "A5s": {
+    "allin": 1
+   },
+   "A4s": {
+    "allin": 1
+   },
+   "KK": {
+    "3bet": 0.3,
+    "allin": 0.7
+   },
+   "KQs": {
+    "allin": 1
+   },
+   "KQo": {
+    "allin": 1
+   },
+   "KJs": {
+    "allin": 1
+   },
+   "KJo": {
+    "call": 0.25
+   },
+   "KTs": {
+    "allin": 1
+   },
+   "K9s": {
+    "call": 0.6
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "allin": 1
+   },
+   "QJo": {
+    "call": 0.15
+   },
+   "QTs": {
+    "allin": 1
+   },
+   "Q9s": {
+    "call": 0.45
+   },
+   "JJ": {
+    "allin": 1
+   },
+   "JTs": {
+    "allin": 1
+   },
+   "J9s": {
+    "allin": 1
+   },
+   "TT": {
+    "allin": 1
+   },
+   "T9s": {
+    "allin": 1
+   },
+   "98s": {
+    "call": 0.85
+   },
+   "87s": {
+    "call": 0.85
+   },
+   "76s": {
+    "call": 0.6
+   },
+   "65s": {
+    "call": 0.35
+   }
+  },
+  "T20_VS_OPEN_SB_vs_HJ": {
+   "22": {
+    "allin": 1
+   },
+   "33": {
+    "allin": 1
+   },
+   "44": {
+    "allin": 1
+   },
+   "55": {
+    "allin": 1
+   },
+   "66": {
+    "allin": 1
+   },
+   "77": {
+    "allin": 1
+   },
+   "88": {
+    "allin": 1
+   },
+   "99": {
+    "allin": 1
+   },
+   "AA": {
+    "3bet": 0.3,
+    "allin": 0.7
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 1
+   },
+   "AQs": {
+    "allin": 1
+   },
+   "AQo": {
+    "allin": 1
+   },
+   "AJs": {
+    "allin": 1
+   },
+   "AJo": {
+    "allin": 1
+   },
+   "ATs": {
+    "allin": 1
+   },
+   "ATo": {
+    "allin": 1
+   },
+   "A9s": {
+    "allin": 1
+   },
+   "A9o": {
+    "allin": 1
+   },
+   "A8s": {
+    "allin": 1
+   },
+   "A7s": {
+    "allin": 1
+   },
+   "A6s": {
+    "allin": 1
+   },
+   "A5s": {
+    "allin": 1
+   },
+   "A4s": {
+    "allin": 1
+   },
+   "KK": {
+    "3bet": 0.3,
+    "allin": 0.7
+   },
+   "KQs": {
+    "allin": 1
+   },
+   "KQo": {
+    "allin": 1
+   },
+   "KJs": {
+    "allin": 1
+   },
+   "KTs": {
+    "allin": 1
+   },
+   "K9s": {
+    "call": 0.25
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "allin": 1
+   },
+   "QTs": {
+    "allin": 1
+   },
+   "Q9s": {
+    "allin": 1
+   },
+   "JJ": {
+    "allin": 1
+   },
+   "JTs": {
+    "allin": 1
+   },
+   "J9s": {
+    "allin": 1
+   },
+   "TT": {
+    "allin": 1
+   },
+   "T9s": {
+    "allin": 1
+   },
+   "98s": {
+    "allin": 1
+   },
+   "87s": {
+    "call": 0.2
+   },
+   "76s": {
+    "call": 0.15
+   }
+  },
+  "T20_VS_OPEN_BB_vs_HJ": {
+   "22": {
+    "call": 1
+   },
+   "33": {
+    "call": 1
+   },
+   "44": {
+    "call": 1
+   },
+   "55": {
+    "allin": 1
+   },
+   "66": {
+    "allin": 1
+   },
+   "77": {
+    "allin": 1
+   },
+   "88": {
+    "allin": 1
+   },
+   "99": {
+    "allin": 1
+   },
+   "AA": {
+    "3bet": 0.3,
+    "allin": 0.7
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 1
+   },
+   "AQs": {
+    "allin": 1
+   },
+   "AQo": {
+    "allin": 1
+   },
+   "AJs": {
+    "allin": 1
+   },
+   "AJo": {
+    "allin": 1
+   },
+   "ATs": {
+    "allin": 1
+   },
+   "ATo": {
+    "allin": 1
+   },
+   "A9s": {
+    "allin": 1
+   },
+   "A9o": {
+    "call": 1
+   },
+   "A8s": {
+    "call": 1
+   },
+   "A8o": {
+    "call": 1
+   },
+   "A7s": {
+    "call": 1
+   },
+   "A7o": {
+    "call": 1
+   },
+   "A6s": {
+    "call": 1
+   },
+   "A6o": {
+    "call": 1
+   },
+   "A5s": {
+    "call": 1
+   },
+   "A5o": {
+    "call": 1
+   },
+   "A4s": {
+    "call": 1
+   },
+   "A4o": {
+    "call": 1
+   },
+   "A3s": {
+    "call": 1
+   },
+   "A3o": {
+    "call": 1
+   },
+   "A2s": {
+    "call": 1
+   },
+   "A2o": {
+    "call": 1
+   },
+   "KK": {
+    "3bet": 0.3,
+    "allin": 0.7
+   },
+   "KQs": {
+    "allin": 1
+   },
+   "KQo": {
+    "call": 1
+   },
+   "KJs": {
+    "call": 1
+   },
+   "KJo": {
+    "call": 1
+   },
+   "KTs": {
+    "call": 1
+   },
+   "KTo": {
+    "call": 1
+   },
+   "K9s": {
+    "call": 1
+   },
+   "K9o": {
+    "call": 1
+   },
+   "K8s": {
+    "call": 1
+   },
+   "K8o": {
+    "call": 1
+   },
+   "K7s": {
+    "call": 1
+   },
+   "K7o": {
+    "call": 1
+   },
+   "K6s": {
+    "call": 1
+   },
+   "K6o": {
+    "call": 1
+   },
+   "K5s": {
+    "call": 1
+   },
+   "K5o": {
+    "call": 1
+   },
+   "K4s": {
+    "call": 1
+   },
+   "K4o": {
+    "call": 1
+   },
+   "K3s": {
+    "call": 1
+   },
+   "K3o": {
+    "call": 0.4
+   },
+   "K2s": {
+    "call": 1
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "call": 1
+   },
+   "QJo": {
+    "call": 1
+   },
+   "QTs": {
+    "call": 1
+   },
+   "QTo": {
+    "call": 1
+   },
+   "Q9s": {
+    "call": 1
+   },
+   "Q9o": {
+    "call": 1
+   },
+   "Q8s": {
+    "call": 1
+   },
+   "Q8o": {
+    "call": 1
+   },
+   "Q7s": {
+    "call": 1
+   },
+   "Q6s": {
+    "call": 1
+   },
+   "Q5s": {
+    "call": 1
+   },
+   "Q4s": {
+    "call": 1
+   },
+   "Q3s": {
+    "call": 1
+   },
+   "Q2s": {
+    "call": 1
+   },
+   "JJ": {
+    "allin": 1
+   },
+   "JTs": {
+    "call": 1
+   },
+   "JTo": {
+    "call": 1
+   },
+   "J9s": {
+    "call": 1
+   },
+   "J9o": {
+    "call": 1
+   },
+   "J8s": {
+    "call": 1
+   },
+   "J8o": {
+    "call": 0.2
+   },
+   "J7s": {
+    "call": 1
+   },
+   "J6s": {
+    "call": 1
+   },
+   "J5s": {
+    "call": 1
+   },
+   "TT": {
+    "allin": 1
+   },
+   "T9s": {
+    "call": 1
+   },
+   "T9o": {
+    "call": 1
+   },
+   "T8s": {
+    "call": 1
+   },
+   "T8o": {
+    "call": 0.25
+   },
+   "T7s": {
+    "call": 1
+   },
+   "T6s": {
+    "call": 1
+   },
+   "98s": {
+    "call": 1
+   },
+   "98o": {
+    "call": 1
+   },
+   "97s": {
+    "call": 1
+   },
+   "97o": {
+    "call": 0.15
+   },
+   "96s": {
+    "call": 1
+   },
+   "95s": {
+    "call": 1
+   },
+   "87s": {
+    "call": 1
+   },
+   "87o": {
+    "call": 0.2
+   },
+   "86s": {
+    "call": 1
+   },
+   "85s": {
+    "call": 1
+   },
+   "84s": {
+    "call": 0.2
+   },
+   "76s": {
+    "call": 1
+   },
+   "76o": {
+    "call": 0.15
+   },
+   "75s": {
+    "call": 1
+   },
+   "74s": {
+    "call": 0.25
+   },
+   "73s": {
+    "call": 0.15
+   },
+   "65s": {
+    "call": 1
+   },
+   "65o": {
+    "call": 0.15
+   },
+   "64s": {
+    "call": 1
+   },
+   "63s": {
+    "call": 0.2
+   },
+   "54s": {
+    "call": 1
+   },
+   "53s": {
+    "call": 0.4
+   },
+   "52s": {
+    "call": 0.2
+   },
+   "43s": {
+    "call": 0.35
+   },
+   "42s": {
+    "call": 0.15
+   },
+   "32s": {
+    "call": 0.15
+   }
+  },
+  "T20_VS_OPEN_BTN_vs_CO": {
+   "22": {
+    "allin": 1
+   },
+   "33": {
+    "allin": 1
+   },
+   "44": {
+    "allin": 1
+   },
+   "55": {
+    "allin": 1
+   },
+   "66": {
+    "allin": 1
+   },
+   "77": {
+    "allin": 1
+   },
+   "88": {
+    "allin": 1
+   },
+   "99": {
+    "allin": 1
+   },
+   "AA": {
+    "3bet": 0.3,
+    "allin": 0.7
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 1
+   },
+   "AQs": {
+    "allin": 1
+   },
+   "AQo": {
+    "allin": 1
+   },
+   "AJs": {
+    "allin": 1
+   },
+   "AJo": {
+    "allin": 1
+   },
+   "ATs": {
+    "allin": 1
+   },
+   "ATo": {
+    "allin": 1
+   },
+   "A9s": {
+    "allin": 1
+   },
+   "A9o": {
+    "allin": 1
+   },
+   "A8s": {
+    "allin": 1
+   },
+   "A8o": {
+    "allin": 1
+   },
+   "A7s": {
+    "allin": 1
+   },
+   "A6s": {
+    "allin": 1
+   },
+   "A5s": {
+    "allin": 1
+   },
+   "A4s": {
+    "allin": 1
+   },
+   "A3s": {
+    "allin": 1
+   },
+   "A2s": {
+    "allin": 1
+   },
+   "KK": {
+    "3bet": 0.3,
+    "allin": 0.7
+   },
+   "KQs": {
+    "allin": 1
+   },
+   "KQo": {
+    "allin": 1
+   },
+   "KJs": {
+    "allin": 1
+   },
+   "KJo": {
+    "allin": 1
+   },
+   "KTs": {
+    "allin": 1
+   },
+   "K9s": {
+    "call": 0.6
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "allin": 1
+   },
+   "QJo": {
+    "call": 0.4
+   },
+   "QTs": {
+    "allin": 1
+   },
+   "Q9s": {
+    "allin": 1
+   },
+   "JJ": {
+    "allin": 1
+   },
+   "JTs": {
+    "allin": 1
+   },
+   "J9s": {
+    "allin": 1
+   },
+   "TT": {
+    "allin": 1
+   },
+   "T9s": {
+    "allin": 1
+   },
+   "T8s": {
+    "call": 1
+   },
+   "98s": {
+    "call": 0.7
+   },
+   "97s": {
+    "call": 1
+   },
+   "87s": {
+    "call": 0.7
+   },
+   "76s": {
+    "call": 0.6
+   },
+   "65s": {
+    "call": 0.6
+   }
+  },
+  "T20_VS_OPEN_SB_vs_CO": {
+   "22": {
+    "allin": 1
+   },
+   "33": {
+    "allin": 1
+   },
+   "44": {
+    "allin": 1
+   },
+   "55": {
+    "allin": 1
+   },
+   "66": {
+    "allin": 1
+   },
+   "77": {
+    "allin": 1
+   },
+   "88": {
+    "allin": 1
+   },
+   "99": {
+    "allin": 1
+   },
+   "AA": {
+    "3bet": 0.3,
+    "allin": 0.7
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 1
+   },
+   "AQs": {
+    "allin": 1
+   },
+   "AQo": {
+    "allin": 1
+   },
+   "AJs": {
+    "allin": 1
+   },
+   "AJo": {
+    "allin": 1
+   },
+   "ATs": {
+    "allin": 1
+   },
+   "ATo": {
+    "allin": 1
+   },
+   "A9s": {
+    "allin": 1
+   },
+   "A9o": {
+    "allin": 1
+   },
+   "A8s": {
+    "allin": 1
+   },
+   "A8o": {
+    "allin": 1
+   },
+   "A7s": {
+    "allin": 1
+   },
+   "A7o": {
+    "allin": 1
+   },
+   "A6s": {
+    "allin": 1
+   },
+   "A5s": {
+    "allin": 1
+   },
+   "A4s": {
+    "allin": 1
+   },
+   "A3s": {
+    "allin": 1
+   },
+   "A2s": {
+    "allin": 1
+   },
+   "KK": {
+    "3bet": 0.3,
+    "allin": 0.7
+   },
+   "KQs": {
+    "allin": 1
+   },
+   "KQo": {
+    "allin": 1
+   },
+   "KJs": {
+    "allin": 1
+   },
+   "KJo": {
+    "allin": 1
+   },
+   "KTs": {
+    "allin": 1
+   },
+   "K9s": {
+    "allin": 1
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "allin": 1
+   },
+   "QTs": {
+    "allin": 1
+   },
+   "Q9s": {
+    "allin": 1
+   },
+   "JJ": {
+    "allin": 1
+   },
+   "JTs": {
+    "allin": 1
+   },
+   "J9s": {
+    "allin": 1
+   },
+   "TT": {
+    "allin": 1
+   },
+   "T9s": {
+    "allin": 1
+   },
+   "98s": {
+    "allin": 1
+   },
+   "87s": {
+    "call": 0.2
+   },
+   "76s": {
+    "call": 0.15
+   }
+  },
+  "T20_VS_OPEN_BB_vs_CO": {
+   "22": {
+    "call": 1
+   },
+   "33": {
+    "call": 1
+   },
+   "44": {
+    "call": 1
+   },
+   "55": {
+    "allin": 1
+   },
+   "66": {
+    "allin": 1
+   },
+   "77": {
+    "allin": 1
+   },
+   "88": {
+    "allin": 1
+   },
+   "99": {
+    "allin": 1
+   },
+   "AA": {
+    "3bet": 0.3,
+    "allin": 0.7
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 1
+   },
+   "AQs": {
+    "allin": 1
+   },
+   "AQo": {
+    "allin": 1
+   },
+   "AJs": {
+    "allin": 1
+   },
+   "AJo": {
+    "allin": 1
+   },
+   "ATs": {
+    "allin": 1
+   },
+   "ATo": {
+    "allin": 1
+   },
+   "A9s": {
+    "allin": 1
+   },
+   "A9o": {
+    "allin": 1
+   },
+   "A8s": {
+    "allin": 1
+   },
+   "A8o": {
+    "call": 1
+   },
+   "A7s": {
+    "allin": 1
+   },
+   "A7o": {
+    "call": 1
+   },
+   "A6s": {
+    "call": 1
+   },
+   "A6o": {
+    "call": 1
+   },
+   "A5s": {
+    "call": 1
+   },
+   "A5o": {
+    "call": 1
+   },
+   "A4s": {
+    "call": 1
+   },
+   "A4o": {
+    "call": 1
+   },
+   "A3s": {
+    "call": 1
+   },
+   "A3o": {
+    "call": 1
+   },
+   "A2s": {
+    "call": 1
+   },
+   "A2o": {
+    "call": 1
+   },
+   "KK": {
+    "3bet": 0.3,
+    "allin": 0.7
+   },
+   "KQs": {
+    "allin": 1
+   },
+   "KQo": {
+    "allin": 1
+   },
+   "KJs": {
+    "allin": 1
+   },
+   "KJo": {
+    "call": 1
+   },
+   "KTs": {
+    "allin": 1
+   },
+   "KTo": {
+    "call": 1
+   },
+   "K9s": {
+    "call": 1
+   },
+   "K9o": {
+    "call": 1
+   },
+   "K8s": {
+    "call": 1
+   },
+   "K8o": {
+    "call": 1
+   },
+   "K7s": {
+    "call": 1
+   },
+   "K7o": {
+    "call": 1
+   },
+   "K6s": {
+    "call": 1
+   },
+   "K6o": {
+    "call": 1
+   },
+   "K5s": {
+    "call": 1
+   },
+   "K5o": {
+    "call": 1
+   },
+   "K4s": {
+    "call": 1
+   },
+   "K4o": {
+    "call": 1
+   },
+   "K3s": {
+    "call": 1
+   },
+   "K3o": {
+    "call": 1
+   },
+   "K2s": {
+    "call": 1
+   },
+   "K2o": {
+    "call": 1
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "call": 1
+   },
+   "QJo": {
+    "call": 1
+   },
+   "QTs": {
+    "call": 1
+   },
+   "QTo": {
+    "call": 1
+   },
+   "Q9s": {
+    "call": 1
+   },
+   "Q9o": {
+    "call": 1
+   },
+   "Q8s": {
+    "call": 1
+   },
+   "Q8o": {
+    "call": 1
+   },
+   "Q7s": {
+    "call": 1
+   },
+   "Q7o": {
+    "call": 1
+   },
+   "Q6s": {
+    "call": 1
+   },
+   "Q6o": {
+    "call": 1
+   },
+   "Q5s": {
+    "call": 1
+   },
+   "Q5o": {
+    "call": 1
+   },
+   "Q4s": {
+    "call": 1
+   },
+   "Q4o": {
+    "call": 1
+   },
+   "Q3s": {
+    "call": 1
+   },
+   "Q2s": {
+    "call": 1
+   },
+   "JJ": {
+    "allin": 1
+   },
+   "JTs": {
+    "call": 1
+   },
+   "JTo": {
+    "call": 1
+   },
+   "J9s": {
+    "call": 1
+   },
+   "J9o": {
+    "call": 1
+   },
+   "J8s": {
+    "call": 1
+   },
+   "J8o": {
+    "call": 1
+   },
+   "J7s": {
+    "call": 1
+   },
+   "J7o": {
+    "call": 1
+   },
+   "J6s": {
+    "call": 1
+   },
+   "J5s": {
+    "call": 1
+   },
+   "J4s": {
+    "call": 1
+   },
+   "J3s": {
+    "call": 1
+   },
+   "J2s": {
+    "call": 1
+   },
+   "TT": {
+    "allin": 1
+   },
+   "T9s": {
+    "call": 1
+   },
+   "T9o": {
+    "call": 1
+   },
+   "T8s": {
+    "call": 1
+   },
+   "T8o": {
+    "call": 1
+   },
+   "T7s": {
+    "call": 1
+   },
+   "T7o": {
+    "call": 1
+   },
+   "T6s": {
+    "call": 1
+   },
+   "T5s": {
+    "call": 1
+   },
+   "T4s": {
+    "call": 1
+   },
+   "98s": {
+    "call": 1
+   },
+   "98o": {
+    "call": 1
+   },
+   "97s": {
+    "call": 1
+   },
+   "97o": {
+    "call": 1
+   },
+   "96s": {
+    "call": 1
+   },
+   "95s": {
+    "call": 1
+   },
+   "87s": {
+    "call": 1
+   },
+   "87o": {
+    "call": 1
+   },
+   "86s": {
+    "call": 1
+   },
+   "85s": {
+    "call": 1
+   },
+   "84s": {
+    "call": 0.3
+   },
+   "76s": {
+    "call": 1
+   },
+   "76o": {
+    "call": 0.3
+   },
+   "75s": {
+    "call": 1
+   },
+   "74s": {
+    "call": 1
+   },
+   "73s": {
+    "call": 0.25
+   },
+   "65s": {
+    "call": 1
+   },
+   "65o": {
+    "call": 0.2
+   },
+   "64s": {
+    "call": 1
+   },
+   "63s": {
+    "call": 0.3
+   },
+   "54s": {
+    "call": 1
+   },
+   "53s": {
+    "call": 1
+   },
+   "52s": {
+    "call": 0.3
+   },
+   "43s": {
+    "call": 0.45
+   },
+   "42s": {
+    "call": 0.25
+   },
+   "32s": {
+    "call": 0.2
+   }
+  },
+  "T20_VS_OPEN_SB_vs_BTN": {
+   "22": {
+    "allin": 1
+   },
+   "33": {
+    "allin": 1
+   },
+   "44": {
+    "allin": 1
+   },
+   "55": {
+    "allin": 1
+   },
+   "66": {
+    "allin": 1
+   },
+   "77": {
+    "allin": 1
+   },
+   "88": {
+    "allin": 1
+   },
+   "99": {
+    "allin": 1
+   },
+   "AA": {
+    "3bet": 0.3,
+    "allin": 0.7
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 1
+   },
+   "AQs": {
+    "allin": 1
+   },
+   "AQo": {
+    "allin": 1
+   },
+   "AJs": {
+    "allin": 1
+   },
+   "AJo": {
+    "allin": 1
+   },
+   "ATs": {
+    "allin": 1
+   },
+   "ATo": {
+    "allin": 1
+   },
+   "A9s": {
+    "allin": 1
+   },
+   "A9o": {
+    "allin": 1
+   },
+   "A8s": {
+    "allin": 1
+   },
+   "A8o": {
+    "allin": 1
+   },
+   "A7s": {
+    "allin": 1
+   },
+   "A7o": {
+    "allin": 1
+   },
+   "A6s": {
+    "allin": 1
+   },
+   "A6o": {
+    "allin": 1
+   },
+   "A5s": {
+    "allin": 1
+   },
+   "A5o": {
+    "allin": 1
+   },
+   "A4s": {
+    "allin": 1
+   },
+   "A4o": {
+    "allin": 1
+   },
+   "A3s": {
+    "allin": 1
+   },
+   "A3o": {
+    "allin": 1
+   },
+   "A2s": {
+    "allin": 1
+   },
+   "A2o": {
+    "allin": 1
+   },
+   "KK": {
+    "3bet": 0.3,
+    "allin": 0.7
+   },
+   "KQs": {
+    "allin": 1
+   },
+   "KQo": {
+    "allin": 1
+   },
+   "KJs": {
+    "allin": 1
+   },
+   "KJo": {
+    "allin": 1
+   },
+   "KTs": {
+    "allin": 1
+   },
+   "KTo": {
+    "allin": 1
+   },
+   "K9s": {
+    "allin": 1
+   },
+   "K8s": {
+    "allin": 1
+   },
+   "K7s": {
+    "allin": 1
+   },
+   "K6s": {
+    "allin": 1
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "allin": 1
+   },
+   "QJo": {
+    "allin": 1
+   },
+   "QTs": {
+    "allin": 1
+   },
+   "Q9s": {
+    "allin": 1
+   },
+   "Q8s": {
+    "allin": 1
+   },
+   "JJ": {
+    "allin": 1
+   },
+   "JTs": {
+    "allin": 1
+   },
+   "JTo": {
+    "allin": 1
+   },
+   "J9s": {
+    "allin": 1
+   },
+   "J8s": {
+    "allin": 1
+   },
+   "TT": {
+    "allin": 1
+   },
+   "T9s": {
+    "allin": 1
+   },
+   "T8s": {
+    "allin": 1
+   },
+   "98s": {
+    "allin": 1
+   },
+   "97s": {
+    "call": 0.3
+   },
+   "87s": {
+    "allin": 1
+   },
+   "86s": {
+    "call": 0.25
+   },
+   "76s": {
+    "allin": 1
+   },
+   "75s": {
+    "call": 0.2
+   },
+   "65s": {
+    "call": 0.45
+   },
+   "54s": {
+    "call": 0.3
+   }
+  },
+  "T20_VS_OPEN_BB_vs_BTN": {
+   "22": {
+    "call": 1
+   },
+   "33": {
+    "call": 1
+   },
+   "44": {
+    "call": 1
+   },
+   "55": {
+    "allin": 1
+   },
+   "66": {
+    "allin": 1
+   },
+   "77": {
+    "allin": 1
+   },
+   "88": {
+    "allin": 1
+   },
+   "99": {
+    "allin": 1
+   },
+   "AA": {
+    "3bet": 0.3,
+    "allin": 0.7
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 1
+   },
+   "AQs": {
+    "allin": 1
+   },
+   "AQo": {
+    "allin": 1
+   },
+   "AJs": {
+    "allin": 1
+   },
+   "AJo": {
+    "allin": 1
+   },
+   "ATs": {
+    "allin": 1
+   },
+   "ATo": {
+    "allin": 1
+   },
+   "A9s": {
+    "allin": 1
+   },
+   "A9o": {
+    "allin": 1
+   },
+   "A8s": {
+    "allin": 1
+   },
+   "A8o": {
+    "allin": 1
+   },
+   "A7s": {
+    "allin": 1
+   },
+   "A7o": {
+    "allin": 1
+   },
+   "A6s": {
+    "allin": 1
+   },
+   "A6o": {
+    "call": 1
+   },
+   "A5s": {
+    "allin": 1
+   },
+   "A5o": {
+    "call": 1
+   },
+   "A4s": {
+    "allin": 1
+   },
+   "A4o": {
+    "call": 1
+   },
+   "A3s": {
+    "call": 1
+   },
+   "A3o": {
+    "call": 1
+   },
+   "A2s": {
+    "call": 1
+   },
+   "A2o": {
+    "call": 1
+   },
+   "KK": {
+    "3bet": 0.3,
+    "allin": 0.7
+   },
+   "KQs": {
+    "allin": 1
+   },
+   "KQo": {
+    "allin": 1
+   },
+   "KJs": {
+    "allin": 1
+   },
+   "KJo": {
+    "allin": 1
+   },
+   "KTs": {
+    "allin": 1
+   },
+   "KTo": {
+    "allin": 1
+   },
+   "K9s": {
+    "allin": 1
+   },
+   "K9o": {
+    "call": 1
+   },
+   "K8s": {
+    "call": 1
+   },
+   "K8o": {
+    "call": 1
+   },
+   "K7s": {
+    "call": 1
+   },
+   "K7o": {
+    "call": 1
+   },
+   "K6s": {
+    "call": 1
+   },
+   "K6o": {
+    "call": 1
+   },
+   "K5s": {
+    "call": 1
+   },
+   "K5o": {
+    "call": 1
+   },
+   "K4s": {
+    "call": 1
+   },
+   "K4o": {
+    "call": 1
+   },
+   "K3s": {
+    "call": 1
+   },
+   "K3o": {
+    "call": 1
+   },
+   "K2s": {
+    "call": 1
+   },
+   "K2o": {
+    "call": 1
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "allin": 1
+   },
+   "QJo": {
+    "call": 1
+   },
+   "QTs": {
+    "call": 1
+   },
+   "QTo": {
+    "call": 1
+   },
+   "Q9s": {
+    "call": 1
+   },
+   "Q9o": {
+    "call": 1
+   },
+   "Q8s": {
+    "call": 1
+   },
+   "Q8o": {
+    "call": 1
+   },
+   "Q7s": {
+    "call": 1
+   },
+   "Q7o": {
+    "call": 1
+   },
+   "Q6s": {
+    "call": 1
+   },
+   "Q6o": {
+    "call": 1
+   },
+   "Q5s": {
+    "call": 1
+   },
+   "Q5o": {
+    "call": 1
+   },
+   "Q4s": {
+    "call": 1
+   },
+   "Q4o": {
+    "call": 1
+   },
+   "Q3s": {
+    "call": 1
+   },
+   "Q3o": {
+    "call": 1
+   },
+   "Q2s": {
+    "call": 1
+   },
+   "Q2o": {
+    "call": 1
+   },
+   "JJ": {
+    "allin": 1
+   },
+   "JTs": {
+    "call": 1
+   },
+   "JTo": {
+    "call": 1
+   },
+   "J9s": {
+    "call": 1
+   },
+   "J9o": {
+    "call": 1
+   },
+   "J8s": {
+    "call": 1
+   },
+   "J8o": {
+    "call": 1
+   },
+   "J7s": {
+    "call": 1
+   },
+   "J7o": {
+    "call": 1
+   },
+   "J6s": {
+    "call": 1
+   },
+   "J6o": {
+    "call": 1
+   },
+   "J5s": {
+    "call": 1
+   },
+   "J5o": {
+    "call": 1
+   },
+   "J4s": {
+    "call": 1
+   },
+   "J4o": {
+    "call": 1
+   },
+   "J3s": {
+    "call": 1
+   },
+   "J3o": {
+    "call": 1
+   },
+   "J2s": {
+    "call": 1
+   },
+   "J2o": {
+    "call": 0.9
+   },
+   "TT": {
+    "allin": 1
+   },
+   "T9s": {
+    "call": 1
+   },
+   "T9o": {
+    "call": 1
+   },
+   "T8s": {
+    "call": 1
+   },
+   "T8o": {
+    "call": 1
+   },
+   "T7s": {
+    "call": 1
+   },
+   "T7o": {
+    "call": 1
+   },
+   "T6s": {
+    "call": 1
+   },
+   "T6o": {
+    "call": 1
+   },
+   "T5s": {
+    "call": 1
+   },
+   "T4s": {
+    "call": 1
+   },
+   "T3s": {
+    "call": 1
+   },
+   "T2s": {
+    "call": 1
+   },
+   "98s": {
+    "call": 1
+   },
+   "98o": {
+    "call": 1
+   },
+   "97s": {
+    "call": 1
+   },
+   "97o": {
+    "call": 1
+   },
+   "96s": {
+    "call": 1
+   },
+   "96o": {
+    "call": 1
+   },
+   "95s": {
+    "call": 1
+   },
+   "94s": {
+    "call": 1
+   },
+   "93s": {
+    "call": 1
+   },
+   "92s": {
+    "call": 1
+   },
+   "87s": {
+    "call": 1
+   },
+   "87o": {
+    "call": 1
+   },
+   "86s": {
+    "call": 1
+   },
+   "86o": {
+    "call": 1
+   },
+   "85s": {
+    "call": 1
+   },
+   "84s": {
+    "call": 1
+   },
+   "83s": {
+    "call": 1
+   },
+   "76s": {
+    "call": 1
+   },
+   "76o": {
+    "call": 1
+   },
+   "75s": {
+    "call": 1
+   },
+   "75o": {
+    "call": 1
+   },
+   "74s": {
+    "call": 1
+   },
+   "73s": {
+    "call": 1
+   },
+   "65s": {
+    "call": 1
+   },
+   "65o": {
+    "call": 1
+   },
+   "64s": {
+    "call": 1
+   },
+   "63s": {
+    "call": 1
+   },
+   "54s": {
+    "call": 1
+   },
+   "53s": {
+    "call": 1
+   },
+   "52s": {
+    "call": 1
+   },
+   "43s": {
+    "call": 1
+   },
+   "42s": {
+    "call": 0.25
+   },
+   "32s": {
+    "call": 0.2
+   }
+  },
+  "T20_VS_OPEN_BB_vs_SB": {
+   "22": {
+    "call": 1
+   },
+   "33": {
+    "call": 1
+   },
+   "44": {
+    "call": 1
+   },
+   "55": {
+    "allin": 1
+   },
+   "66": {
+    "allin": 1
+   },
+   "77": {
+    "allin": 1
+   },
+   "88": {
+    "allin": 1
+   },
+   "99": {
+    "allin": 1
+   },
+   "AA": {
+    "3bet": 0.3,
+    "allin": 0.7
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 1
+   },
+   "AQs": {
+    "allin": 1
+   },
+   "AQo": {
+    "allin": 1
+   },
+   "AJs": {
+    "allin": 1
+   },
+   "AJo": {
+    "allin": 1
+   },
+   "ATs": {
+    "allin": 1
+   },
+   "ATo": {
+    "allin": 1
+   },
+   "A9s": {
+    "allin": 1
+   },
+   "A9o": {
+    "allin": 1
+   },
+   "A8s": {
+    "allin": 1
+   },
+   "A8o": {
+    "allin": 1
+   },
+   "A7s": {
+    "allin": 1
+   },
+   "A7o": {
+    "allin": 1
+   },
+   "A6s": {
+    "allin": 1
+   },
+   "A6o": {
+    "call": 1
+   },
+   "A5s": {
+    "allin": 1
+   },
+   "A5o": {
+    "call": 1
+   },
+   "A4s": {
+    "call": 1
+   },
+   "A4o": {
+    "call": 1
+   },
+   "A3s": {
+    "call": 1
+   },
+   "A3o": {
+    "call": 1
+   },
+   "A2s": {
+    "call": 1
+   },
+   "A2o": {
+    "call": 1
+   },
+   "KK": {
+    "3bet": 0.3,
+    "allin": 0.7
+   },
+   "KQs": {
+    "allin": 1
+   },
+   "KQo": {
+    "allin": 1
+   },
+   "KJs": {
+    "allin": 1
+   },
+   "KJo": {
+    "allin": 1
+   },
+   "KTs": {
+    "allin": 1
+   },
+   "KTo": {
+    "call": 1
+   },
+   "K9s": {
+    "call": 1
+   },
+   "K9o": {
+    "call": 1
+   },
+   "K8s": {
+    "call": 1
+   },
+   "K8o": {
+    "call": 1
+   },
+   "K7s": {
+    "call": 1
+   },
+   "K7o": {
+    "call": 1
+   },
+   "K6s": {
+    "call": 1
+   },
+   "K6o": {
+    "call": 1
+   },
+   "K5s": {
+    "call": 1
+   },
+   "K5o": {
+    "call": 1
+   },
+   "K4s": {
+    "call": 1
+   },
+   "K4o": {
+    "call": 1
+   },
+   "K3s": {
+    "call": 1
+   },
+   "K3o": {
+    "call": 1
+   },
+   "K2s": {
+    "call": 1
+   },
+   "K2o": {
+    "call": 1
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "call": 1
+   },
+   "QJo": {
+    "call": 1
+   },
+   "QTs": {
+    "call": 1
+   },
+   "QTo": {
+    "call": 1
+   },
+   "Q9s": {
+    "call": 1
+   },
+   "Q9o": {
+    "call": 1
+   },
+   "Q8s": {
+    "call": 1
+   },
+   "Q8o": {
+    "call": 1
+   },
+   "Q7s": {
+    "call": 1
+   },
+   "Q7o": {
+    "call": 1
+   },
+   "Q6s": {
+    "call": 1
+   },
+   "Q6o": {
+    "call": 1
+   },
+   "Q5s": {
+    "call": 1
+   },
+   "Q5o": {
+    "call": 1
+   },
+   "Q4s": {
+    "call": 1
+   },
+   "Q4o": {
+    "call": 1
+   },
+   "Q3s": {
+    "call": 1
+   },
+   "Q3o": {
+    "call": 1
+   },
+   "Q2s": {
+    "call": 1
+   },
+   "Q2o": {
+    "call": 1
+   },
+   "JJ": {
+    "allin": 1
+   },
+   "JTs": {
+    "call": 1
+   },
+   "JTo": {
+    "call": 1
+   },
+   "J9s": {
+    "call": 1
+   },
+   "J9o": {
+    "call": 1
+   },
+   "J8s": {
+    "call": 1
+   },
+   "J8o": {
+    "call": 1
+   },
+   "J7s": {
+    "call": 1
+   },
+   "J7o": {
+    "call": 1
+   },
+   "J6s": {
+    "call": 1
+   },
+   "J6o": {
+    "call": 1
+   },
+   "J5s": {
+    "call": 1
+   },
+   "J5o": {
+    "call": 1
+   },
+   "J4s": {
+    "call": 1
+   },
+   "J4o": {
+    "call": 1
+   },
+   "J3s": {
+    "call": 1
+   },
+   "J3o": {
+    "call": 1
+   },
+   "J2s": {
+    "call": 1
+   },
+   "J2o": {
+    "call": 0.25
+   },
+   "TT": {
+    "allin": 1
+   },
+   "T9s": {
+    "call": 1
+   },
+   "T9o": {
+    "call": 1
+   },
+   "T8s": {
+    "call": 1
+   },
+   "T8o": {
+    "call": 1
+   },
+   "T7s": {
+    "call": 1
+   },
+   "T7o": {
+    "call": 1
+   },
+   "T6s": {
+    "call": 1
+   },
+   "T6o": {
+    "call": 1
+   },
+   "T5s": {
+    "call": 1
+   },
+   "T5o": {
+    "call": 1
+   },
+   "T4s": {
+    "call": 1
+   },
+   "T3s": {
+    "call": 1
+   },
+   "T2s": {
+    "call": 1
+   },
+   "98s": {
+    "call": 1
+   },
+   "98o": {
+    "call": 1
+   },
+   "97s": {
+    "call": 1
+   },
+   "97o": {
+    "call": 1
+   },
+   "96s": {
+    "call": 1
+   },
+   "96o": {
+    "call": 1
+   },
+   "95s": {
+    "call": 1
+   },
+   "94s": {
+    "call": 1
+   },
+   "93s": {
+    "call": 1
+   },
+   "92s": {
+    "call": 1
+   },
+   "87s": {
+    "call": 1
+   },
+   "87o": {
+    "call": 1
+   },
+   "86s": {
+    "call": 1
+   },
+   "86o": {
+    "call": 1
+   },
+   "85s": {
+    "call": 1
+   },
+   "85o": {
+    "call": 1
+   },
+   "84s": {
+    "call": 1
+   },
+   "83s": {
+    "call": 1
+   },
+   "82s": {
+    "call": 1
+   },
+   "76s": {
+    "call": 1
+   },
+   "76o": {
+    "call": 1
+   },
+   "75s": {
+    "call": 1
+   },
+   "75o": {
+    "call": 1
+   },
+   "74s": {
+    "call": 1
+   },
+   "73s": {
+    "call": 1
+   },
+   "65s": {
+    "call": 1
+   },
+   "65o": {
+    "call": 1
+   },
+   "64s": {
+    "call": 1
+   },
+   "63s": {
+    "call": 1
+   },
+   "62s": {
+    "call": 1
+   },
+   "54s": {
+    "call": 1
+   },
+   "54o": {
+    "call": 1
+   },
+   "53s": {
+    "call": 1
+   },
+   "52s": {
+    "call": 1
+   },
+   "43s": {
+    "call": 1
+   },
+   "42s": {
+    "call": 1
+   },
+   "32s": {
+    "call": 1
+   }
+  },
+  "T20_VS_3BET_UTG_vs_HJ": {
+   "22": {
+    "call": 0.1
+   },
+   "33": {
+    "call": 0.1
+   },
+   "44": {
+    "call": 0.1
+   },
+   "55": {
+    "call": 0.1
+   },
+   "66": {
+    "call": 0.15
+   },
+   "77": {
+    "allin": 0.55
+   },
+   "88": {
+    "call": 0.2
+   },
+   "99": {
+    "allin": 0.85
+   },
+   "AA": {
+    "allin": 1
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 1
+   },
+   "AQs": {
+    "allin": 0.85
+   },
+   "AQo": {
+    "allin": 0.7
+   },
+   "AJs": {
+    "allin": 1
+   },
+   "AJo": {
+    "call": 0.1
+   },
+   "ATs": {
+    "call": 0.2
+   },
+   "ATo": {
+    "call": 0.1
+   },
+   "A9s": {
+    "call": 0.1
+   },
+   "A8s": {
+    "call": 0.1
+   },
+   "A7s": {
+    "call": 0.1
+   },
+   "A6s": {
+    "call": 0.1
+   },
+   "A5s": {
+    "allin": 0.25
+   },
+   "A4s": {
+    "allin": 0.2
+   },
+   "KK": {
+    "allin": 1
+   },
+   "KQs": {
+    "call": 0.3
+   },
+   "KQo": {
+    "call": 0.1
+   },
+   "KJs": {
+    "call": 0.25
+   },
+   "KJo": {
+    "call": 0.1
+   },
+   "KTs": {
+    "call": 0.15
+   },
+   "KTo": {
+    "call": 0.1
+   },
+   "K9s": {
+    "call": 0.15
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "call": 0.25
+   },
+   "QJo": {
+    "call": 0.1
+   },
+   "QTs": {
+    "call": 0.15
+   },
+   "Q9s": {
+    "call": 0.1
+   },
+   "JJ": {
+    "allin": 1
+   },
+   "JTs": {
+    "call": 0.2
+   },
+   "J9s": {
+    "call": 0.1
+   },
+   "TT": {
+    "allin": 1
+   },
+   "T9s": {
+    "call": 0.15
+   },
+   "98s": {
+    "call": 0.1
+   },
+   "87s": {
+    "call": 0.1
+   },
+   "76s": {
+    "call": 0.1
+   }
+  },
+  "T20_VS_3BET_UTG_vs_CO": {
+   "22": {
+    "call": 0.1
+   },
+   "33": {
+    "call": 0.1
+   },
+   "44": {
+    "call": 0.1
+   },
+   "55": {
+    "call": 0.1
+   },
+   "66": {
+    "call": 0.15
+   },
+   "77": {
+    "allin": 0.6
+   },
+   "88": {
+    "call": 0.25
+   },
+   "99": {
+    "allin": 1
+   },
+   "AA": {
+    "allin": 1
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 1
+   },
+   "AQs": {
+    "allin": 1
+   },
+   "AQo": {
+    "allin": 0.75
+   },
+   "AJs": {
+    "allin": 1
+   },
+   "AJo": {
+    "call": 0.1
+   },
+   "ATs": {
+    "call": 0.25
+   },
+   "ATo": {
+    "call": 0.1
+   },
+   "A9s": {
+    "call": 0.1
+   },
+   "A8s": {
+    "call": 0.1
+   },
+   "A7s": {
+    "call": 0.1
+   },
+   "A6s": {
+    "call": 0.1
+   },
+   "A5s": {
+    "allin": 0.15
+   },
+   "A4s": {
+    "allin": 0.15
+   },
+   "KK": {
+    "allin": 1
+   },
+   "KQs": {
+    "call": 0.3
+   },
+   "KQo": {
+    "call": 0.1
+   },
+   "KJs": {
+    "call": 0.25
+   },
+   "KJo": {
+    "call": 0.1
+   },
+   "KTs": {
+    "call": 0.15
+   },
+   "KTo": {
+    "call": 0.1
+   },
+   "K9s": {
+    "call": 0.15
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "call": 0.25
+   },
+   "QJo": {
+    "call": 0.1
+   },
+   "QTs": {
+    "call": 0.15
+   },
+   "Q9s": {
+    "call": 0.1
+   },
+   "JJ": {
+    "allin": 1
+   },
+   "JTs": {
+    "call": 0.25
+   },
+   "J9s": {
+    "call": 0.1
+   },
+   "TT": {
+    "allin": 1
+   },
+   "T9s": {
+    "call": 0.15
+   },
+   "98s": {
+    "call": 0.1
+   },
+   "87s": {
+    "call": 0.1
+   },
+   "76s": {
+    "call": 0.1
+   }
+  },
+  "T20_VS_3BET_UTG_vs_BTN": {
+   "22": {
+    "call": 0.1
+   },
+   "33": {
+    "call": 0.1
+   },
+   "44": {
+    "call": 0.1
+   },
+   "55": {
+    "call": 0.1
+   },
+   "66": {
+    "allin": 0.45
+   },
+   "77": {
+    "allin": 0.65
+   },
+   "88": {
+    "allin": 0.8
+   },
+   "99": {
+    "allin": 1
+   },
+   "AA": {
+    "allin": 1
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 1
+   },
+   "AQs": {
+    "allin": 1
+   },
+   "AQo": {
+    "allin": 0.8
+   },
+   "AJs": {
+    "allin": 1
+   },
+   "AJo": {
+    "call": 0.1
+   },
+   "ATs": {
+    "call": 0.25
+   },
+   "ATo": {
+    "call": 0.1
+   },
+   "A9s": {
+    "call": 0.1
+   },
+   "A8s": {
+    "call": 0.1
+   },
+   "A7s": {
+    "call": 0.1
+   },
+   "A6s": {
+    "call": 0.1
+   },
+   "A5s": {
+    "allin": 0.15
+   },
+   "A4s": {
+    "allin": 0.15
+   },
+   "KK": {
+    "allin": 1
+   },
+   "KQs": {
+    "call": 0.3
+   },
+   "KQo": {
+    "call": 0.1
+   },
+   "KJs": {
+    "call": 0.25
+   },
+   "KJo": {
+    "call": 0.1
+   },
+   "KTs": {
+    "call": 0.15
+   },
+   "KTo": {
+    "call": 0.1
+   },
+   "K9s": {
+    "call": 0.15
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "call": 0.25
+   },
+   "QJo": {
+    "call": 0.1
+   },
+   "QTs": {
+    "call": 0.15
+   },
+   "Q9s": {
+    "call": 0.1
+   },
+   "JJ": {
+    "allin": 1
+   },
+   "JTs": {
+    "call": 0.25
+   },
+   "J9s": {
+    "call": 0.1
+   },
+   "TT": {
+    "allin": 1
+   },
+   "T9s": {
+    "call": 0.15
+   },
+   "98s": {
+    "call": 0.1
+   },
+   "87s": {
+    "call": 0.1
+   },
+   "76s": {
+    "call": 0.1
+   }
+  },
+  "T20_VS_3BET_UTG_vs_SB": {
+   "22": {
+    "call": 0.1
+   },
+   "33": {
+    "call": 0.1
+   },
+   "44": {
+    "call": 0.1
+   },
+   "55": {
+    "call": 0.1
+   },
+   "66": {
+    "call": 0.2
+   },
+   "77": {
+    "call": 0.25
+   },
+   "88": {
+    "call": 0.3
+   },
+   "99": {
+    "call": 0.3
+   },
+   "AA": {
+    "allin": 1
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 1
+   },
+   "AQs": {
+    "allin": 1
+   },
+   "AQo": {
+    "allin": 0.7
+   },
+   "AJs": {
+    "call": 0.3
+   },
+   "AJo": {
+    "call": 0.15
+   },
+   "ATs": {
+    "call": 0.3
+   },
+   "ATo": {
+    "call": 0.1
+   },
+   "A9s": {
+    "call": 0.15
+   },
+   "A8s": {
+    "call": 0.1
+   },
+   "A7s": {
+    "call": 0.1
+   },
+   "A6s": {
+    "call": 0.1
+   },
+   "A5s": {
+    "allin": 0.2
+   },
+   "A4s": {
+    "allin": 0.15
+   },
+   "KK": {
+    "allin": 1
+   },
+   "KQs": {
+    "call": 0.3
+   },
+   "KQo": {
+    "call": 0.15
+   },
+   "KJs": {
+    "call": 0.3
+   },
+   "KJo": {
+    "call": 0.1
+   },
+   "KTs": {
+    "call": 0.2
+   },
+   "KTo": {
+    "call": 0.1
+   },
+   "K9s": {
+    "call": 0.15
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "call": 0.3
+   },
+   "QJo": {
+    "call": 0.1
+   },
+   "QTs": {
+    "call": 0.2
+   },
+   "Q9s": {
+    "call": 0.1
+   },
+   "JJ": {
+    "allin": 1
+   },
+   "JTs": {
+    "call": 0.3
+   },
+   "J9s": {
+    "call": 0.1
+   },
+   "TT": {
+    "allin": 1
+   },
+   "T9s": {
+    "call": 0.2
+   },
+   "98s": {
+    "call": 0.15
+   },
+   "87s": {
+    "call": 0.1
+   },
+   "76s": {
+    "call": 0.1
+   }
+  },
+  "T20_VS_3BET_UTG_vs_BB": {
+   "22": {
+    "call": 0.1
+   },
+   "33": {
+    "call": 0.1
+   },
+   "44": {
+    "call": 0.1
+   },
+   "55": {
+    "call": 0.1
+   },
+   "66": {
+    "call": 0.2
+   },
+   "77": {
+    "allin": 0.85
+   },
+   "88": {
+    "allin": 1
+   },
+   "99": {
+    "allin": 1
+   },
+   "AA": {
+    "allin": 1
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 1
+   },
+   "AQs": {
+    "allin": 1
+   },
+   "AQo": {
+    "allin": 0.8
+   },
+   "AJs": {
+    "call": 0.3
+   },
+   "AJo": {
+    "call": 0.15
+   },
+   "ATs": {
+    "call": 0.3
+   },
+   "ATo": {
+    "call": 0.1
+   },
+   "A9s": {
+    "call": 0.15
+   },
+   "A8s": {
+    "call": 0.1
+   },
+   "A7s": {
+    "call": 0.1
+   },
+   "A6s": {
+    "call": 0.1
+   },
+   "A5s": {
+    "allin": 0.2
+   },
+   "A4s": {
+    "allin": 0.15
+   },
+   "KK": {
+    "allin": 1
+   },
+   "KQs": {
+    "call": 0.3
+   },
+   "KQo": {
+    "call": 0.15
+   },
+   "KJs": {
+    "call": 0.3
+   },
+   "KJo": {
+    "call": 0.1
+   },
+   "KTs": {
+    "call": 0.25
+   },
+   "KTo": {
+    "call": 0.1
+   },
+   "K9s": {
+    "call": 0.15
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "call": 0.3
+   },
+   "QJo": {
+    "call": 0.1
+   },
+   "QTs": {
+    "call": 0.2
+   },
+   "Q9s": {
+    "call": 0.1
+   },
+   "JJ": {
+    "allin": 1
+   },
+   "JTs": {
+    "call": 0.3
+   },
+   "J9s": {
+    "call": 0.1
+   },
+   "TT": {
+    "allin": 1
+   },
+   "T9s": {
+    "call": 0.25
+   },
+   "98s": {
+    "call": 0.15
+   },
+   "87s": {
+    "call": 0.1
+   },
+   "76s": {
+    "call": 0.1
+   }
+  },
+  "T20_VS_3BET_HJ_vs_CO": {
+   "22": {
+    "call": 0.1
+   },
+   "33": {
+    "call": 0.1
+   },
+   "44": {
+    "call": 0.15
+   },
+   "55": {
+    "call": 0.15
+   },
+   "66": {
+    "allin": 0.55
+   },
+   "77": {
+    "allin": 0.75
+   },
+   "88": {
+    "allin": 1
+   },
+   "99": {
+    "allin": 1
+   },
+   "AA": {
+    "allin": 1
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 1
+   },
+   "AQs": {
+    "allin": 1
+   },
+   "AQo": {
+    "allin": 1
+   },
+   "AJs": {
+    "allin": 1
+   },
+   "AJo": {
+    "call": 0.15
+   },
+   "ATs": {
+    "call": 0.3
+   },
+   "ATo": {
+    "call": 0.1
+   },
+   "A9s": {
+    "call": 0.15
+   },
+   "A8s": {
+    "call": 0.15
+   },
+   "A7s": {
+    "call": 0.1
+   },
+   "A6s": {
+    "call": 0.1
+   },
+   "A5s": {
+    "allin": 0.55
+   },
+   "A4s": {
+    "allin": 0.4
+   },
+   "A3s": {
+    "allin": 0.15,
+    "call": 0.1
+   },
+   "A2s": {
+    "call": 0.1
+   },
+   "KK": {
+    "allin": 1
+   },
+   "KQs": {
+    "call": 0.3
+   },
+   "KQo": {
+    "call": 0.15
+   },
+   "KJs": {
+    "call": 0.3
+   },
+   "KJo": {
+    "call": 0.1
+   },
+   "KTs": {
+    "call": 0.2
+   },
+   "KTo": {
+    "call": 0.1
+   },
+   "K9s": {
+    "call": 0.15
+   },
+   "K8s": {
+    "call": 0.1
+   },
+   "K7s": {
+    "call": 0.1
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "call": 0.3
+   },
+   "QJo": {
+    "call": 0.1
+   },
+   "QTs": {
+    "call": 0.2
+   },
+   "QTo": {
+    "call": 0.1
+   },
+   "Q9s": {
+    "call": 0.15
+   },
+   "Q8s": {
+    "call": 0.1
+   },
+   "JJ": {
+    "allin": 1
+   },
+   "JTs": {
+    "call": 0.3
+   },
+   "JTo": {
+    "call": 0.1
+   },
+   "J9s": {
+    "call": 0.15
+   },
+   "TT": {
+    "allin": 1
+   },
+   "T9s": {
+    "call": 0.2
+   },
+   "T8s": {
+    "call": 0.15
+   },
+   "98s": {
+    "call": 0.1
+   },
+   "87s": {
+    "call": 0.15
+   },
+   "76s": {
+    "call": 0.15
+   },
+   "65s": {
+    "call": 0.15
+   }
+  },
+  "T20_VS_3BET_HJ_vs_BTN": {
+   "22": {
+    "call": 0.1
+   },
+   "33": {
+    "call": 0.1
+   },
+   "44": {
+    "call": 0.15
+   },
+   "55": {
+    "call": 0.15
+   },
+   "66": {
+    "allin": 0.6
+   },
+   "77": {
+    "allin": 0.8
+   },
+   "88": {
+    "allin": 1
+   },
+   "99": {
+    "allin": 1
+   },
+   "AA": {
+    "allin": 1
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 1
+   },
+   "AQs": {
+    "allin": 1
+   },
+   "AQo": {
+    "allin": 1
+   },
+   "AJs": {
+    "allin": 1
+   },
+   "AJo": {
+    "call": 0.15
+   },
+   "ATs": {
+    "call": 0.3
+   },
+   "ATo": {
+    "call": 0.1
+   },
+   "A9s": {
+    "call": 0.15
+   },
+   "A8s": {
+    "call": 0.15
+   },
+   "A7s": {
+    "call": 0.1
+   },
+   "A6s": {
+    "call": 0.1
+   },
+   "A5s": {
+    "allin": 0.35
+   },
+   "A4s": {
+    "allin": 0.3
+   },
+   "A3s": {
+    "allin": 0.15,
+    "call": 0.1
+   },
+   "A2s": {
+    "call": 0.1
+   },
+   "KK": {
+    "allin": 1
+   },
+   "KQs": {
+    "call": 0.3
+   },
+   "KQo": {
+    "call": 0.15
+   },
+   "KJs": {
+    "call": 0.3
+   },
+   "KJo": {
+    "call": 0.1
+   },
+   "KTs": {
+    "call": 0.2
+   },
+   "KTo": {
+    "call": 0.1
+   },
+   "K9s": {
+    "call": 0.15
+   },
+   "K8s": {
+    "call": 0.1
+   },
+   "K7s": {
+    "call": 0.1
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "call": 0.3
+   },
+   "QJo": {
+    "call": 0.1
+   },
+   "QTs": {
+    "call": 0.2
+   },
+   "QTo": {
+    "call": 0.1
+   },
+   "Q9s": {
+    "call": 0.15
+   },
+   "Q8s": {
+    "call": 0.1
+   },
+   "JJ": {
+    "allin": 1
+   },
+   "JTs": {
+    "call": 0.3
+   },
+   "JTo": {
+    "call": 0.1
+   },
+   "J9s": {
+    "call": 0.15
+   },
+   "TT": {
+    "allin": 1
+   },
+   "T9s": {
+    "call": 0.2
+   },
+   "T8s": {
+    "call": 0.15
+   },
+   "98s": {
+    "call": 0.1
+   },
+   "87s": {
+    "call": 0.15
+   },
+   "76s": {
+    "call": 0.15
+   },
+   "65s": {
+    "call": 0.15
+   }
+  },
+  "T20_VS_3BET_HJ_vs_SB": {
+   "22": {
+    "call": 0.1
+   },
+   "33": {
+    "call": 0.1
+   },
+   "44": {
+    "call": 0.15
+   },
+   "55": {
+    "call": 0.15
+   },
+   "66": {
+    "call": 0.25
+   },
+   "77": {
+    "call": 0.3
+   },
+   "88": {
+    "call": 0.3
+   },
+   "99": {
+    "allin": 1
+   },
+   "AA": {
+    "allin": 1
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 1
+   },
+   "AQs": {
+    "allin": 1
+   },
+   "AQo": {
+    "allin": 1
+   },
+   "AJs": {
+    "call": 0.3
+   },
+   "AJo": {
+    "call": 0.2
+   },
+   "ATs": {
+    "call": 0.3
+   },
+   "ATo": {
+    "call": 0.1
+   },
+   "A9s": {
+    "call": 0.2
+   },
+   "A8s": {
+    "call": 0.15
+   },
+   "A7s": {
+    "call": 0.1
+   },
+   "A6s": {
+    "call": 0.1
+   },
+   "A5s": {
+    "allin": 0.45
+   },
+   "A4s": {
+    "allin": 0.35
+   },
+   "A3s": {
+    "allin": 0.2,
+    "call": 0.1
+   },
+   "A2s": {
+    "allin": 0.15,
+    "call": 0.1
+   },
+   "KK": {
+    "allin": 1
+   },
+   "KQs": {
+    "call": 0.3
+   },
+   "KQo": {
+    "call": 0.2
+   },
+   "KJs": {
+    "call": 0.3
+   },
+   "KJo": {
+    "call": 0.1
+   },
+   "KTs": {
+    "call": 0.3
+   },
+   "KTo": {
+    "call": 0.1
+   },
+   "K9s": {
+    "call": 0.15
+   },
+   "K8s": {
+    "call": 0.1
+   },
+   "K7s": {
+    "call": 0.1
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "call": 0.3
+   },
+   "QJo": {
+    "call": 0.1
+   },
+   "QTs": {
+    "call": 0.25
+   },
+   "QTo": {
+    "call": 0.1
+   },
+   "Q9s": {
+    "call": 0.15
+   },
+   "Q8s": {
+    "call": 0.1
+   },
+   "JJ": {
+    "allin": 1
+   },
+   "JTs": {
+    "call": 0.3
+   },
+   "JTo": {
+    "call": 0.1
+   },
+   "J9s": {
+    "call": 0.15
+   },
+   "TT": {
+    "allin": 1
+   },
+   "T9s": {
+    "call": 0.3
+   },
+   "T8s": {
+    "call": 0.15
+   },
+   "98s": {
+    "call": 0.2
+   },
+   "87s": {
+    "call": 0.15
+   },
+   "76s": {
+    "call": 0.15
+   },
+   "65s": {
+    "call": 0.15
+   }
+  },
+  "T20_VS_3BET_HJ_vs_BB": {
+   "22": {
+    "call": 0.1
+   },
+   "33": {
+    "call": 0.1
+   },
+   "44": {
+    "call": 0.15
+   },
+   "55": {
+    "call": 0.15
+   },
+   "66": {
+    "allin": 0.8
+   },
+   "77": {
+    "allin": 1
+   },
+   "88": {
+    "allin": 1
+   },
+   "99": {
+    "allin": 1
+   },
+   "AA": {
+    "allin": 1
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 1
+   },
+   "AQs": {
+    "allin": 1
+   },
+   "AQo": {
+    "allin": 1
+   },
+   "AJs": {
+    "allin": 1
+   },
+   "AJo": {
+    "call": 0.2
+   },
+   "ATs": {
+    "allin": 1
+   },
+   "ATo": {
+    "call": 0.1
+   },
+   "A9s": {
+    "call": 0.2
+   },
+   "A8s": {
+    "call": 0.15
+   },
+   "A7s": {
+    "call": 0.1
+   },
+   "A6s": {
+    "call": 0.1
+   },
+   "A5s": {
+    "allin": 0.45
+   },
+   "A4s": {
+    "allin": 0.35
+   },
+   "A3s": {
+    "allin": 0.2,
+    "call": 0.1
+   },
+   "A2s": {
+    "allin": 0.15,
+    "call": 0.1
+   },
+   "KK": {
+    "allin": 1
+   },
+   "KQs": {
+    "call": 0.3
+   },
+   "KQo": {
+    "call": 0.2
+   },
+   "KJs": {
+    "call": 0.3
+   },
+   "KJo": {
+    "call": 0.1
+   },
+   "KTs": {
+    "call": 0.3
+   },
+   "KTo": {
+    "call": 0.1
+   },
+   "K9s": {
+    "call": 0.15
+   },
+   "K8s": {
+    "call": 0.1
+   },
+   "K7s": {
+    "call": 0.1
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "call": 0.3
+   },
+   "QJo": {
+    "call": 0.1
+   },
+   "QTs": {
+    "call": 0.25
+   },
+   "QTo": {
+    "call": 0.1
+   },
+   "Q9s": {
+    "call": 0.15
+   },
+   "Q8s": {
+    "call": 0.1
+   },
+   "JJ": {
+    "allin": 1
+   },
+   "JTs": {
+    "call": 0.3
+   },
+   "JTo": {
+    "call": 0.1
+   },
+   "J9s": {
+    "call": 0.15
+   },
+   "TT": {
+    "allin": 1
+   },
+   "T9s": {
+    "call": 0.3
+   },
+   "T8s": {
+    "call": 0.15
+   },
+   "98s": {
+    "call": 0.2
+   },
+   "87s": {
+    "call": 0.15
+   },
+   "76s": {
+    "call": 0.15
+   },
+   "65s": {
+    "call": 0.15
+   }
+  },
+  "T20_VS_3BET_CO_vs_BTN": {
+   "22": {
+    "call": 0.15
+   },
+   "33": {
+    "call": 0.15
+   },
+   "44": {
+    "call": 0.2
+   },
+   "55": {
+    "call": 0.2
+   },
+   "66": {
+    "allin": 1
+   },
+   "77": {
+    "allin": 1
+   },
+   "88": {
+    "allin": 1
+   },
+   "99": {
+    "allin": 1
+   },
+   "AA": {
+    "allin": 1
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 1
+   },
+   "AQs": {
+    "allin": 1
+   },
+   "AQo": {
+    "allin": 1
+   },
+   "AJs": {
+    "allin": 1
+   },
+   "AJo": {
+    "allin": 0.85
+   },
+   "ATs": {
+    "allin": 1
+   },
+   "ATo": {
+    "call": 0.15
+   },
+   "A9s": {
+    "call": 0.25
+   },
+   "A9o": {
+    "call": 0.1
+   },
+   "A8s": {
+    "call": 0.2
+   },
+   "A7s": {
+    "call": 0.15
+   },
+   "A6s": {
+    "call": 0.15
+   },
+   "A5s": {
+    "allin": 0.75
+   },
+   "A4s": {
+    "allin": 0.6
+   },
+   "A3s": {
+    "allin": 0.4,
+    "call": 0.1
+   },
+   "A2s": {
+    "allin": 0.25,
+    "call": 0.1
+   },
+   "KK": {
+    "allin": 1
+   },
+   "KQs": {
+    "call": 0.3
+   },
+   "KQo": {
+    "call": 0.25
+   },
+   "KJs": {
+    "allin": 0.15,
+    "call": 0.25
+   },
+   "KJo": {
+    "call": 0.15
+   },
+   "KTs": {
+    "call": 0.25
+   },
+   "KTo": {
+    "call": 0.1
+   },
+   "K9s": {
+    "call": 0.25
+   },
+   "K8s": {
+    "call": 0.15
+   },
+   "K7s": {
+    "call": 0.1
+   },
+   "K6s": {
+    "call": 0.1
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "call": 0.3
+   },
+   "QJo": {
+    "call": 0.15
+   },
+   "QTs": {
+    "call": 0.25
+   },
+   "QTo": {
+    "call": 0.1
+   },
+   "Q9s": {
+    "call": 0.2
+   },
+   "Q8s": {
+    "call": 0.15
+   },
+   "JJ": {
+    "allin": 1
+   },
+   "JTs": {
+    "call": 0.3
+   },
+   "JTo": {
+    "call": 0.15
+   },
+   "J9s": {
+    "call": 0.25
+   },
+   "J8s": {
+    "call": 0.15
+   },
+   "TT": {
+    "allin": 1
+   },
+   "T9s": {
+    "call": 0.3
+   },
+   "T9o": {
+    "call": 0.1
+   },
+   "T8s": {
+    "call": 0.2
+   },
+   "98s": {
+    "call": 0.25
+   },
+   "97s": {
+    "call": 0.15
+   },
+   "87s": {
+    "call": 0.2
+   },
+   "86s": {
+    "call": 0.1
+   },
+   "76s": {
+    "call": 0.2
+   },
+   "75s": {
+    "call": 0.1
+   },
+   "65s": {
+    "call": 0.2
+   },
+   "54s": {
+    "call": 0.15
+   }
+  },
+  "T20_VS_3BET_CO_vs_SB": {
+   "22": {
+    "call": 0.15
+   },
+   "33": {
+    "call": 0.15
+   },
+   "44": {
+    "call": 0.2
+   },
+   "55": {
+    "call": 0.25
+   },
+   "66": {
+    "call": 0.3
+   },
+   "77": {
+    "call": 0.3
+   },
+   "88": {
+    "allin": 1
+   },
+   "99": {
+    "allin": 1
+   },
+   "AA": {
+    "allin": 1
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 1
+   },
+   "AQs": {
+    "allin": 1
+   },
+   "AQo": {
+    "allin": 1
+   },
+   "AJs": {
+    "allin": 1
+   },
+   "AJo": {
+    "call": 0.3
+   },
+   "ATs": {
+    "call": 0.3
+   },
+   "ATo": {
+    "call": 0.15
+   },
+   "A9s": {
+    "call": 0.3
+   },
+   "A9o": {
+    "call": 0.1
+   },
+   "A8s": {
+    "call": 0.25
+   },
+   "A7s": {
+    "call": 0.15
+   },
+   "A6s": {
+    "call": 0.15
+   },
+   "A5s": {
+    "allin": 0.75
+   },
+   "A4s": {
+    "allin": 0.6
+   },
+   "A3s": {
+    "allin": 0.4,
+    "call": 0.1
+   },
+   "A2s": {
+    "allin": 0.25,
+    "call": 0.1
+   },
+   "KK": {
+    "allin": 1
+   },
+   "KQs": {
+    "call": 0.3
+   },
+   "KQo": {
+    "call": 0.3
+   },
+   "KJs": {
+    "allin": 0.15,
+    "call": 0.25
+   },
+   "KJo": {
+    "call": 0.15
+   },
+   "KTs": {
+    "call": 0.3
+   },
+   "KTo": {
+    "call": 0.1
+   },
+   "K9s": {
+    "call": 0.3
+   },
+   "K8s": {
+    "call": 0.15
+   },
+   "K7s": {
+    "call": 0.1
+   },
+   "K6s": {
+    "call": 0.1
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "call": 0.3
+   },
+   "QJo": {
+    "call": 0.15
+   },
+   "QTs": {
+    "call": 0.3
+   },
+   "QTo": {
+    "call": 0.1
+   },
+   "Q9s": {
+    "call": 0.25
+   },
+   "Q8s": {
+    "call": 0.15
+   },
+   "JJ": {
+    "allin": 1
+   },
+   "JTs": {
+    "call": 0.3
+   },
+   "JTo": {
+    "call": 0.15
+   },
+   "J9s": {
+    "call": 0.3
+   },
+   "J8s": {
+    "call": 0.15
+   },
+   "TT": {
+    "allin": 1
+   },
+   "T9s": {
+    "call": 0.3
+   },
+   "T9o": {
+    "call": 0.1
+   },
+   "T8s": {
+    "call": 0.2
+   },
+   "98s": {
+    "call": 0.3
+   },
+   "97s": {
+    "call": 0.15
+   },
+   "87s": {
+    "call": 0.25
+   },
+   "86s": {
+    "call": 0.1
+   },
+   "76s": {
+    "call": 0.2
+   },
+   "75s": {
+    "call": 0.1
+   },
+   "65s": {
+    "call": 0.2
+   },
+   "54s": {
+    "call": 0.15
+   }
+  },
+  "T20_VS_3BET_CO_vs_BB": {
+   "22": {
+    "call": 0.15
+   },
+   "33": {
+    "call": 0.2
+   },
+   "44": {
+    "call": 0.2
+   },
+   "55": {
+    "allin": 0.75
+   },
+   "66": {
+    "allin": 1
+   },
+   "77": {
+    "allin": 1
+   },
+   "88": {
+    "allin": 1
+   },
+   "99": {
+    "allin": 1
+   },
+   "AA": {
+    "allin": 1
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 1
+   },
+   "AQs": {
+    "allin": 1
+   },
+   "AQo": {
+    "allin": 1
+   },
+   "AJs": {
+    "allin": 1
+   },
+   "AJo": {
+    "allin": 1
+   },
+   "ATs": {
+    "allin": 1
+   },
+   "ATo": {
+    "call": 0.2
+   },
+   "A9s": {
+    "allin": 1
+   },
+   "A9o": {
+    "call": 0.1
+   },
+   "A8s": {
+    "allin": 0.75
+   },
+   "A7s": {
+    "call": 0.2
+   },
+   "A6s": {
+    "call": 0.2
+   },
+   "A5s": {
+    "allin": 0.75
+   },
+   "A4s": {
+    "allin": 0.6
+   },
+   "A3s": {
+    "allin": 0.4,
+    "call": 0.1
+   },
+   "A2s": {
+    "allin": 0.25,
+    "call": 0.1
+   },
+   "KK": {
+    "allin": 1
+   },
+   "KQs": {
+    "allin": 1
+   },
+   "KQo": {
+    "call": 0.3
+   },
+   "KJs": {
+    "allin": 0.15,
+    "call": 0.25
+   },
+   "KJo": {
+    "call": 0.2
+   },
+   "KTs": {
+    "call": 0.3
+   },
+   "KTo": {
+    "call": 0.1
+   },
+   "K9s": {
+    "call": 0.3
+   },
+   "K8s": {
+    "call": 0.2
+   },
+   "K7s": {
+    "call": 0.1
+   },
+   "K6s": {
+    "call": 0.1
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "call": 0.3
+   },
+   "QJo": {
+    "call": 0.2
+   },
+   "QTs": {
+    "call": 0.3
+   },
+   "QTo": {
+    "call": 0.1
+   },
+   "Q9s": {
+    "call": 0.25
+   },
+   "Q8s": {
+    "call": 0.15
+   },
+   "JJ": {
+    "allin": 1
+   },
+   "JTs": {
+    "call": 0.3
+   },
+   "JTo": {
+    "call": 0.15
+   },
+   "J9s": {
+    "call": 0.3
+   },
+   "J8s": {
+    "call": 0.15
+   },
+   "TT": {
+    "allin": 1
+   },
+   "T9s": {
+    "call": 0.3
+   },
+   "T9o": {
+    "call": 0.1
+   },
+   "T8s": {
+    "call": 0.2
+   },
+   "98s": {
+    "call": 0.3
+   },
+   "97s": {
+    "call": 0.2
+   },
+   "87s": {
+    "call": 0.25
+   },
+   "86s": {
+    "call": 0.1
+   },
+   "76s": {
+    "call": 0.2
+   },
+   "75s": {
+    "call": 0.1
+   },
+   "65s": {
+    "call": 0.2
+   },
+   "54s": {
+    "call": 0.2
+   }
+  },
+  "T20_VS_3BET_BTN_vs_SB": {
+   "22": {
+    "call": 0.25
+   },
+   "33": {
+    "call": 0.3
+   },
+   "44": {
+    "call": 0.3
+   },
+   "55": {
+    "call": 0.3
+   },
+   "66": {
+    "allin": 1
+   },
+   "77": {
+    "allin": 1
+   },
+   "88": {
+    "allin": 1
+   },
+   "99": {
+    "allin": 1
+   },
+   "AA": {
+    "allin": 1
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 1
+   },
+   "AQs": {
+    "allin": 1
+   },
+   "AQo": {
+    "allin": 1
+   },
+   "AJs": {
+    "allin": 1
+   },
+   "AJo": {
+    "allin": 1
+   },
+   "ATs": {
+    "allin": 1
+   },
+   "ATo": {
+    "allin": 1
+   },
+   "A9s": {
+    "call": 0.3
+   },
+   "A9o": {
+    "call": 0.25
+   },
+   "A8s": {
+    "call": 0.3
+   },
+   "A7s": {
+    "call": 0.3
+   },
+   "A6s": {
+    "call": 0.3
+   },
+   "A5s": {
+    "allin": 1
+   },
+   "A5o": {
+    "allin": 0.15
+   },
+   "A4s": {
+    "allin": 0.8
+   },
+   "A3s": {
+    "allin": 0.65,
+    "call": 0.1
+   },
+   "A2s": {
+    "allin": 0.45,
+    "call": 0.15
+   },
+   "KK": {
+    "allin": 1
+   },
+   "KQs": {
+    "allin": 1
+   },
+   "KQo": {
+    "call": 0.3
+   },
+   "KJs": {
+    "call": 0.3
+   },
+   "KJo": {
+    "allin": 0.2,
+    "call": 0.25
+   },
+   "KTs": {
+    "call": 0.3
+   },
+   "KTo": {
+    "call": 0.3
+   },
+   "K9s": {
+    "allin": 0.25,
+    "call": 0.25
+   },
+   "K8s": {
+    "allin": 0.15,
+    "call": 0.25
+   },
+   "K7s": {
+    "call": 0.3
+   },
+   "K6s": {
+    "call": 0.25
+   },
+   "K5s": {
+    "allin": 0.2
+   },
+   "K4s": {
+    "allin": 0.15
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "call": 0.3
+   },
+   "QJo": {
+    "call": 0.3
+   },
+   "QTs": {
+    "call": 0.3
+   },
+   "QTo": {
+    "call": 0.25
+   },
+   "Q9s": {
+    "allin": 0.15,
+    "call": 0.25
+   },
+   "Q8s": {
+    "call": 0.3
+   },
+   "JJ": {
+    "allin": 1
+   },
+   "JTs": {
+    "call": 0.3
+   },
+   "JTo": {
+    "call": 0.3
+   },
+   "J9s": {
+    "allin": 0.15,
+    "call": 0.25
+   },
+   "J8s": {
+    "call": 0.3
+   },
+   "TT": {
+    "allin": 1
+   },
+   "T9s": {
+    "call": 0.3
+   },
+   "T9o": {
+    "call": 0.1
+   },
+   "T8s": {
+    "call": 0.3
+   },
+   "98s": {
+    "call": 0.3
+   },
+   "97s": {
+    "call": 0.3
+   },
+   "87s": {
+    "call": 0.3
+   },
+   "86s": {
+    "call": 0.3
+   },
+   "76s": {
+    "allin": 0.15,
+    "call": 0.25
+   },
+   "75s": {
+    "call": 0.25
+   },
+   "65s": {
+    "allin": 0.15,
+    "call": 0.25
+   },
+   "64s": {
+    "call": 0.1
+   },
+   "54s": {
+    "allin": 0.15,
+    "call": 0.25
+   },
+   "53s": {
+    "call": 0.1
+   }
+  },
+  "T20_VS_3BET_BTN_vs_BB": {
+   "22": {
+    "call": 0.25
+   },
+   "33": {
+    "call": 0.3
+   },
+   "44": {
+    "allin": 1
+   },
+   "55": {
+    "allin": 1
+   },
+   "66": {
+    "allin": 1
+   },
+   "77": {
+    "allin": 1
+   },
+   "88": {
+    "allin": 1
+   },
+   "99": {
+    "allin": 1
+   },
+   "AA": {
+    "allin": 1
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 1
+   },
+   "AQs": {
+    "allin": 1
+   },
+   "AQo": {
+    "allin": 1
+   },
+   "AJs": {
+    "allin": 1
+   },
+   "AJo": {
+    "allin": 1
+   },
+   "ATs": {
+    "allin": 1
+   },
+   "ATo": {
+    "allin": 1
+   },
+   "A9s": {
+    "allin": 1
+   },
+   "A9o": {
+    "call": 0.25
+   },
+   "A8s": {
+    "allin": 1
+   },
+   "A7s": {
+    "allin": 1
+   },
+   "A6s": {
+    "call": 0.3
+   },
+   "A5s": {
+    "allin": 1
+   },
+   "A5o": {
+    "allin": 0.15
+   },
+   "A4s": {
+    "allin": 0.8
+   },
+   "A3s": {
+    "allin": 0.65,
+    "call": 0.1
+   },
+   "A2s": {
+    "allin": 0.45,
+    "call": 0.15
+   },
+   "KK": {
+    "allin": 1
+   },
+   "KQs": {
+    "allin": 1
+   },
+   "KQo": {
+    "allin": 1
+   },
+   "KJs": {
+    "allin": 1
+   },
+   "KJo": {
+    "allin": 0.2,
+    "call": 0.25
+   },
+   "KTs": {
+    "call": 0.3
+   },
+   "KTo": {
+    "call": 0.3
+   },
+   "K9s": {
+    "allin": 0.25,
+    "call": 0.25
+   },
+   "K8s": {
+    "allin": 0.15,
+    "call": 0.25
+   },
+   "K7s": {
+    "call": 0.3
+   },
+   "K6s": {
+    "call": 0.25
+   },
+   "K5s": {
+    "allin": 0.2
+   },
+   "K4s": {
+    "allin": 0.15
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "call": 0.3
+   },
+   "QJo": {
+    "call": 0.3
+   },
+   "QTs": {
+    "call": 0.3
+   },
+   "QTo": {
+    "call": 0.25
+   },
+   "Q9s": {
+    "allin": 0.15,
+    "call": 0.25
+   },
+   "Q8s": {
+    "call": 0.3
+   },
+   "JJ": {
+    "allin": 1
+   },
+   "JTs": {
+    "call": 0.3
+   },
+   "JTo": {
+    "call": 0.3
+   },
+   "J9s": {
+    "allin": 0.15,
+    "call": 0.25
+   },
+   "J8s": {
+    "call": 0.3
+   },
+   "TT": {
+    "allin": 1
+   },
+   "T9s": {
+    "call": 0.3
+   },
+   "T9o": {
+    "call": 0.1
+   },
+   "T8s": {
+    "call": 0.3
+   },
+   "98s": {
+    "call": 0.3
+   },
+   "97s": {
+    "call": 0.3
+   },
+   "87s": {
+    "call": 0.3
+   },
+   "86s": {
+    "call": 0.3
+   },
+   "76s": {
+    "allin": 0.15,
+    "call": 0.25
+   },
+   "75s": {
+    "call": 0.25
+   },
+   "65s": {
+    "allin": 0.15,
+    "call": 0.25
+   },
+   "64s": {
+    "call": 0.15
+   },
+   "54s": {
+    "allin": 0.15,
+    "call": 0.25
+   },
+   "53s": {
+    "call": 0.1
+   }
+  },
+  "T20_VS_3BET_SB_vs_BB": {
+   "22": {
+    "call": 0.1
+   },
+   "33": {
+    "call": 0.15
+   },
+   "44": {
+    "allin": 0.6
+   },
+   "55": {
+    "allin": 0.75
+   },
+   "66": {
+    "allin": 1
+   },
+   "77": {
+    "allin": 1
+   },
+   "88": {
+    "allin": 1
+   },
+   "99": {
+    "allin": 1
+   },
+   "AA": {
+    "allin": 1
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 1
+   },
+   "AQs": {
+    "allin": 1
+   },
+   "AQo": {
+    "allin": 1
+   },
+   "AJs": {
+    "allin": 1
+   },
+   "AJo": {
+    "allin": 1
+   },
+   "ATs": {
+    "allin": 1
+   },
+   "ATo": {
+    "allin": 0.75
+   },
+   "A9s": {
+    "allin": 1
+   },
+   "A9o": {
+    "allin": 0.5
+   },
+   "A8s": {
+    "allin": 0.85
+   },
+   "A7s": {
+    "allin": 0.75
+   },
+   "A6s": {
+    "allin": 0.6
+   },
+   "A5s": {
+    "allin": 1
+   },
+   "A5o": {
+    "allin": 0.15
+   },
+   "A4s": {
+    "allin": 1
+   },
+   "A3s": {
+    "allin": 0.85
+   },
+   "A2s": {
+    "allin": 0.75,
+    "call": 0.1
+   },
+   "KK": {
+    "allin": 1
+   },
+   "KQs": {
+    "allin": 1
+   },
+   "KQo": {
+    "allin": 1
+   },
+   "KJs": {
+    "allin": 1
+   },
+   "KJo": {
+    "allin": 0.25,
+    "call": 0.25
+   },
+   "KTs": {
+    "call": 0.2
+   },
+   "KTo": {
+    "call": 0.15
+   },
+   "K9s": {
+    "allin": 0.35,
+    "call": 0.2
+   },
+   "K8s": {
+    "allin": 0.2,
+    "call": 0.2
+   },
+   "K7s": {
+    "call": 0.15
+   },
+   "K6s": {
+    "call": 0.1
+   },
+   "K5s": {
+    "allin": 0.25
+   },
+   "K4s": {
+    "allin": 0.2
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "call": 0.3
+   },
+   "QJo": {
+    "allin": 0.15,
+    "call": 0.25
+   },
+   "QTs": {
+    "call": 0.2
+   },
+   "QTo": {
+    "call": 0.1
+   },
+   "Q9s": {
+    "allin": 0.2,
+    "call": 0.25
+   },
+   "Q8s": {
+    "call": 0.2
+   },
+   "JJ": {
+    "allin": 1
+   },
+   "JTs": {
+    "call": 0.3
+   },
+   "JTo": {
+    "call": 0.2
+   },
+   "J9s": {
+    "allin": 0.15,
+    "call": 0.25
+   },
+   "J8s": {
+    "call": 0.15
+   },
+   "TT": {
+    "allin": 1
+   },
+   "T9s": {
+    "call": 0.3
+   },
+   "T8s": {
+    "allin": 0.15,
+    "call": 0.25
+   },
+   "98s": {
+    "call": 0.3
+   },
+   "97s": {
+    "call": 0.25
+   },
+   "87s": {
+    "call": 0.25
+   },
+   "86s": {
+    "call": 0.15
+   },
+   "76s": {
+    "allin": 0.2,
+    "call": 0.25
+   },
+   "75s": {
+    "call": 0.1
+   },
+   "65s": {
+    "allin": 0.2,
+    "call": 0.25
+   },
+   "54s": {
+    "allin": 0.15,
+    "call": 0.2
+   }
+  },
+  "T40_RFI_UTG": {
+   "22": {
+    "raise": 1
+   },
+   "33": {
+    "raise": 1
+   },
+   "44": {
+    "raise": 1
+   },
+   "55": {
+    "raise": 1
+   },
+   "66": {
+    "raise": 1
+   },
+   "77": {
+    "raise": 1
+   },
+   "88": {
+    "raise": 1
+   },
+   "99": {
+    "raise": 1
+   },
+   "AA": {
+    "raise": 1
+   },
+   "AKs": {
+    "raise": 1
+   },
+   "AKo": {
+    "raise": 1
+   },
+   "AQs": {
+    "raise": 1
+   },
+   "AQo": {
+    "raise": 1
+   },
+   "AJs": {
+    "raise": 1
+   },
+   "AJo": {
+    "raise": 1
+   },
+   "ATs": {
+    "raise": 1
+   },
+   "ATo": {
+    "raise": 1
+   },
+   "A9s": {
+    "raise": 1
+   },
+   "A9o": {
+    "raise": 1
+   },
+   "A8s": {
+    "raise": 1
+   },
+   "A7s": {
+    "raise": 1
+   },
+   "A6s": {
+    "raise": 1
+   },
+   "A5s": {
+    "raise": 1
+   },
+   "A4s": {
+    "raise": 1
+   },
+   "A3s": {
+    "raise": 1
+   },
+   "A2s": {
+    "raise": 1
+   },
+   "KK": {
+    "raise": 1
+   },
+   "KQs": {
+    "raise": 1
+   },
+   "KQo": {
+    "raise": 1
+   },
+   "KJs": {
+    "raise": 1
+   },
+   "KJo": {
+    "raise": 1
+   },
+   "KTs": {
+    "raise": 1
+   },
+   "KTo": {
+    "raise": 1
+   },
+   "K9s": {
+    "raise": 1
+   },
+   "K8s": {
+    "raise": 1
+   },
+   "K7s": {
+    "raise": 1
+   },
+   "QQ": {
+    "raise": 1
+   },
+   "QJs": {
+    "raise": 1
+   },
+   "QJo": {
+    "raise": 1
+   },
+   "QTs": {
+    "raise": 1
+   },
+   "QTo": {
+    "raise": 1
+   },
+   "Q9s": {
+    "raise": 1
+   },
+   "JJ": {
+    "raise": 1
+   },
+   "JTs": {
+    "raise": 1
+   },
+   "JTo": {
+    "raise": 0.6
+   },
+   "J9s": {
+    "raise": 1
+   },
+   "TT": {
+    "raise": 1
+   },
+   "T9s": {
+    "raise": 1
+   },
+   "98s": {
+    "raise": 1
+   },
+   "87s": {
+    "raise": 1
+   },
+   "76s": {
+    "raise": 1
+   }
+  },
+  "T40_RFI_HJ": {
+   "22": {
+    "raise": 1
+   },
+   "33": {
+    "raise": 1
+   },
+   "44": {
+    "raise": 1
+   },
+   "55": {
+    "raise": 1
+   },
+   "66": {
+    "raise": 1
+   },
+   "77": {
+    "raise": 1
+   },
+   "88": {
+    "raise": 1
+   },
+   "99": {
+    "raise": 1
+   },
+   "AA": {
+    "raise": 1
+   },
+   "AKs": {
+    "raise": 1
+   },
+   "AKo": {
+    "raise": 1
+   },
+   "AQs": {
+    "raise": 1
+   },
+   "AQo": {
+    "raise": 1
+   },
+   "AJs": {
+    "raise": 1
+   },
+   "AJo": {
+    "raise": 1
+   },
+   "ATs": {
+    "raise": 1
+   },
+   "ATo": {
+    "raise": 1
+   },
+   "A9s": {
+    "raise": 1
+   },
+   "A9o": {
+    "raise": 1
+   },
+   "A8s": {
+    "raise": 1
+   },
+   "A8o": {
+    "raise": 1
+   },
+   "A7s": {
+    "raise": 1
+   },
+   "A7o": {
+    "raise": 0.65
+   },
+   "A6s": {
+    "raise": 1
+   },
+   "A5s": {
+    "raise": 1
+   },
+   "A4s": {
+    "raise": 1
+   },
+   "A3s": {
+    "raise": 1
+   },
+   "A2s": {
+    "raise": 1
+   },
+   "KK": {
+    "raise": 1
+   },
+   "KQs": {
+    "raise": 1
+   },
+   "KQo": {
+    "raise": 1
+   },
+   "KJs": {
+    "raise": 1
+   },
+   "KJo": {
+    "raise": 1
+   },
+   "KTs": {
+    "raise": 1
+   },
+   "KTo": {
+    "raise": 1
+   },
+   "K9s": {
+    "raise": 1
+   },
+   "K8s": {
+    "raise": 1
+   },
+   "K7s": {
+    "raise": 1
+   },
+   "K6s": {
+    "raise": 1
+   },
+   "K5s": {
+    "raise": 1
+   },
+   "QQ": {
+    "raise": 1
+   },
+   "QJs": {
+    "raise": 1
+   },
+   "QJo": {
+    "raise": 1
+   },
+   "QTs": {
+    "raise": 1
+   },
+   "QTo": {
+    "raise": 1
+   },
+   "Q9s": {
+    "raise": 1
+   },
+   "Q8s": {
+    "raise": 1
+   },
+   "JJ": {
+    "raise": 1
+   },
+   "JTs": {
+    "raise": 1
+   },
+   "JTo": {
+    "raise": 1
+   },
+   "J9s": {
+    "raise": 1
+   },
+   "J8s": {
+    "raise": 1
+   },
+   "TT": {
+    "raise": 1
+   },
+   "T9s": {
+    "raise": 1
+   },
+   "T8s": {
+    "raise": 1
+   },
+   "98s": {
+    "raise": 1
+   },
+   "97s": {
+    "raise": 1
+   },
+   "87s": {
+    "raise": 1
+   },
+   "86s": {
+    "raise": 1
+   },
+   "76s": {
+    "raise": 1
+   },
+   "75s": {
+    "raise": 1
+   },
+   "65s": {
+    "raise": 1
+   },
+   "54s": {
+    "raise": 1
+   }
+  },
+  "T40_RFI_CO": {
+   "22": {
+    "raise": 1
+   },
+   "33": {
+    "raise": 1
+   },
+   "44": {
+    "raise": 1
+   },
+   "55": {
+    "raise": 1
+   },
+   "66": {
+    "raise": 1
+   },
+   "77": {
+    "raise": 1
+   },
+   "88": {
+    "raise": 1
+   },
+   "99": {
+    "raise": 1
+   },
+   "AA": {
+    "raise": 1
+   },
+   "AKs": {
+    "raise": 1
+   },
+   "AKo": {
+    "raise": 1
+   },
+   "AQs": {
+    "raise": 1
+   },
+   "AQo": {
+    "raise": 1
+   },
+   "AJs": {
+    "raise": 1
+   },
+   "AJo": {
+    "raise": 1
+   },
+   "ATs": {
+    "raise": 1
+   },
+   "ATo": {
+    "raise": 1
+   },
+   "A9s": {
+    "raise": 1
+   },
+   "A9o": {
+    "raise": 1
+   },
+   "A8s": {
+    "raise": 1
+   },
+   "A8o": {
+    "raise": 1
+   },
+   "A7s": {
+    "raise": 1
+   },
+   "A7o": {
+    "raise": 1
+   },
+   "A6s": {
+    "raise": 1
+   },
+   "A6o": {
+    "raise": 1
+   },
+   "A5s": {
+    "raise": 1
+   },
+   "A5o": {
+    "raise": 1
+   },
+   "A4s": {
+    "raise": 1
+   },
+   "A4o": {
+    "raise": 1
+   },
+   "A3s": {
+    "raise": 1
+   },
+   "A3o": {
+    "raise": 1
+   },
+   "A2s": {
+    "raise": 1
+   },
+   "A2o": {
+    "raise": 1
+   },
+   "KK": {
+    "raise": 1
+   },
+   "KQs": {
+    "raise": 1
+   },
+   "KQo": {
+    "raise": 1
+   },
+   "KJs": {
+    "raise": 1
+   },
+   "KJo": {
+    "raise": 1
+   },
+   "KTs": {
+    "raise": 1
+   },
+   "KTo": {
+    "raise": 1
+   },
+   "K9s": {
+    "raise": 1
+   },
+   "K9o": {
+    "raise": 1
+   },
+   "K8s": {
+    "raise": 1
+   },
+   "K7s": {
+    "raise": 1
+   },
+   "K6s": {
+    "raise": 1
+   },
+   "K5s": {
+    "raise": 1
+   },
+   "K4s": {
+    "raise": 1
+   },
+   "K3s": {
+    "raise": 0.8
+   },
+   "QQ": {
+    "raise": 1
+   },
+   "QJs": {
+    "raise": 1
+   },
+   "QJo": {
+    "raise": 1
+   },
+   "QTs": {
+    "raise": 1
+   },
+   "QTo": {
+    "raise": 1
+   },
+   "Q9s": {
+    "raise": 1
+   },
+   "Q9o": {
+    "raise": 1
+   },
+   "Q8s": {
+    "raise": 1
+   },
+   "Q7s": {
+    "raise": 1
+   },
+   "JJ": {
+    "raise": 1
+   },
+   "JTs": {
+    "raise": 1
+   },
+   "JTo": {
+    "raise": 1
+   },
+   "J9s": {
+    "raise": 1
+   },
+   "J8s": {
+    "raise": 1
+   },
+   "TT": {
+    "raise": 1
+   },
+   "T9s": {
+    "raise": 1
+   },
+   "T9o": {
+    "raise": 1
+   },
+   "T8s": {
+    "raise": 1
+   },
+   "98s": {
+    "raise": 1
+   },
+   "97s": {
+    "raise": 1
+   },
+   "87s": {
+    "raise": 1
+   },
+   "86s": {
+    "raise": 1
+   },
+   "76s": {
+    "raise": 1
+   },
+   "75s": {
+    "raise": 1
+   },
+   "65s": {
+    "raise": 1
+   },
+   "54s": {
+    "raise": 1
+   }
+  },
+  "T40_RFI_BTN": {
+   "22": {
+    "raise": 1
+   },
+   "33": {
+    "raise": 1
+   },
+   "44": {
+    "raise": 1
+   },
+   "55": {
+    "raise": 1
+   },
+   "66": {
+    "raise": 1
+   },
+   "77": {
+    "raise": 1
+   },
+   "88": {
+    "raise": 1
+   },
+   "99": {
+    "raise": 1
+   },
+   "AA": {
+    "raise": 1
+   },
+   "AKs": {
+    "raise": 1
+   },
+   "AKo": {
+    "raise": 1
+   },
+   "AQs": {
+    "raise": 1
+   },
+   "AQo": {
+    "raise": 1
+   },
+   "AJs": {
+    "raise": 1
+   },
+   "AJo": {
+    "raise": 1
+   },
+   "ATs": {
+    "raise": 1
+   },
+   "ATo": {
+    "raise": 1
+   },
+   "A9s": {
+    "raise": 1
+   },
+   "A9o": {
+    "raise": 1
+   },
+   "A8s": {
+    "raise": 1
+   },
+   "A8o": {
+    "raise": 1
+   },
+   "A7s": {
+    "raise": 1
+   },
+   "A7o": {
+    "raise": 1
+   },
+   "A6s": {
+    "raise": 1
+   },
+   "A6o": {
+    "raise": 1
+   },
+   "A5s": {
+    "raise": 1
+   },
+   "A5o": {
+    "raise": 1
+   },
+   "A4s": {
+    "raise": 1
+   },
+   "A4o": {
+    "raise": 1
+   },
+   "A3s": {
+    "raise": 1
+   },
+   "A3o": {
+    "raise": 1
+   },
+   "A2s": {
+    "raise": 1
+   },
+   "A2o": {
+    "raise": 1
+   },
+   "KK": {
+    "raise": 1
+   },
+   "KQs": {
+    "raise": 1
+   },
+   "KQo": {
+    "raise": 1
+   },
+   "KJs": {
+    "raise": 1
+   },
+   "KJo": {
+    "raise": 1
+   },
+   "KTs": {
+    "raise": 1
+   },
+   "KTo": {
+    "raise": 1
+   },
+   "K9s": {
+    "raise": 1
+   },
+   "K9o": {
+    "raise": 1
+   },
+   "K8s": {
+    "raise": 1
+   },
+   "K8o": {
+    "raise": 1
+   },
+   "K7s": {
+    "raise": 1
+   },
+   "K7o": {
+    "raise": 1
+   },
+   "K6s": {
+    "raise": 1
+   },
+   "K6o": {
+    "raise": 1
+   },
+   "K5s": {
+    "raise": 1
+   },
+   "K5o": {
+    "raise": 1
+   },
+   "K4s": {
+    "raise": 1
+   },
+   "K4o": {
+    "raise": 0.95
+   },
+   "K3s": {
+    "raise": 1
+   },
+   "K2s": {
+    "raise": 1
+   },
+   "QQ": {
+    "raise": 1
+   },
+   "QJs": {
+    "raise": 1
+   },
+   "QJo": {
+    "raise": 1
+   },
+   "QTs": {
+    "raise": 1
+   },
+   "QTo": {
+    "raise": 1
+   },
+   "Q9s": {
+    "raise": 1
+   },
+   "Q9o": {
+    "raise": 1
+   },
+   "Q8s": {
+    "raise": 1
+   },
+   "Q8o": {
+    "raise": 1
+   },
+   "Q7s": {
+    "raise": 1
+   },
+   "Q6s": {
+    "raise": 1
+   },
+   "Q5s": {
+    "raise": 1
+   },
+   "Q4s": {
+    "raise": 1
+   },
+   "Q3s": {
+    "raise": 1
+   },
+   "Q2s": {
+    "raise": 1
+   },
+   "JJ": {
+    "raise": 1
+   },
+   "JTs": {
+    "raise": 1
+   },
+   "JTo": {
+    "raise": 1
+   },
+   "J9s": {
+    "raise": 1
+   },
+   "J9o": {
+    "raise": 1
+   },
+   "J8s": {
+    "raise": 1
+   },
+   "J8o": {
+    "raise": 1
+   },
+   "J7s": {
+    "raise": 1
+   },
+   "J6s": {
+    "raise": 1
+   },
+   "J5s": {
+    "raise": 1
+   },
+   "TT": {
+    "raise": 1
+   },
+   "T9s": {
+    "raise": 1
+   },
+   "T9o": {
+    "raise": 1
+   },
+   "T8s": {
+    "raise": 1
+   },
+   "T8o": {
+    "raise": 1
+   },
+   "T7s": {
+    "raise": 1
+   },
+   "T6s": {
+    "raise": 1
+   },
+   "98s": {
+    "raise": 1
+   },
+   "98o": {
+    "raise": 1
+   },
+   "97s": {
+    "raise": 1
+   },
+   "96s": {
+    "raise": 1
+   },
+   "87s": {
+    "raise": 1
+   },
+   "87o": {
+    "raise": 1
+   },
+   "86s": {
+    "raise": 1
+   },
+   "85s": {
+    "raise": 1
+   },
+   "76s": {
+    "raise": 1
+   },
+   "75s": {
+    "raise": 1
+   },
+   "74s": {
+    "raise": 1
+   },
+   "65s": {
+    "raise": 1
+   },
+   "64s": {
+    "raise": 1
+   },
+   "54s": {
+    "raise": 1
+   },
+   "53s": {
+    "raise": 1
+   },
+   "43s": {
+    "raise": 1
+   }
+  },
+  "T40_RFI_SB": {
+   "22": {
+    "limp": 1
+   },
+   "33": {
+    "limp": 1
+   },
+   "44": {
+    "limp": 1
+   },
+   "55": {
+    "raise": 1
+   },
+   "66": {
+    "raise": 1
+   },
+   "77": {
+    "raise": 1
+   },
+   "88": {
+    "raise": 1
+   },
+   "99": {
+    "raise": 1
+   },
+   "AA": {
+    "raise": 1
+   },
+   "AKs": {
+    "raise": 1
+   },
+   "AKo": {
+    "raise": 1
+   },
+   "AQs": {
+    "raise": 1
+   },
+   "AQo": {
+    "raise": 1
+   },
+   "AJs": {
+    "raise": 1
+   },
+   "AJo": {
+    "raise": 1
+   },
+   "ATs": {
+    "raise": 1
+   },
+   "ATo": {
+    "raise": 1
+   },
+   "A9s": {
+    "raise": 1
+   },
+   "A9o": {
+    "limp": 1
+   },
+   "A8s": {
+    "raise": 1
+   },
+   "A8o": {
+    "limp": 1
+   },
+   "A7s": {
+    "raise": 1
+   },
+   "A7o": {
+    "limp": 1
+   },
+   "A6s": {
+    "raise": 1
+   },
+   "A6o": {
+    "limp": 1
+   },
+   "A5s": {
+    "raise": 1
+   },
+   "A5o": {
+    "limp": 1
+   },
+   "A4s": {
+    "raise": 1
+   },
+   "A4o": {
+    "limp": 1
+   },
+   "A3s": {
+    "raise": 1
+   },
+   "A3o": {
+    "limp": 1
+   },
+   "A2s": {
+    "raise": 0.7,
+    "limp": 0.3
+   },
+   "A2o": {
+    "limp": 1
+   },
+   "KK": {
+    "raise": 1
+   },
+   "KQs": {
+    "raise": 1
+   },
+   "KQo": {
+    "raise": 1
+   },
+   "KJs": {
+    "raise": 1
+   },
+   "KJo": {
+    "raise": 1
+   },
+   "KTs": {
+    "raise": 1
+   },
+   "KTo": {
+    "limp": 1
+   },
+   "K9s": {
+    "limp": 1
+   },
+   "K9o": {
+    "limp": 1
+   },
+   "K8s": {
+    "limp": 1
+   },
+   "K8o": {
+    "limp": 1
+   },
+   "K7s": {
+    "limp": 1
+   },
+   "K7o": {
+    "limp": 1
+   },
+   "K6s": {
+    "limp": 1
+   },
+   "K6o": {
+    "limp": 1
+   },
+   "K5s": {
+    "limp": 1
+   },
+   "K5o": {
+    "limp": 1
+   },
+   "K4s": {
+    "limp": 1
+   },
+   "K4o": {
+    "limp": 1
+   },
+   "K3s": {
+    "limp": 1
+   },
+   "K3o": {
+    "limp": 1
+   },
+   "K2s": {
+    "limp": 1
+   },
+   "K2o": {
+    "limp": 1
+   },
+   "QQ": {
+    "raise": 1
+   },
+   "QJs": {
+    "raise": 1
+   },
+   "QJo": {
+    "limp": 1
+   },
+   "QTs": {
+    "raise": 1
+   },
+   "QTo": {
+    "limp": 1
+   },
+   "Q9s": {
+    "limp": 1
+   },
+   "Q9o": {
+    "limp": 1
+   },
+   "Q8s": {
+    "limp": 1
+   },
+   "Q8o": {
+    "limp": 1
+   },
+   "Q7s": {
+    "limp": 1
+   },
+   "Q7o": {
+    "limp": 1
+   },
+   "Q6s": {
+    "limp": 1
+   },
+   "Q6o": {
+    "limp": 1
+   },
+   "Q5s": {
+    "limp": 1
+   },
+   "Q5o": {
+    "limp": 1
+   },
+   "Q4s": {
+    "limp": 1
+   },
+   "Q4o": {
+    "limp": 1
+   },
+   "Q3s": {
+    "limp": 1
+   },
+   "Q3o": {
+    "limp": 1
+   },
+   "Q2s": {
+    "limp": 1
+   },
+   "Q2o": {
+    "limp": 1
+   },
+   "JJ": {
+    "raise": 1
+   },
+   "JTs": {
+    "raise": 1
+   },
+   "JTo": {
+    "limp": 1
+   },
+   "J9s": {
+    "limp": 1
+   },
+   "J9o": {
+    "limp": 1
+   },
+   "J8s": {
+    "limp": 1
+   },
+   "J8o": {
+    "limp": 1
+   },
+   "J7s": {
+    "limp": 1
+   },
+   "J7o": {
+    "limp": 1
+   },
+   "J6s": {
+    "limp": 1
+   },
+   "J6o": {
+    "limp": 1
+   },
+   "J5s": {
+    "limp": 1
+   },
+   "J5o": {
+    "limp": 1
+   },
+   "J4s": {
+    "limp": 1
+   },
+   "J4o": {
+    "limp": 1
+   },
+   "J3s": {
+    "limp": 1
+   },
+   "J3o": {
+    "limp": 1
+   },
+   "J2s": {
+    "limp": 1
+   },
+   "J2o": {
+    "limp": 1
+   },
+   "TT": {
+    "raise": 1
+   },
+   "T9s": {
+    "limp": 1
+   },
+   "T9o": {
+    "limp": 1
+   },
+   "T8s": {
+    "limp": 1
+   },
+   "T8o": {
+    "limp": 1
+   },
+   "T7s": {
+    "limp": 1
+   },
+   "T7o": {
+    "limp": 1
+   },
+   "T6s": {
+    "limp": 1
+   },
+   "T6o": {
+    "limp": 1
+   },
+   "T5s": {
+    "limp": 1
+   },
+   "T5o": {
+    "limp": 1
+   },
+   "T4s": {
+    "limp": 1
+   },
+   "T4o": {
+    "limp": 1
+   },
+   "T3s": {
+    "limp": 1
+   },
+   "T3o": {
+    "raise": 1
+   },
+   "T2s": {
+    "limp": 1
+   },
+   "T2o": {
+    "raise": 1
+   },
+   "98s": {
+    "limp": 1
+   },
+   "98o": {
+    "limp": 1
+   },
+   "97s": {
+    "limp": 1
+   },
+   "97o": {
+    "limp": 1
+   },
+   "96s": {
+    "limp": 1
+   },
+   "96o": {
+    "limp": 1
+   },
+   "95s": {
+    "limp": 1
+   },
+   "95o": {
+    "raise": 0.6,
+    "limp": 0.4
+   },
+   "94s": {
+    "limp": 1
+   },
+   "94o": {
+    "raise": 1
+   },
+   "93s": {
+    "limp": 1
+   },
+   "93o": {
+    "raise": 1
+   },
+   "92s": {
+    "raise": 1
+   },
+   "87s": {
+    "limp": 1
+   },
+   "87o": {
+    "limp": 1
+   },
+   "86s": {
+    "limp": 1
+   },
+   "86o": {
+    "limp": 1
+   },
+   "85s": {
+    "limp": 1
+   },
+   "85o": {
+    "raise": 1
+   },
+   "84s": {
+    "limp": 1
+   },
+   "84o": {
+    "raise": 1
+   },
+   "83s": {
+    "raise": 1
+   },
+   "82s": {
+    "raise": 1
+   },
+   "76s": {
+    "limp": 1
+   },
+   "76o": {
+    "raise": 1
+   },
+   "75s": {
+    "limp": 1
+   },
+   "75o": {
+    "raise": 1
+   },
+   "74s": {
+    "limp": 1
+   },
+   "73s": {
+    "raise": 1
+   },
+   "65s": {
+    "limp": 1
+   },
+   "65o": {
+    "raise": 1
+   },
+   "64s": {
+    "limp": 1
+   },
+   "63s": {
+    "raise": 1
+   },
+   "54s": {
+    "limp": 1
+   },
+   "53s": {
+    "limp": 1
+   },
+   "43s": {
+    "limp": 1
+   }
+  },
+  "T40_VS_OPEN_HJ_vs_UTG": {
+   "55": {
+    "call": 1
+   },
+   "66": {
+    "call": 1
+   },
+   "77": {
+    "call": 1
+   },
+   "88": {
+    "call": 1
+   },
+   "99": {
+    "call": 1
+   },
+   "AA": {
+    "3bet": 1
+   },
+   "AKs": {
+    "3bet": 1
+   },
+   "AKo": {
+    "3bet": 1
+   },
+   "AQs": {
+    "3bet": 0.8,
+    "call": 0.2
+   },
+   "AQo": {
+    "3bet": 0.4,
+    "call": 0.6
+   },
+   "AJs": {
+    "3bet": 0.45,
+    "call": 0.55
+   },
+   "AJo": {
+    "3bet": 0.2,
+    "call": 0.8
+   },
+   "ATs": {
+    "3bet": 0.35,
+    "call": 0.65
+   },
+   "ATo": {
+    "call": 1
+   },
+   "A9s": {
+    "call": 0.8
+   },
+   "A8s": {
+    "call": 0.25
+   },
+   "A7s": {
+    "call": 0.15
+   },
+   "A5s": {
+    "3bet": 1
+   },
+   "A4s": {
+    "3bet": 0.65
+   },
+   "A3s": {
+    "3bet": 0.4
+   },
+   "A2s": {
+    "3bet": 0.35
+   },
+   "KK": {
+    "3bet": 1
+   },
+   "KQs": {
+    "3bet": 0.75,
+    "call": 0.25
+   },
+   "KQo": {
+    "3bet": 0.35,
+    "call": 0.25
+   },
+   "KJs": {
+    "3bet": 0.4,
+    "call": 0.55
+   },
+   "KJo": {
+    "3bet": 0.15
+   },
+   "KTs": {
+    "3bet": 0.3,
+    "call": 0.25
+   },
+   "K9s": {
+    "3bet": 0.15,
+    "call": 0.3
+   },
+   "QQ": {
+    "3bet": 1
+   },
+   "QJs": {
+    "3bet": 0.35,
+    "call": 0.65
+   },
+   "QTs": {
+    "3bet": 0.2
+   },
+   "Q9s": {
+    "call": 0.25
+   },
+   "JJ": {
+    "3bet": 0.8,
+    "call": 0.2
+   },
+   "JTs": {
+    "3bet": 0.3,
+    "call": 0.55
+   },
+   "J9s": {
+    "call": 0.3
+   },
+   "TT": {
+    "3bet": 0.4,
+    "call": 0.6
+   },
+   "T9s": {
+    "3bet": 0.2,
+    "call": 0.45
+   },
+   "98s": {
+    "3bet": 0.15,
+    "call": 0.4
+   },
+   "87s": {
+    "3bet": 0.15,
+    "call": 0.3
+   },
+   "76s": {
+    "3bet": 0.15,
+    "call": 0.25
+   },
+   "65s": {
+    "3bet": 0.15,
+    "call": 0.2
+   }
+  },
+  "T40_VS_OPEN_CO_vs_UTG": {
+   "44": {
+    "call": 1
+   },
+   "55": {
+    "call": 1
+   },
+   "66": {
+    "call": 1
+   },
+   "77": {
+    "call": 1
+   },
+   "88": {
+    "call": 1
+   },
+   "99": {
+    "call": 1
+   },
+   "AA": {
+    "3bet": 1
+   },
+   "AKs": {
+    "3bet": 1
+   },
+   "AKo": {
+    "3bet": 1
+   },
+   "AQs": {
+    "3bet": 0.8,
+    "call": 0.2
+   },
+   "AQo": {
+    "3bet": 0.4,
+    "call": 0.6
+   },
+   "AJs": {
+    "3bet": 0.55,
+    "call": 0.45
+   },
+   "AJo": {
+    "3bet": 0.2,
+    "call": 0.8
+   },
+   "ATs": {
+    "3bet": 0.35,
+    "call": 0.65
+   },
+   "ATo": {
+    "call": 1
+   },
+   "A9s": {
+    "call": 1
+   },
+   "A8s": {
+    "call": 1
+   },
+   "A7s": {
+    "call": 1
+   },
+   "A5s": {
+    "3bet": 1
+   },
+   "A4s": {
+    "3bet": 0.75
+   },
+   "A3s": {
+    "3bet": 0.4
+   },
+   "A2s": {
+    "3bet": 0.35
+   },
+   "KK": {
+    "3bet": 1
+   },
+   "KQs": {
+    "3bet": 0.8,
+    "call": 0.2
+   },
+   "KQo": {
+    "3bet": 0.35,
+    "call": 0.65
+   },
+   "KJs": {
+    "3bet": 0.4,
+    "call": 0.6
+   },
+   "KJo": {
+    "3bet": 0.15,
+    "call": 0.15
+   },
+   "KTs": {
+    "3bet": 0.3,
+    "call": 0.45
+   },
+   "K9s": {
+    "3bet": 0.15,
+    "call": 0.35
+   },
+   "QQ": {
+    "3bet": 1
+   },
+   "QJs": {
+    "3bet": 0.35,
+    "call": 0.65
+   },
+   "QTs": {
+    "3bet": 0.2,
+    "call": 0.25
+   },
+   "Q9s": {
+    "call": 0.25
+   },
+   "JJ": {
+    "3bet": 0.8,
+    "call": 0.2
+   },
+   "JTs": {
+    "3bet": 0.3,
+    "call": 0.7
+   },
+   "J9s": {
+    "call": 0.35
+   },
+   "TT": {
+    "3bet": 0.4,
+    "call": 0.6
+   },
+   "T9s": {
+    "3bet": 0.2,
+    "call": 0.55
+   },
+   "98s": {
+    "3bet": 0.15,
+    "call": 0.45
+   },
+   "87s": {
+    "3bet": 0.15,
+    "call": 0.35
+   },
+   "76s": {
+    "3bet": 0.15,
+    "call": 0.25
+   },
+   "65s": {
+    "3bet": 0.15,
+    "call": 0.2
+   }
+  },
+  "T40_VS_OPEN_BTN_vs_UTG": {
+   "22": {
+    "call": 0.15
+   },
+   "33": {
+    "call": 1
+   },
+   "44": {
+    "call": 1
+   },
+   "55": {
+    "call": 1
+   },
+   "66": {
+    "call": 1
+   },
+   "77": {
+    "call": 1
+   },
+   "88": {
+    "call": 1
+   },
+   "99": {
+    "call": 1
+   },
+   "AA": {
+    "3bet": 1
+   },
+   "AKs": {
+    "3bet": 1
+   },
+   "AKo": {
+    "3bet": 1
+   },
+   "AQs": {
+    "3bet": 0.8,
+    "call": 0.2
+   },
+   "AQo": {
+    "3bet": 0.4,
+    "call": 0.6
+   },
+   "AJs": {
+    "3bet": 0.5,
+    "call": 0.5
+   },
+   "AJo": {
+    "3bet": 0.25,
+    "call": 0.75
+   },
+   "ATs": {
+    "3bet": 0.4,
+    "call": 0.6
+   },
+   "ATo": {
+    "call": 1
+   },
+   "A9s": {
+    "3bet": 0.15,
+    "call": 0.85
+   },
+   "A9o": {
+    "call": 1
+   },
+   "A8s": {
+    "call": 1
+   },
+   "A8o": {
+    "call": 1
+   },
+   "A7s": {
+    "call": 1
+   },
+   "A6s": {
+    "call": 1
+   },
+   "A5s": {
+    "3bet": 1
+   },
+   "A4s": {
+    "3bet": 0.8,
+    "call": 0.2
+   },
+   "A3s": {
+    "3bet": 0.4,
+    "call": 0.6
+   },
+   "A2s": {
+    "3bet": 0.4
+   },
+   "KK": {
+    "3bet": 1
+   },
+   "KQs": {
+    "3bet": 0.8,
+    "call": 0.2
+   },
+   "KQo": {
+    "3bet": 0.4,
+    "call": 0.6
+   },
+   "KJs": {
+    "3bet": 0.4,
+    "call": 0.6
+   },
+   "KJo": {
+    "3bet": 0.15,
+    "call": 0.6
+   },
+   "KTs": {
+    "3bet": 0.3,
+    "call": 0.7
+   },
+   "K9s": {
+    "3bet": 0.15,
+    "call": 0.5
+   },
+   "QQ": {
+    "3bet": 1
+   },
+   "QJs": {
+    "3bet": 0.4,
+    "call": 0.6
+   },
+   "QJo": {
+    "call": 0.15
+   },
+   "QTs": {
+    "3bet": 0.25,
+    "call": 0.75
+   },
+   "Q9s": {
+    "call": 0.4
+   },
+   "JJ": {
+    "3bet": 0.8,
+    "call": 0.2
+   },
+   "JTs": {
+    "3bet": 0.3,
+    "call": 0.7
+   },
+   "J9s": {
+    "call": 0.5
+   },
+   "TT": {
+    "3bet": 0.4,
+    "call": 0.6
+   },
+   "T9s": {
+    "3bet": 0.25,
+    "call": 0.75
+   },
+   "98s": {
+    "3bet": 0.15,
+    "call": 0.85
+   },
+   "87s": {
+    "3bet": 0.15,
+    "call": 0.5
+   },
+   "76s": {
+    "3bet": 0.2,
+    "call": 0.4
+   },
+   "65s": {
+    "3bet": 0.2,
+    "call": 0.3
+   },
+   "54s": {
+    "3bet": 0.15
+   }
+  },
+  "T40_VS_OPEN_SB_vs_UTG": {
+   "22": {
+    "call": 0.2
+   },
+   "33": {
+    "call": 0.25
+   },
+   "44": {
+    "call": 1
+   },
+   "55": {
+    "call": 1
+   },
+   "66": {
+    "call": 1
+   },
+   "77": {
+    "3bet": 0.2,
+    "call": 0.8
+   },
+   "88": {
+    "3bet": 0.25,
+    "call": 0.75
+   },
+   "99": {
+    "3bet": 0.4,
+    "allin": 0.6
+   },
+   "AA": {
+    "3bet": 1
+   },
+   "AKs": {
+    "3bet": 1
+   },
+   "AKo": {
+    "3bet": 0.8,
+    "allin": 0.2
+   },
+   "AQs": {
+    "3bet": 0.65,
+    "allin": 0.35
+   },
+   "AQo": {
+    "3bet": 0.35,
+    "allin": 0.3,
+    "call": 0.35
+   },
+   "AJs": {
+    "3bet": 0.4,
+    "call": 0.6
+   },
+   "AJo": {
+    "3bet": 0.2,
+    "call": 0.8
+   },
+   "ATs": {
+    "3bet": 0.3,
+    "call": 0.7
+   },
+   "ATo": {
+    "call": 1
+   },
+   "A9s": {
+    "call": 1
+   },
+   "A9o": {
+    "call": 1
+   },
+   "A8s": {
+    "call": 1
+   },
+   "A7s": {
+    "call": 1
+   },
+   "A5s": {
+    "3bet": 0.6,
+    "call": 0.4
+   },
+   "A4s": {
+    "3bet": 0.45
+   },
+   "A3s": {
+    "3bet": 0.35
+   },
+   "A2s": {
+    "3bet": 0.3
+   },
+   "KK": {
+    "3bet": 1
+   },
+   "KQs": {
+    "3bet": 0.55,
+    "call": 0.45
+   },
+   "KQo": {
+    "3bet": 0.3,
+    "call": 0.7
+   },
+   "KJs": {
+    "3bet": 0.35,
+    "call": 0.65
+   },
+   "KJo": {
+    "3bet": 0.15
+   },
+   "KTs": {
+    "3bet": 0.25,
+    "call": 0.35
+   },
+   "K9s": {
+    "3bet": 0.15,
+    "call": 0.35
+   },
+   "QQ": {
+    "3bet": 1
+   },
+   "QJs": {
+    "3bet": 0.3,
+    "call": 0.7
+   },
+   "QTs": {
+    "3bet": 0.2,
+    "call": 0.25
+   },
+   "Q9s": {
+    "call": 0.25
+   },
+   "JJ": {
+    "3bet": 0.7,
+    "allin": 0.3
+   },
+   "JTs": {
+    "3bet": 0.25,
+    "call": 0.75
+   },
+   "J9s": {
+    "call": 0.35
+   },
+   "TT": {
+    "3bet": 0.5,
+    "allin": 0.5
+   },
+   "T9s": {
+    "3bet": 0.2,
+    "call": 0.45
+   },
+   "98s": {
+    "3bet": 0.15,
+    "call": 0.35
+   },
+   "87s": {
+    "call": 0.25
+   },
+   "76s": {
+    "call": 0.2
+   }
+  },
+  "T40_VS_OPEN_BB_vs_UTG": {
+   "22": {
+    "call": 1
+   },
+   "33": {
+    "call": 1
+   },
+   "44": {
+    "call": 1
+   },
+   "55": {
+    "call": 1
+   },
+   "66": {
+    "call": 1
+   },
+   "77": {
+    "call": 1
+   },
+   "88": {
+    "allin": 0.15,
+    "call": 0.85
+   },
+   "99": {
+    "3bet": 0.2,
+    "allin": 0.8
+   },
+   "AA": {
+    "3bet": 1
+   },
+   "AKs": {
+    "3bet": 1
+   },
+   "AKo": {
+    "3bet": 1
+   },
+   "AQs": {
+    "3bet": 0.55,
+    "allin": 0.45
+   },
+   "AQo": {
+    "3bet": 0.35,
+    "allin": 0.65
+   },
+   "AJs": {
+    "3bet": 0.2,
+    "allin": 0.8
+   },
+   "AJo": {
+    "3bet": 0.2,
+    "call": 0.8
+   },
+   "ATs": {
+    "call": 1
+   },
+   "ATo": {
+    "call": 1
+   },
+   "A9s": {
+    "call": 1
+   },
+   "A9o": {
+    "call": 1
+   },
+   "A8s": {
+    "call": 1
+   },
+   "A8o": {
+    "call": 1
+   },
+   "A7s": {
+    "call": 1
+   },
+   "A7o": {
+    "call": 1
+   },
+   "A6s": {
+    "call": 1
+   },
+   "A6o": {
+    "call": 1
+   },
+   "A5s": {
+    "3bet": 1
+   },
+   "A5o": {
+    "call": 1
+   },
+   "A4s": {
+    "3bet": 0.75,
+    "call": 0.25
+   },
+   "A4o": {
+    "call": 1
+   },
+   "A3s": {
+    "3bet": 0.5,
+    "call": 0.5
+   },
+   "A3o": {
+    "call": 1
+   },
+   "A2s": {
+    "3bet": 0.35,
+    "call": 0.65
+   },
+   "A2o": {
+    "call": 1
+   },
+   "KK": {
+    "3bet": 1
+   },
+   "KQs": {
+    "3bet": 0.45,
+    "call": 0.55
+   },
+   "KQo": {
+    "3bet": 0.25,
+    "call": 0.75
+   },
+   "KJs": {
+    "3bet": 0.3,
+    "call": 0.7
+   },
+   "KJo": {
+    "call": 1
+   },
+   "KTs": {
+    "3bet": 0.2,
+    "call": 0.8
+   },
+   "KTo": {
+    "call": 1
+   },
+   "K9s": {
+    "3bet": 0.2,
+    "call": 0.8
+   },
+   "K9o": {
+    "call": 1
+   },
+   "K8s": {
+    "call": 1
+   },
+   "K8o": {
+    "call": 1
+   },
+   "K7s": {
+    "call": 1
+   },
+   "K7o": {
+    "call": 1
+   },
+   "K6s": {
+    "call": 1
+   },
+   "K6o": {
+    "call": 1
+   },
+   "K5s": {
+    "call": 1
+   },
+   "K4s": {
+    "call": 1
+   },
+   "K3s": {
+    "call": 1
+   },
+   "K2s": {
+    "call": 1
+   },
+   "QQ": {
+    "3bet": 1
+   },
+   "QJs": {
+    "3bet": 0.25,
+    "call": 0.75
+   },
+   "QJo": {
+    "call": 1
+   },
+   "QTs": {
+    "3bet": 0.2,
+    "call": 0.8
+   },
+   "QTo": {
+    "call": 1
+   },
+   "Q9s": {
+    "call": 1
+   },
+   "Q9o": {
+    "call": 1
+   },
+   "Q8s": {
+    "call": 1
+   },
+   "Q8o": {
+    "call": 0.95
+   },
+   "Q7s": {
+    "call": 1
+   },
+   "Q6s": {
+    "call": 1
+   },
+   "Q5s": {
+    "call": 1
+   },
+   "Q4s": {
+    "call": 1
+   },
+   "Q3s": {
+    "call": 1
+   },
+   "Q2s": {
+    "call": 0.15
+   },
+   "JJ": {
+    "3bet": 0.5,
+    "allin": 0.5
+   },
+   "JTs": {
+    "3bet": 0.25,
+    "call": 0.75
+   },
+   "JTo": {
+    "call": 1
+   },
+   "J9s": {
+    "call": 1
+   },
+   "J9o": {
+    "call": 1
+   },
+   "J8s": {
+    "call": 1
+   },
+   "J8o": {
+    "call": 0.2
+   },
+   "J7s": {
+    "call": 1
+   },
+   "J6s": {
+    "call": 1
+   },
+   "J5s": {
+    "call": 1
+   },
+   "TT": {
+    "3bet": 0.3,
+    "allin": 0.7
+   },
+   "T9s": {
+    "3bet": 0.2,
+    "call": 0.8
+   },
+   "T9o": {
+    "call": 1
+   },
+   "T8s": {
+    "call": 1
+   },
+   "T8o": {
+    "call": 1
+   },
+   "T7s": {
+    "call": 1
+   },
+   "T6s": {
+    "call": 1
+   },
+   "98s": {
+    "3bet": 0.15,
+    "call": 0.85
+   },
+   "98o": {
+    "call": 1
+   },
+   "97s": {
+    "call": 1
+   },
+   "97o": {
+    "call": 0.15
+   },
+   "96s": {
+    "call": 1
+   },
+   "95s": {
+    "call": 1
+   },
+   "87s": {
+    "3bet": 0.2,
+    "call": 0.8
+   },
+   "87o": {
+    "call": 1
+   },
+   "86s": {
+    "call": 1
+   },
+   "85s": {
+    "call": 1
+   },
+   "84s": {
+    "call": 0.2
+   },
+   "76s": {
+    "3bet": 0.2,
+    "call": 0.8
+   },
+   "76o": {
+    "call": 0.15
+   },
+   "75s": {
+    "call": 1
+   },
+   "74s": {
+    "call": 0.25
+   },
+   "73s": {
+    "call": 0.15
+   },
+   "65s": {
+    "3bet": 0.2,
+    "call": 0.8
+   },
+   "64s": {
+    "call": 1
+   },
+   "63s": {
+    "call": 0.2
+   },
+   "54s": {
+    "3bet": 0.2,
+    "call": 0.8
+   },
+   "53s": {
+    "call": 0.35
+   },
+   "52s": {
+    "call": 0.2
+   },
+   "43s": {
+    "call": 0.3
+   },
+   "42s": {
+    "call": 0.15
+   }
+  },
+  "T40_VS_OPEN_CO_vs_HJ": {
+   "44": {
+    "call": 0.65
+   },
+   "55": {
+    "call": 1
+   },
+   "66": {
+    "call": 1
+   },
+   "77": {
+    "call": 1
+   },
+   "88": {
+    "call": 1
+   },
+   "99": {
+    "3bet": 0.25,
+    "call": 0.75
+   },
+   "AA": {
+    "3bet": 1
+   },
+   "AKs": {
+    "3bet": 1
+   },
+   "AKo": {
+    "3bet": 1
+   },
+   "AQs": {
+    "3bet": 1
+   },
+   "AQo": {
+    "3bet": 0.75,
+    "call": 0.25
+   },
+   "AJs": {
+    "3bet": 0.8,
+    "call": 0.2
+   },
+   "AJo": {
+    "3bet": 0.25,
+    "call": 0.75
+   },
+   "ATs": {
+    "3bet": 0.4,
+    "call": 0.6
+   },
+   "ATo": {
+    "call": 1
+   },
+   "A9s": {
+    "3bet": 0.15,
+    "call": 0.85
+   },
+   "A9o": {
+    "call": 1
+   },
+   "A8s": {
+    "call": 1
+   },
+   "A7s": {
+    "call": 1
+   },
+   "A5s": {
+    "3bet": 1
+   },
+   "A4s": {
+    "3bet": 1
+   },
+   "A3s": {
+    "3bet": 0.65
+   },
+   "A2s": {
+    "3bet": 0.4
+   },
+   "KK": {
+    "3bet": 1
+   },
+   "KQs": {
+    "3bet": 1
+   },
+   "KQo": {
+    "3bet": 0.4,
+    "call": 0.6
+   },
+   "KJs": {
+    "3bet": 0.65,
+    "call": 0.35
+   },
+   "KJo": {
+    "3bet": 0.15,
+    "call": 0.15
+   },
+   "KTs": {
+    "3bet": 0.35,
+    "call": 0.65
+   },
+   "K9s": {
+    "3bet": 0.15,
+    "call": 0.45
+   },
+   "QQ": {
+    "3bet": 1
+   },
+   "QJs": {
+    "3bet": 0.4,
+    "call": 0.55
+   },
+   "QTs": {
+    "3bet": 0.25,
+    "call": 0.75
+   },
+   "Q9s": {
+    "call": 0.3
+   },
+   "JJ": {
+    "3bet": 1
+   },
+   "JTs": {
+    "3bet": 0.35,
+    "call": 0.65
+   },
+   "J9s": {
+    "call": 0.45
+   },
+   "TT": {
+    "3bet": 0.8,
+    "call": 0.2
+   },
+   "T9s": {
+    "3bet": 0.25,
+    "call": 0.75
+   },
+   "98s": {
+    "3bet": 0.15,
+    "call": 0.55
+   },
+   "87s": {
+    "3bet": 0.15,
+    "call": 0.45
+   },
+   "76s": {
+    "3bet": 0.2,
+    "call": 0.3
+   },
+   "65s": {
+    "3bet": 0.2,
+    "call": 0.25
+   },
+   "54s": {
+    "3bet": 0.15
+   }
+  },
+  "T40_VS_OPEN_BTN_vs_HJ": {
+   "22": {
+    "call": 0.15
+   },
+   "33": {
+    "call": 1
+   },
+   "44": {
+    "call": 1
+   },
+   "55": {
+    "call": 1
+   },
+   "66": {
+    "call": 1
+   },
+   "77": {
+    "call": 1
+   },
+   "88": {
+    "call": 1
+   },
+   "99": {
+    "3bet": 0.35,
+    "call": 0.65
+   },
+   "AA": {
+    "3bet": 1
+   },
+   "AKs": {
+    "3bet": 1
+   },
+   "AKo": {
+    "3bet": 1
+   },
+   "AQs": {
+    "3bet": 1
+   },
+   "AQo": {
+    "3bet": 0.75,
+    "call": 0.25
+   },
+   "AJs": {
+    "3bet": 0.8,
+    "call": 0.2
+   },
+   "AJo": {
+    "3bet": 0.25,
+    "call": 0.75
+   },
+   "ATs": {
+    "3bet": 0.4,
+    "call": 0.6
+   },
+   "ATo": {
+    "call": 1
+   },
+   "A9s": {
+    "3bet": 0.15,
+    "call": 0.85
+   },
+   "A9o": {
+    "call": 1
+   },
+   "A8s": {
+    "call": 1
+   },
+   "A8o": {
+    "call": 1
+   },
+   "A7s": {
+    "call": 1
+   },
+   "A7o": {
+    "call": 1
+   },
+   "A6s": {
+    "call": 1
+   },
+   "A5s": {
+    "3bet": 1
+   },
+   "A4s": {
+    "3bet": 1
+   },
+   "A3s": {
+    "3bet": 0.75,
+    "call": 0.25
+   },
+   "A2s": {
+    "3bet": 0.4,
+    "call": 0.6
+   },
+   "KK": {
+    "3bet": 1
+   },
+   "KQs": {
+    "3bet": 1
+   },
+   "KQo": {
+    "3bet": 0.4,
+    "call": 0.6
+   },
+   "KJs": {
+    "3bet": 0.75,
+    "call": 0.25
+   },
+   "KJo": {
+    "3bet": 0.15,
+    "call": 0.85
+   },
+   "KTs": {
+    "3bet": 0.4,
+    "call": 0.6
+   },
+   "KTo": {
+    "call": 0.15
+   },
+   "K9s": {
+    "3bet": 0.15,
+    "call": 0.6
+   },
+   "QQ": {
+    "3bet": 1
+   },
+   "QJs": {
+    "3bet": 0.45,
+    "call": 0.55
+   },
+   "QJo": {
+    "call": 0.15
+   },
+   "QTs": {
+    "3bet": 0.25,
+    "call": 0.75
+   },
+   "Q9s": {
+    "call": 0.45
+   },
+   "JJ": {
+    "3bet": 1
+   },
+   "JTs": {
+    "3bet": 0.35,
+    "call": 0.65
+   },
+   "J9s": {
+    "call": 0.85
+   },
+   "TT": {
+    "3bet": 0.8,
+    "call": 0.2
+   },
+   "T9s": {
+    "3bet": 0.25,
+    "call": 0.75
+   },
+   "98s": {
+    "3bet": 0.15,
+    "call": 0.85
+   },
+   "87s": {
+    "3bet": 0.15,
+    "call": 0.85
+   },
+   "76s": {
+    "3bet": 0.25,
+    "call": 0.6
+   },
+   "65s": {
+    "3bet": 0.25,
+    "call": 0.35
+   },
+   "54s": {
+    "3bet": 0.15
+   }
+  },
+  "T40_VS_OPEN_SB_vs_HJ": {
+   "22": {
+    "call": 0.2
+   },
+   "33": {
+    "call": 0.35
+   },
+   "44": {
+    "call": 1
+   },
+   "55": {
+    "call": 1
+   },
+   "66": {
+    "3bet": 0.15,
+    "call": 0.85
+   },
+   "77": {
+    "3bet": 0.4,
+    "call": 0.6
+   },
+   "88": {
+    "3bet": 0.45,
+    "call": 0.55
+   },
+   "99": {
+    "3bet": 0.55,
+    "allin": 0.45
+   },
+   "AA": {
+    "3bet": 1
+   },
+   "AKs": {
+    "3bet": 1
+   },
+   "AKo": {
+    "3bet": 1
+   },
+   "AQs": {
+    "3bet": 0.8,
+    "allin": 0.2
+   },
+   "AQo": {
+    "3bet": 0.5,
+    "allin": 0.5
+   },
+   "AJs": {
+    "3bet": 0.55,
+    "allin": 0.45
+   },
+   "AJo": {
+    "3bet": 0.2,
+    "allin": 0.6,
+    "call": 0.2
+   },
+   "ATs": {
+    "3bet": 0.3,
+    "call": 0.7
+   },
+   "ATo": {
+    "call": 1
+   },
+   "A9s": {
+    "3bet": 0.15,
+    "call": 0.85
+   },
+   "A9o": {
+    "call": 1
+   },
+   "A8s": {
+    "call": 1
+   },
+   "A7s": {
+    "call": 1
+   },
+   "A6s": {
+    "call": 1
+   },
+   "A5s": {
+    "3bet": 0.8,
+    "call": 0.2
+   },
+   "A4s": {
+    "3bet": 0.65,
+    "call": 0.35
+   },
+   "A3s": {
+    "3bet": 0.4
+   },
+   "A2s": {
+    "3bet": 0.3
+   },
+   "KK": {
+    "3bet": 1
+   },
+   "KQs": {
+    "3bet": 0.75,
+    "call": 0.25
+   },
+   "KQo": {
+    "3bet": 0.3,
+    "call": 0.7
+   },
+   "KJs": {
+    "3bet": 0.4,
+    "call": 0.6
+   },
+   "KJo": {
+    "3bet": 0.15,
+    "call": 0.85
+   },
+   "KTs": {
+    "3bet": 0.25,
+    "call": 0.75
+   },
+   "K9s": {
+    "3bet": 0.15,
+    "call": 0.45
+   },
+   "QQ": {
+    "3bet": 1
+   },
+   "QJs": {
+    "3bet": 0.3,
+    "call": 0.7
+   },
+   "QTs": {
+    "3bet": 0.2,
+    "call": 0.65
+   },
+   "Q9s": {
+    "call": 0.35
+   },
+   "JJ": {
+    "3bet": 1
+   },
+   "JTs": {
+    "3bet": 0.25,
+    "call": 0.75
+   },
+   "J9s": {
+    "call": 0.45
+   },
+   "TT": {
+    "3bet": 0.75,
+    "allin": 0.25
+   },
+   "T9s": {
+    "3bet": 0.2,
+    "call": 0.65
+   },
+   "98s": {
+    "3bet": 0.15,
+    "call": 0.45
+   },
+   "87s": {
+    "3bet": 0.15,
+    "call": 0.35
+   },
+   "76s": {
+    "3bet": 0.15,
+    "call": 0.25
+   },
+   "65s": {
+    "3bet": 0.15
+   }
+  },
+  "T40_VS_OPEN_BB_vs_HJ": {
+   "22": {
+    "call": 1
+   },
+   "33": {
+    "call": 1
+   },
+   "44": {
+    "call": 1
+   },
+   "55": {
+    "call": 1
+   },
+   "66": {
+    "call": 1
+   },
+   "77": {
+    "call": 1
+   },
+   "88": {
+    "allin": 1
+   },
+   "99": {
+    "3bet": 0.25,
+    "allin": 0.75
+   },
+   "AA": {
+    "3bet": 1
+   },
+   "AKs": {
+    "3bet": 1
+   },
+   "AKo": {
+    "3bet": 1
+   },
+   "AQs": {
+    "3bet": 1
+   },
+   "AQo": {
+    "3bet": 0.5,
+    "allin": 0.5
+   },
+   "AJs": {
+    "3bet": 0.45,
+    "allin": 0.55
+   },
+   "AJo": {
+    "3bet": 0.25,
+    "allin": 0.75
+   },
+   "ATs": {
+    "allin": 0.7,
+    "call": 0.3
+   },
+   "ATo": {
+    "call": 1
+   },
+   "A9s": {
+    "call": 1
+   },
+   "A9o": {
+    "call": 1
+   },
+   "A8s": {
+    "call": 1
+   },
+   "A8o": {
+    "call": 1
+   },
+   "A7s": {
+    "call": 1
+   },
+   "A7o": {
+    "call": 1
+   },
+   "A6s": {
+    "call": 1
+   },
+   "A6o": {
+    "call": 1
+   },
+   "A5s": {
+    "3bet": 1
+   },
+   "A5o": {
+    "call": 1
+   },
+   "A4s": {
+    "3bet": 1
+   },
+   "A4o": {
+    "call": 1
+   },
+   "A3s": {
+    "3bet": 0.7,
+    "call": 0.3
+   },
+   "A3o": {
+    "call": 1
+   },
+   "A2s": {
+    "3bet": 0.5,
+    "call": 0.5
+   },
+   "A2o": {
+    "call": 1
+   },
+   "KK": {
+    "3bet": 1
+   },
+   "KQs": {
+    "3bet": 0.8,
+    "call": 0.2
+   },
+   "KQo": {
+    "3bet": 0.35,
+    "call": 0.65
+   },
+   "KJs": {
+    "3bet": 0.45,
+    "call": 0.55
+   },
+   "KJo": {
+    "3bet": 0.15,
+    "call": 0.85
+   },
+   "KTs": {
+    "3bet": 0.25,
+    "call": 0.75
+   },
+   "KTo": {
+    "call": 1
+   },
+   "K9s": {
+    "3bet": 0.25,
+    "call": 0.75
+   },
+   "K9o": {
+    "call": 1
+   },
+   "K8s": {
+    "3bet": 0.15,
+    "call": 0.85
+   },
+   "K8o": {
+    "call": 1
+   },
+   "K7s": {
+    "call": 1
+   },
+   "K7o": {
+    "call": 1
+   },
+   "K6s": {
+    "call": 1
+   },
+   "K6o": {
+    "call": 1
+   },
+   "K5s": {
+    "call": 1
+   },
+   "K5o": {
+    "call": 1
+   },
+   "K4s": {
+    "call": 1
+   },
+   "K4o": {
+    "call": 1
+   },
+   "K3s": {
+    "call": 1
+   },
+   "K3o": {
+    "call": 1
+   },
+   "K2s": {
+    "call": 1
+   },
+   "K2o": {
+    "call": 0.3
+   },
+   "QQ": {
+    "3bet": 1
+   },
+   "QJs": {
+    "3bet": 0.35,
+    "call": 0.65
+   },
+   "QJo": {
+    "call": 1
+   },
+   "QTs": {
+    "3bet": 0.25,
+    "call": 0.75
+   },
+   "QTo": {
+    "call": 1
+   },
+   "Q9s": {
+    "3bet": 0.15,
+    "call": 0.85
+   },
+   "Q9o": {
+    "call": 1
+   },
+   "Q8s": {
+    "call": 1
+   },
+   "Q8o": {
+    "call": 1
+   },
+   "Q7s": {
+    "call": 1
+   },
+   "Q6s": {
+    "call": 1
+   },
+   "Q5s": {
+    "call": 1
+   },
+   "Q4s": {
+    "call": 1
+   },
+   "Q3s": {
+    "call": 1
+   },
+   "Q2s": {
+    "call": 1
+   },
+   "JJ": {
+    "3bet": 1
+   },
+   "JTs": {
+    "3bet": 0.35,
+    "call": 0.65
+   },
+   "JTo": {
+    "call": 1
+   },
+   "J9s": {
+    "3bet": 0.15,
+    "call": 0.85
+   },
+   "J9o": {
+    "call": 1
+   },
+   "J8s": {
+    "call": 1
+   },
+   "J8o": {
+    "call": 1
+   },
+   "J7s": {
+    "call": 1
+   },
+   "J6s": {
+    "call": 1
+   },
+   "J5s": {
+    "call": 1
+   },
+   "J4s": {
+    "call": 1
+   },
+   "TT": {
+    "3bet": 0.45,
+    "allin": 0.55
+   },
+   "T9s": {
+    "3bet": 0.25,
+    "call": 0.75
+   },
+   "T9o": {
+    "call": 1
+   },
+   "T8s": {
+    "3bet": 0.15,
+    "call": 0.85
+   },
+   "T8o": {
+    "call": 1
+   },
+   "T7s": {
+    "call": 1
+   },
+   "T6s": {
+    "call": 1
+   },
+   "T5s": {
+    "call": 1
+   },
+   "98s": {
+    "3bet": 0.2,
+    "call": 0.8
+   },
+   "98o": {
+    "call": 1
+   },
+   "97s": {
+    "3bet": 0.15,
+    "call": 0.85
+   },
+   "97o": {
+    "call": 0.15
+   },
+   "96s": {
+    "call": 1
+   },
+   "95s": {
+    "call": 1
+   },
+   "87s": {
+    "3bet": 0.25,
+    "call": 0.75
+   },
+   "87o": {
+    "call": 1
+   },
+   "86s": {
+    "3bet": 0.15,
+    "call": 0.85
+   },
+   "85s": {
+    "call": 1
+   },
+   "84s": {
+    "call": 0.2
+   },
+   "76s": {
+    "3bet": 0.35,
+    "call": 0.65
+   },
+   "76o": {
+    "call": 0.15
+   },
+   "75s": {
+    "call": 1
+   },
+   "74s": {
+    "call": 1
+   },
+   "73s": {
+    "call": 0.15
+   },
+   "65s": {
+    "3bet": 0.35,
+    "call": 0.65
+   },
+   "65o": {
+    "call": 0.15
+   },
+   "64s": {
+    "call": 1
+   },
+   "63s": {
+    "call": 0.2
+   },
+   "54s": {
+    "3bet": 0.25,
+    "call": 0.75
+   },
+   "53s": {
+    "call": 1
+   },
+   "52s": {
+    "call": 0.2
+   },
+   "43s": {
+    "call": 0.35
+   },
+   "42s": {
+    "call": 0.15
+   },
+   "32s": {
+    "call": 0.15
+   }
+  },
+  "T40_VS_OPEN_BTN_vs_CO": {
+   "22": {
+    "call": 1
+   },
+   "33": {
+    "call": 1
+   },
+   "44": {
+    "call": 1
+   },
+   "55": {
+    "call": 1
+   },
+   "66": {
+    "call": 1
+   },
+   "77": {
+    "call": 1
+   },
+   "88": {
+    "3bet": 0.3,
+    "call": 0.7
+   },
+   "99": {
+    "3bet": 0.7,
+    "call": 0.3
+   },
+   "AA": {
+    "3bet": 1
+   },
+   "AKs": {
+    "3bet": 1
+   },
+   "AKo": {
+    "3bet": 1
+   },
+   "AQs": {
+    "3bet": 1
+   },
+   "AQo": {
+    "3bet": 1
+   },
+   "AJs": {
+    "3bet": 1
+   },
+   "AJo": {
+    "3bet": 0.45,
+    "call": 0.55
+   },
+   "ATs": {
+    "3bet": 0.8,
+    "call": 0.2
+   },
+   "ATo": {
+    "call": 1
+   },
+   "A9s": {
+    "3bet": 0.3,
+    "call": 0.7
+   },
+   "A9o": {
+    "call": 1
+   },
+   "A8s": {
+    "call": 1
+   },
+   "A8o": {
+    "call": 1
+   },
+   "A7s": {
+    "call": 1
+   },
+   "A7o": {
+    "call": 1
+   },
+   "A6s": {
+    "call": 1
+   },
+   "A6o": {
+    "call": 1
+   },
+   "A5s": {
+    "3bet": 1
+   },
+   "A5o": {
+    "call": 0.7
+   },
+   "A4s": {
+    "3bet": 1
+   },
+   "A3s": {
+    "3bet": 1
+   },
+   "A2s": {
+    "3bet": 0.7,
+    "call": 0.3
+   },
+   "KK": {
+    "3bet": 1
+   },
+   "KQs": {
+    "3bet": 1
+   },
+   "KQo": {
+    "3bet": 0.65,
+    "call": 0.35
+   },
+   "KJs": {
+    "3bet": 1
+   },
+   "KJo": {
+    "3bet": 0.2,
+    "call": 0.8
+   },
+   "KTs": {
+    "3bet": 0.7,
+    "call": 0.3
+   },
+   "KTo": {
+    "call": 1
+   },
+   "K9s": {
+    "3bet": 0.4,
+    "call": 0.6
+   },
+   "QQ": {
+    "3bet": 1
+   },
+   "QJs": {
+    "3bet": 0.8,
+    "call": 0.2
+   },
+   "QJo": {
+    "call": 0.4
+   },
+   "QTs": {
+    "3bet": 0.55,
+    "call": 0.45
+   },
+   "Q9s": {
+    "call": 1
+   },
+   "JJ": {
+    "3bet": 1
+   },
+   "JTs": {
+    "3bet": 0.65,
+    "call": 0.3
+   },
+   "J9s": {
+    "call": 1
+   },
+   "TT": {
+    "3bet": 1
+   },
+   "T9s": {
+    "3bet": 0.45,
+    "call": 0.5
+   },
+   "T8s": {
+    "call": 1
+   },
+   "98s": {
+    "3bet": 0.3,
+    "call": 0.7
+   },
+   "97s": {
+    "call": 1
+   },
+   "87s": {
+    "3bet": 0.3,
+    "call": 0.7
+   },
+   "76s": {
+    "3bet": 0.4,
+    "call": 0.6
+   },
+   "65s": {
+    "3bet": 0.4,
+    "call": 0.6
+   },
+   "54s": {
+    "3bet": 0.2
+   }
+  },
+  "T40_VS_OPEN_SB_vs_CO": {
+   "22": {
+    "call": 0.2
+   },
+   "33": {
+    "call": 0.35
+   },
+   "44": {
+    "call": 0.55
+   },
+   "55": {
+    "call": 1
+   },
+   "66": {
+    "3bet": 0.3,
+    "allin": 0.25,
+    "call": 0.45
+   },
+   "77": {
+    "3bet": 0.45,
+    "allin": 0.55
+   },
+   "88": {
+    "3bet": 0.6,
+    "allin": 0.4
+   },
+   "99": {
+    "3bet": 0.8,
+    "allin": 0.2
+   },
+   "AA": {
+    "3bet": 1
+   },
+   "AKs": {
+    "3bet": 1
+   },
+   "AKo": {
+    "3bet": 1
+   },
+   "AQs": {
+    "3bet": 1
+   },
+   "AQo": {
+    "3bet": 0.8,
+    "allin": 0.2
+   },
+   "AJs": {
+    "3bet": 1
+   },
+   "AJo": {
+    "3bet": 0.35,
+    "allin": 0.65
+   },
+   "ATs": {
+    "3bet": 0.5,
+    "allin": 0.5
+   },
+   "ATo": {
+    "call": 1
+   },
+   "A9s": {
+    "3bet": 0.15,
+    "allin": 0.85
+   },
+   "A9o": {
+    "call": 1
+   },
+   "A8s": {
+    "call": 1
+   },
+   "A8o": {
+    "call": 1
+   },
+   "A7s": {
+    "call": 1
+   },
+   "A6s": {
+    "call": 0.3
+   },
+   "A5s": {
+    "3bet": 1
+   },
+   "A4s": {
+    "3bet": 1
+   },
+   "A3s": {
+    "3bet": 0.5
+   },
+   "A2s": {
+    "3bet": 0.35
+   },
+   "KK": {
+    "3bet": 1
+   },
+   "KQs": {
+    "3bet": 1
+   },
+   "KQo": {
+    "3bet": 0.4,
+    "call": 0.6
+   },
+   "KJs": {
+    "3bet": 0.65,
+    "call": 0.35
+   },
+   "KJo": {
+    "3bet": 0.15,
+    "call": 0.85
+   },
+   "KTs": {
+    "3bet": 0.4,
+    "call": 0.6
+   },
+   "K9s": {
+    "3bet": 0.15,
+    "call": 0.45
+   },
+   "QQ": {
+    "3bet": 1
+   },
+   "QJs": {
+    "3bet": 0.5,
+    "call": 0.45
+   },
+   "QTs": {
+    "3bet": 0.3,
+    "call": 0.7
+   },
+   "Q9s": {
+    "call": 0.35
+   },
+   "JJ": {
+    "3bet": 1
+   },
+   "JTs": {
+    "3bet": 0.4,
+    "call": 0.55
+   },
+   "J9s": {
+    "call": 0.45
+   },
+   "TT": {
+    "3bet": 1
+   },
+   "T9s": {
+    "3bet": 0.2,
+    "call": 0.8
+   },
+   "98s": {
+    "3bet": 0.15,
+    "call": 0.55
+   },
+   "87s": {
+    "3bet": 0.15,
+    "call": 0.35
+   },
+   "76s": {
+    "3bet": 0.15,
+    "call": 0.25
+   },
+   "65s": {
+    "3bet": 0.15
+   }
+  },
+  "T40_VS_OPEN_BB_vs_CO": {
+   "22": {
+    "call": 1
+   },
+   "33": {
+    "call": 1
+   },
+   "44": {
+    "call": 1
+   },
+   "55": {
+    "call": 1
+   },
+   "66": {
+    "allin": 1
+   },
+   "77": {
+    "allin": 1
+   },
+   "88": {
+    "allin": 1
+   },
+   "99": {
+    "3bet": 0.4,
+    "allin": 0.6
+   },
+   "AA": {
+    "3bet": 1
+   },
+   "AKs": {
+    "3bet": 1
+   },
+   "AKo": {
+    "3bet": 1
+   },
+   "AQs": {
+    "3bet": 1
+   },
+   "AQo": {
+    "3bet": 1
+   },
+   "AJs": {
+    "3bet": 1
+   },
+   "AJo": {
+    "3bet": 0.4,
+    "allin": 0.6
+   },
+   "ATs": {
+    "3bet": 0.4,
+    "allin": 0.6
+   },
+   "ATo": {
+    "allin": 1
+   },
+   "A9s": {
+    "allin": 1
+   },
+   "A9o": {
+    "call": 1
+   },
+   "A8s": {
+    "call": 1
+   },
+   "A8o": {
+    "call": 1
+   },
+   "A7s": {
+    "call": 1
+   },
+   "A7o": {
+    "call": 1
+   },
+   "A6s": {
+    "call": 1
+   },
+   "A6o": {
+    "call": 1
+   },
+   "A5s": {
+    "3bet": 1
+   },
+   "A5o": {
+    "call": 1
+   },
+   "A4s": {
+    "3bet": 1
+   },
+   "A4o": {
+    "call": 1
+   },
+   "A3s": {
+    "3bet": 1
+   },
+   "A3o": {
+    "call": 1
+   },
+   "A2s": {
+    "3bet": 1
+   },
+   "A2o": {
+    "call": 1
+   },
+   "KK": {
+    "3bet": 1
+   },
+   "KQs": {
+    "3bet": 1
+   },
+   "KQo": {
+    "3bet": 0.5,
+    "call": 0.5
+   },
+   "KJs": {
+    "3bet": 0.75,
+    "allin": 0.15,
+    "call": 0.1
+   },
+   "KJo": {
+    "3bet": 0.25,
+    "call": 0.75
+   },
+   "KTs": {
+    "3bet": 0.4,
+    "call": 0.6
+   },
+   "KTo": {
+    "call": 1
+   },
+   "K9s": {
+    "3bet": 0.65,
+    "call": 0.35
+   },
+   "K9o": {
+    "call": 1
+   },
+   "K8s": {
+    "3bet": 0.4,
+    "call": 0.6
+   },
+   "K8o": {
+    "call": 1
+   },
+   "K7s": {
+    "call": 1
+   },
+   "K7o": {
+    "call": 1
+   },
+   "K6s": {
+    "call": 1
+   },
+   "K6o": {
+    "call": 1
+   },
+   "K5s": {
+    "call": 1
+   },
+   "K5o": {
+    "call": 1
+   },
+   "K4s": {
+    "call": 1
+   },
+   "K4o": {
+    "call": 1
+   },
+   "K3s": {
+    "call": 1
+   },
+   "K3o": {
+    "call": 1
+   },
+   "K2s": {
+    "call": 1
+   },
+   "K2o": {
+    "call": 1
+   },
+   "QQ": {
+    "3bet": 1
+   },
+   "QJs": {
+    "3bet": 0.5,
+    "call": 0.5
+   },
+   "QJo": {
+    "call": 1
+   },
+   "QTs": {
+    "3bet": 0.4,
+    "call": 0.6
+   },
+   "QTo": {
+    "call": 1
+   },
+   "Q9s": {
+    "3bet": 0.5,
+    "call": 0.5
+   },
+   "Q9o": {
+    "call": 1
+   },
+   "Q8s": {
+    "call": 1
+   },
+   "Q8o": {
+    "call": 1
+   },
+   "Q7s": {
+    "call": 1
+   },
+   "Q7o": {
+    "call": 1
+   },
+   "Q6s": {
+    "call": 1
+   },
+   "Q6o": {
+    "call": 1
+   },
+   "Q5s": {
+    "call": 1
+   },
+   "Q5o": {
+    "call": 1
+   },
+   "Q4s": {
+    "call": 1
+   },
+   "Q4o": {
+    "call": 1
+   },
+   "Q3s": {
+    "call": 1
+   },
+   "Q2s": {
+    "call": 1
+   },
+   "JJ": {
+    "3bet": 1
+   },
+   "JTs": {
+    "3bet": 0.5,
+    "call": 0.5
+   },
+   "JTo": {
+    "call": 1
+   },
+   "J9s": {
+    "3bet": 0.5,
+    "call": 0.5
+   },
+   "J9o": {
+    "call": 1
+   },
+   "J8s": {
+    "call": 1
+   },
+   "J8o": {
+    "call": 1
+   },
+   "J7s": {
+    "call": 1
+   },
+   "J7o": {
+    "call": 1
+   },
+   "J6s": {
+    "call": 1
+   },
+   "J5s": {
+    "call": 1
+   },
+   "J4s": {
+    "call": 1
+   },
+   "J3s": {
+    "call": 1
+   },
+   "J2s": {
+    "call": 1
+   },
+   "TT": {
+    "3bet": 1
+   },
+   "T9s": {
+    "3bet": 0.4,
+    "call": 0.6
+   },
+   "T9o": {
+    "call": 1
+   },
+   "T8s": {
+    "3bet": 0.4,
+    "call": 0.6
+   },
+   "T8o": {
+    "call": 1
+   },
+   "T7s": {
+    "call": 1
+   },
+   "T7o": {
+    "call": 1
+   },
+   "T6s": {
+    "call": 1
+   },
+   "T5s": {
+    "call": 1
+   },
+   "T4s": {
+    "call": 1
+   },
+   "T3s": {
+    "call": 1
+   },
+   "T2s": {
+    "call": 0.15
+   },
+   "98s": {
+    "3bet": 0.3,
+    "call": 0.7
+   },
+   "98o": {
+    "call": 1
+   },
+   "97s": {
+    "3bet": 0.4,
+    "call": 0.6
+   },
+   "97o": {
+    "call": 1
+   },
+   "96s": {
+    "call": 1
+   },
+   "95s": {
+    "call": 1
+   },
+   "94s": {
+    "call": 1
+   },
+   "87s": {
+    "3bet": 0.4,
+    "call": 0.6
+   },
+   "87o": {
+    "call": 1
+   },
+   "86s": {
+    "3bet": 0.4,
+    "call": 0.6
+   },
+   "86o": {
+    "call": 1
+   },
+   "85s": {
+    "call": 1
+   },
+   "84s": {
+    "call": 1
+   },
+   "76s": {
+    "3bet": 0.65,
+    "call": 0.35
+   },
+   "76o": {
+    "call": 1
+   },
+   "75s": {
+    "3bet": 0.15,
+    "call": 0.85
+   },
+   "74s": {
+    "call": 1
+   },
+   "73s": {
+    "call": 0.25
+   },
+   "65s": {
+    "3bet": 0.65,
+    "call": 0.35
+   },
+   "65o": {
+    "call": 0.2
+   },
+   "64s": {
+    "3bet": 0.15,
+    "call": 0.85
+   },
+   "63s": {
+    "call": 1
+   },
+   "54s": {
+    "3bet": 0.5,
+    "call": 0.5
+   },
+   "53s": {
+    "call": 1
+   },
+   "52s": {
+    "call": 0.3
+   },
+   "43s": {
+    "call": 1
+   },
+   "42s": {
+    "call": 0.25
+   },
+   "32s": {
+    "call": 0.2
+   }
+  },
+  "T40_VS_OPEN_SB_vs_BTN": {
+   "22": {
+    "call": 0.3
+   },
+   "33": {
+    "call": 0.5
+   },
+   "44": {
+    "allin": 0.25,
+    "call": 0.75
+   },
+   "55": {
+    "3bet": 0.25,
+    "allin": 0.75
+   },
+   "66": {
+    "3bet": 0.45,
+    "allin": 0.55
+   },
+   "77": {
+    "3bet": 0.65,
+    "allin": 0.35
+   },
+   "88": {
+    "3bet": 1
+   },
+   "99": {
+    "3bet": 1
+   },
+   "AA": {
+    "3bet": 1
+   },
+   "AKs": {
+    "3bet": 1
+   },
+   "AKo": {
+    "3bet": 1
+   },
+   "AQs": {
+    "3bet": 1
+   },
+   "AQo": {
+    "3bet": 1
+   },
+   "AJs": {
+    "3bet": 1
+   },
+   "AJo": {
+    "3bet": 0.75,
+    "allin": 0.25
+   },
+   "ATs": {
+    "3bet": 1
+   },
+   "ATo": {
+    "3bet": 0.35,
+    "allin": 0.65
+   },
+   "A9s": {
+    "3bet": 0.65,
+    "allin": 0.35
+   },
+   "A9o": {
+    "call": 1
+   },
+   "A8s": {
+    "3bet": 0.4,
+    "allin": 0.6
+   },
+   "A8o": {
+    "call": 1
+   },
+   "A7s": {
+    "3bet": 0.35,
+    "allin": 0.65
+   },
+   "A7o": {
+    "call": 1
+   },
+   "A6s": {
+    "3bet": 0.2,
+    "allin": 0.8
+   },
+   "A6o": {
+    "call": 1
+   },
+   "A5s": {
+    "3bet": 1
+   },
+   "A5o": {
+    "call": 0.4
+   },
+   "A4s": {
+    "3bet": 1
+   },
+   "A3s": {
+    "3bet": 0.7,
+    "call": 0.3
+   },
+   "A2s": {
+    "3bet": 0.55,
+    "call": 0.45
+   },
+   "KK": {
+    "3bet": 1
+   },
+   "KQs": {
+    "3bet": 1
+   },
+   "KQo": {
+    "3bet": 1
+   },
+   "KJs": {
+    "3bet": 1
+   },
+   "KJo": {
+    "3bet": 0.4,
+    "call": 0.6
+   },
+   "KTs": {
+    "3bet": 0.7,
+    "allin": 0.3
+   },
+   "KTo": {
+    "call": 1
+   },
+   "K9s": {
+    "3bet": 0.45,
+    "allin": 0.55
+   },
+   "K8s": {
+    "call": 0.65
+   },
+   "QQ": {
+    "3bet": 1
+   },
+   "QJs": {
+    "3bet": 1
+   },
+   "QTs": {
+    "3bet": 0.6,
+    "call": 0.4
+   },
+   "Q9s": {
+    "3bet": 0.35,
+    "call": 0.65
+   },
+   "Q8s": {
+    "call": 0.5
+   },
+   "JJ": {
+    "3bet": 1
+   },
+   "JTs": {
+    "3bet": 1
+   },
+   "J9s": {
+    "3bet": 0.4,
+    "call": 0.6
+   },
+   "J8s": {
+    "call": 0.5
+   },
+   "TT": {
+    "3bet": 1
+   },
+   "T9s": {
+    "3bet": 0.55,
+    "call": 0.4
+   },
+   "T8s": {
+    "call": 0.5
+   },
+   "98s": {
+    "3bet": 0.4,
+    "call": 0.6
+   },
+   "97s": {
+    "call": 0.5
+   },
+   "87s": {
+    "3bet": 0.35,
+    "call": 0.65
+   },
+   "86s": {
+    "call": 0.4
+   },
+   "76s": {
+    "3bet": 0.35,
+    "call": 0.65
+   },
+   "75s": {
+    "call": 0.3
+   },
+   "65s": {
+    "3bet": 0.25,
+    "call": 0.75
+   },
+   "54s": {
+    "call": 0.5
+   }
+  },
+  "T40_VS_OPEN_BB_vs_BTN": {
+   "22": {
+    "call": 1
+   },
+   "33": {
+    "call": 1
+   },
+   "44": {
+    "call": 1
+   },
+   "55": {
+    "call": 1
+   },
+   "66": {
+    "allin": 1
+   },
+   "77": {
+    "allin": 1
+   },
+   "88": {
+    "3bet": 0.35,
+    "allin": 0.65
+   },
+   "99": {
+    "3bet": 0.8,
+    "allin": 0.2
+   },
+   "AA": {
+    "3bet": 1
+   },
+   "AKs": {
+    "3bet": 1
+   },
+   "AKo": {
+    "3bet": 1
+   },
+   "AQs": {
+    "3bet": 1
+   },
+   "AQo": {
+    "3bet": 1
+   },
+   "AJs": {
+    "3bet": 1
+   },
+   "AJo": {
+    "3bet": 0.65,
+    "allin": 0.35
+   },
+   "ATs": {
+    "3bet": 0.8,
+    "allin": 0.2
+   },
+   "ATo": {
+    "allin": 1
+   },
+   "A9s": {
+    "3bet": 0.35,
+    "allin": 0.65
+   },
+   "A9o": {
+    "allin": 1
+   },
+   "A8s": {
+    "3bet": 0.35,
+    "allin": 0.65
+   },
+   "A8o": {
+    "allin": 0.15,
+    "call": 0.85
+   },
+   "A7s": {
+    "3bet": 0.35,
+    "allin": 0.65
+   },
+   "A7o": {
+    "call": 1
+   },
+   "A6s": {
+    "call": 1
+   },
+   "A6o": {
+    "call": 1
+   },
+   "A5s": {
+    "3bet": 1
+   },
+   "A5o": {
+    "call": 1
+   },
+   "A4s": {
+    "3bet": 1
+   },
+   "A4o": {
+    "call": 1
+   },
+   "A3s": {
+    "3bet": 1
+   },
+   "A3o": {
+    "call": 1
+   },
+   "A2s": {
+    "3bet": 1
+   },
+   "A2o": {
+    "call": 1
+   },
+   "KK": {
+    "3bet": 1
+   },
+   "KQs": {
+    "3bet": 1
+   },
+   "KQo": {
+    "3bet": 0.65,
+    "allin": 0.35
+   },
+   "KJs": {
+    "3bet": 1
+   },
+   "KJo": {
+    "3bet": 0.35,
+    "call": 0.65
+   },
+   "KTs": {
+    "3bet": 0.8,
+    "call": 0.2
+   },
+   "KTo": {
+    "call": 1
+   },
+   "K9s": {
+    "3bet": 0.65,
+    "call": 0.35
+   },
+   "K9o": {
+    "call": 1
+   },
+   "K8s": {
+    "3bet": 0.45,
+    "call": 0.55
+   },
+   "K8o": {
+    "call": 1
+   },
+   "K7s": {
+    "3bet": 0.35,
+    "call": 0.65
+   },
+   "K7o": {
+    "call": 1
+   },
+   "K6s": {
+    "call": 1
+   },
+   "K6o": {
+    "call": 1
+   },
+   "K5s": {
+    "call": 1
+   },
+   "K5o": {
+    "call": 1
+   },
+   "K4s": {
+    "call": 1
+   },
+   "K4o": {
+    "call": 1
+   },
+   "K3s": {
+    "call": 1
+   },
+   "K3o": {
+    "call": 1
+   },
+   "K2s": {
+    "call": 1
+   },
+   "K2o": {
+    "call": 1
+   },
+   "QQ": {
+    "3bet": 1
+   },
+   "QJs": {
+    "3bet": 1
+   },
+   "QJo": {
+    "3bet": 0.2,
+    "call": 0.8
+   },
+   "QTs": {
+    "3bet": 0.65,
+    "call": 0.35
+   },
+   "QTo": {
+    "call": 1
+   },
+   "Q9s": {
+    "3bet": 0.65,
+    "call": 0.35
+   },
+   "Q9o": {
+    "call": 1
+   },
+   "Q8s": {
+    "3bet": 0.35,
+    "call": 0.65
+   },
+   "Q8o": {
+    "call": 1
+   },
+   "Q7s": {
+    "call": 1
+   },
+   "Q7o": {
+    "call": 1
+   },
+   "Q6s": {
+    "call": 1
+   },
+   "Q6o": {
+    "call": 1
+   },
+   "Q5s": {
+    "call": 1
+   },
+   "Q5o": {
+    "call": 1
+   },
+   "Q4s": {
+    "call": 1
+   },
+   "Q4o": {
+    "call": 1
+   },
+   "Q3s": {
+    "call": 1
+   },
+   "Q3o": {
+    "call": 1
+   },
+   "Q2s": {
+    "call": 1
+   },
+   "Q2o": {
+    "call": 1
+   },
+   "JJ": {
+    "3bet": 1
+   },
+   "JTs": {
+    "3bet": 0.8,
+    "call": 0.2
+   },
+   "JTo": {
+    "call": 1
+   },
+   "J9s": {
+    "3bet": 0.65,
+    "call": 0.35
+   },
+   "J9o": {
+    "call": 1
+   },
+   "J8s": {
+    "3bet": 0.45,
+    "call": 0.55
+   },
+   "J8o": {
+    "call": 1
+   },
+   "J7s": {
+    "call": 1
+   },
+   "J7o": {
+    "call": 1
+   },
+   "J6s": {
+    "call": 1
+   },
+   "J6o": {
+    "call": 1
+   },
+   "J5s": {
+    "call": 1
+   },
+   "J5o": {
+    "call": 1
+   },
+   "J4s": {
+    "call": 1
+   },
+   "J4o": {
+    "call": 1
+   },
+   "J3s": {
+    "call": 1
+   },
+   "J3o": {
+    "call": 1
+   },
+   "J2s": {
+    "call": 1
+   },
+   "J2o": {
+    "call": 1
+   },
+   "TT": {
+    "3bet": 1
+   },
+   "T9s": {
+    "3bet": 0.65,
+    "call": 0.35
+   },
+   "T9o": {
+    "call": 1
+   },
+   "T8s": {
+    "3bet": 0.55,
+    "call": 0.45
+   },
+   "T8o": {
+    "call": 1
+   },
+   "T7s": {
+    "call": 1
+   },
+   "T7o": {
+    "call": 1
+   },
+   "T6s": {
+    "call": 1
+   },
+   "T6o": {
+    "call": 1
+   },
+   "T5s": {
+    "call": 1
+   },
+   "T5o": {
+    "call": 1
+   },
+   "T4s": {
+    "call": 1
+   },
+   "T3s": {
+    "call": 1
+   },
+   "T2s": {
+    "call": 1
+   },
+   "98s": {
+    "3bet": 0.55,
+    "call": 0.45
+   },
+   "98o": {
+    "call": 1
+   },
+   "97s": {
+    "3bet": 0.45,
+    "call": 0.55
+   },
+   "97o": {
+    "call": 1
+   },
+   "96s": {
+    "call": 1
+   },
+   "96o": {
+    "call": 1
+   },
+   "95s": {
+    "call": 1
+   },
+   "94s": {
+    "call": 1
+   },
+   "93s": {
+    "call": 1
+   },
+   "92s": {
+    "call": 1
+   },
+   "87s": {
+    "3bet": 0.55,
+    "call": 0.45
+   },
+   "87o": {
+    "call": 1
+   },
+   "86s": {
+    "3bet": 0.35,
+    "call": 0.65
+   },
+   "86o": {
+    "call": 1
+   },
+   "85s": {
+    "call": 1
+   },
+   "85o": {
+    "call": 0.8
+   },
+   "84s": {
+    "call": 1
+   },
+   "83s": {
+    "call": 1
+   },
+   "76s": {
+    "3bet": 0.65,
+    "call": 0.35
+   },
+   "76o": {
+    "call": 1
+   },
+   "75s": {
+    "3bet": 0.15,
+    "call": 0.85
+   },
+   "75o": {
+    "call": 1
+   },
+   "74s": {
+    "call": 1
+   },
+   "73s": {
+    "call": 1
+   },
+   "65s": {
+    "3bet": 0.65,
+    "call": 0.35
+   },
+   "65o": {
+    "call": 1
+   },
+   "64s": {
+    "3bet": 0.15,
+    "call": 0.85
+   },
+   "63s": {
+    "call": 1
+   },
+   "54s": {
+    "3bet": 0.65,
+    "call": 0.35
+   },
+   "54o": {
+    "call": 1
+   },
+   "53s": {
+    "call": 1
+   },
+   "52s": {
+    "call": 1
+   },
+   "43s": {
+    "call": 1
+   },
+   "42s": {
+    "call": 0.25
+   },
+   "32s": {
+    "call": 0.2
+   }
+  },
+  "T40_VS_OPEN_BB_vs_SB": {
+   "22": {
+    "call": 1
+   },
+   "33": {
+    "call": 1
+   },
+   "44": {
+    "allin": 1
+   },
+   "55": {
+    "allin": 1
+   },
+   "66": {
+    "3bet": 0.35,
+    "allin": 0.65
+   },
+   "77": {
+    "3bet": 0.65,
+    "allin": 0.35
+   },
+   "88": {
+    "3bet": 1
+   },
+   "99": {
+    "3bet": 1
+   },
+   "AA": {
+    "3bet": 1
+   },
+   "AKs": {
+    "3bet": 1
+   },
+   "AKo": {
+    "3bet": 1
+   },
+   "AQs": {
+    "3bet": 1
+   },
+   "AQo": {
+    "3bet": 1
+   },
+   "AJs": {
+    "3bet": 1
+   },
+   "AJo": {
+    "3bet": 1
+   },
+   "ATs": {
+    "3bet": 1
+   },
+   "ATo": {
+    "3bet": 0.5,
+    "allin": 0.5
+   },
+   "A9s": {
+    "3bet": 0.65,
+    "allin": 0.35
+   },
+   "A9o": {
+    "allin": 1
+   },
+   "A8s": {
+    "3bet": 0.4,
+    "allin": 0.6
+   },
+   "A8o": {
+    "allin": 1
+   },
+   "A7s": {
+    "3bet": 0.5,
+    "allin": 0.5
+   },
+   "A7o": {
+    "allin": 1
+   },
+   "A6s": {
+    "3bet": 0.5,
+    "allin": 0.5
+   },
+   "A6o": {
+    "call": 1
+   },
+   "A5s": {
+    "3bet": 1
+   },
+   "A5o": {
+    "call": 1
+   },
+   "A4s": {
+    "3bet": 1
+   },
+   "A4o": {
+    "call": 1
+   },
+   "A3s": {
+    "3bet": 1
+   },
+   "A3o": {
+    "call": 1
+   },
+   "A2s": {
+    "3bet": 1
+   },
+   "A2o": {
+    "call": 1
+   },
+   "KK": {
+    "3bet": 1
+   },
+   "KQs": {
+    "3bet": 1
+   },
+   "KQo": {
+    "3bet": 1
+   },
+   "KJs": {
+    "3bet": 1
+   },
+   "KJo": {
+    "3bet": 0.6,
+    "allin": 0.4
+   },
+   "KTs": {
+    "3bet": 1
+   },
+   "KTo": {
+    "3bet": 0.25,
+    "allin": 0.3,
+    "call": 0.45
+   },
+   "K9s": {
+    "3bet": 0.65,
+    "call": 0.35
+   },
+   "K9o": {
+    "call": 1
+   },
+   "K8s": {
+    "3bet": 0.5,
+    "call": 0.5
+   },
+   "K8o": {
+    "call": 1
+   },
+   "K7s": {
+    "3bet": 0.4,
+    "call": 0.6
+   },
+   "K7o": {
+    "call": 1
+   },
+   "K6s": {
+    "3bet": 0.35,
+    "call": 0.65
+   },
+   "K6o": {
+    "call": 1
+   },
+   "K5s": {
+    "3bet": 0.35,
+    "call": 0.65
+   },
+   "K5o": {
+    "call": 1
+   },
+   "K4s": {
+    "call": 1
+   },
+   "K4o": {
+    "call": 1
+   },
+   "K3s": {
+    "call": 1
+   },
+   "K3o": {
+    "call": 1
+   },
+   "K2s": {
+    "call": 1
+   },
+   "K2o": {
+    "call": 1
+   },
+   "QQ": {
+    "3bet": 1
+   },
+   "QJs": {
+    "3bet": 1
+   },
+   "QJo": {
+    "3bet": 0.35,
+    "call": 0.65
+   },
+   "QTs": {
+    "3bet": 0.75,
+    "call": 0.25
+   },
+   "QTo": {
+    "call": 1
+   },
+   "Q9s": {
+    "3bet": 0.6,
+    "call": 0.4
+   },
+   "Q9o": {
+    "call": 1
+   },
+   "Q8s": {
+    "3bet": 0.35,
+    "call": 0.65
+   },
+   "Q8o": {
+    "call": 1
+   },
+   "Q7s": {
+    "3bet": 0.25,
+    "call": 0.75
+   },
+   "Q7o": {
+    "call": 1
+   },
+   "Q6s": {
+    "call": 1
+   },
+   "Q6o": {
+    "call": 1
+   },
+   "Q5s": {
+    "call": 1
+   },
+   "Q5o": {
+    "call": 1
+   },
+   "Q4s": {
+    "call": 1
+   },
+   "Q4o": {
+    "call": 1
+   },
+   "Q3s": {
+    "call": 1
+   },
+   "Q3o": {
+    "call": 1
+   },
+   "Q2s": {
+    "call": 1
+   },
+   "Q2o": {
+    "call": 1
+   },
+   "JJ": {
+    "3bet": 1
+   },
+   "JTs": {
+    "3bet": 0.85,
+    "call": 0.15
+   },
+   "JTo": {
+    "call": 1
+   },
+   "J9s": {
+    "3bet": 0.65,
+    "call": 0.35
+   },
+   "J9o": {
+    "call": 1
+   },
+   "J8s": {
+    "3bet": 0.4,
+    "call": 0.6
+   },
+   "J8o": {
+    "call": 1
+   },
+   "J7s": {
+    "3bet": 0.15,
+    "call": 0.85
+   },
+   "J7o": {
+    "call": 1
+   },
+   "J6s": {
+    "call": 1
+   },
+   "J6o": {
+    "call": 1
+   },
+   "J5s": {
+    "call": 1
+   },
+   "J5o": {
+    "call": 1
+   },
+   "J4s": {
+    "call": 1
+   },
+   "J4o": {
+    "call": 1
+   },
+   "J3s": {
+    "call": 1
+   },
+   "J3o": {
+    "call": 1
+   },
+   "J2s": {
+    "call": 1
+   },
+   "J2o": {
+    "call": 1
+   },
+   "TT": {
+    "3bet": 1
+   },
+   "T9s": {
+    "3bet": 0.75,
+    "call": 0.25
+   },
+   "T9o": {
+    "call": 1
+   },
+   "T8s": {
+    "3bet": 0.6,
+    "call": 0.4
+   },
+   "T8o": {
+    "call": 1
+   },
+   "T7s": {
+    "3bet": 0.25,
+    "call": 0.75
+   },
+   "T7o": {
+    "call": 1
+   },
+   "T6s": {
+    "call": 1
+   },
+   "T6o": {
+    "call": 1
+   },
+   "T5s": {
+    "call": 1
+   },
+   "T5o": {
+    "call": 1
+   },
+   "T4s": {
+    "call": 1
+   },
+   "T4o": {
+    "call": 1
+   },
+   "T3s": {
+    "call": 1
+   },
+   "T2s": {
+    "call": 1
+   },
+   "98s": {
+    "3bet": 0.65,
+    "call": 0.35
+   },
+   "98o": {
+    "call": 1
+   },
+   "97s": {
+    "3bet": 0.4,
+    "call": 0.6
+   },
+   "97o": {
+    "call": 1
+   },
+   "96s": {
+    "call": 1
+   },
+   "96o": {
+    "call": 1
+   },
+   "95s": {
+    "call": 1
+   },
+   "95o": {
+    "call": 1
+   },
+   "94s": {
+    "call": 1
+   },
+   "93s": {
+    "call": 1
+   },
+   "92s": {
+    "call": 1
+   },
+   "87s": {
+    "3bet": 0.65,
+    "call": 0.35
+   },
+   "87o": {
+    "call": 1
+   },
+   "86s": {
+    "3bet": 0.35,
+    "call": 0.65
+   },
+   "86o": {
+    "call": 1
+   },
+   "85s": {
+    "call": 1
+   },
+   "85o": {
+    "call": 1
+   },
+   "84s": {
+    "call": 1
+   },
+   "83s": {
+    "call": 1
+   },
+   "82s": {
+    "call": 1
+   },
+   "76s": {
+    "3bet": 0.65,
+    "call": 0.35
+   },
+   "76o": {
+    "call": 1
+   },
+   "75s": {
+    "3bet": 0.25,
+    "call": 0.75
+   },
+   "75o": {
+    "call": 1
+   },
+   "74s": {
+    "call": 1
+   },
+   "74o": {
+    "call": 1
+   },
+   "73s": {
+    "call": 1
+   },
+   "72s": {
+    "call": 1
+   },
+   "65s": {
+    "3bet": 0.65,
+    "call": 0.35
+   },
+   "65o": {
+    "call": 1
+   },
+   "64s": {
+    "3bet": 0.25,
+    "call": 0.75
+   },
+   "64o": {
+    "call": 1
+   },
+   "63s": {
+    "call": 1
+   },
+   "62s": {
+    "call": 1
+   },
+   "54s": {
+    "3bet": 0.6,
+    "call": 0.4
+   },
+   "54o": {
+    "call": 1
+   },
+   "53s": {
+    "3bet": 0.25,
+    "call": 0.75
+   },
+   "53o": {
+    "call": 0.45
+   },
+   "52s": {
+    "call": 1
+   },
+   "43s": {
+    "call": 1
+   },
+   "42s": {
+    "call": 1
+   },
+   "32s": {
+    "call": 1
+   }
+  },
+  "T40_VS_3BET_UTG_vs_HJ": {
+   "22": {
+    "call": 0.2
+   },
+   "33": {
+    "call": 0.25
+   },
+   "44": {
+    "call": 0.3
+   },
+   "55": {
+    "call": 0.35
+   },
+   "66": {
+    "call": 0.4
+   },
+   "77": {
+    "call": 0.45
+   },
+   "88": {
+    "call": 0.6
+   },
+   "99": {
+    "call": 0.7
+   },
+   "AA": {
+    "allin": 1
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 0.7,
+    "call": 0.25
+   },
+   "AQs": {
+    "call": 0.7
+   },
+   "AQo": {
+    "call": 0.6
+   },
+   "AJs": {
+    "call": 0.85
+   },
+   "AJo": {
+    "call": 0.3
+   },
+   "ATs": {
+    "call": 0.6
+   },
+   "ATo": {
+    "call": 0.25
+   },
+   "A9s": {
+    "call": 0.35
+   },
+   "A8s": {
+    "call": 0.3
+   },
+   "A7s": {
+    "call": 0.25
+   },
+   "A6s": {
+    "call": 0.25
+   },
+   "A5s": {
+    "allin": 0.25
+   },
+   "A4s": {
+    "allin": 0.2
+   },
+   "A3s": {
+    "call": 0.15
+   },
+   "A2s": {
+    "call": 0.15
+   },
+   "KK": {
+    "allin": 1
+   },
+   "KQs": {
+    "call": 0.85
+   },
+   "KQo": {
+    "call": 0.35
+   },
+   "KJs": {
+    "call": 0.65
+   },
+   "KJo": {
+    "call": 0.25
+   },
+   "KTs": {
+    "call": 0.4
+   },
+   "KTo": {
+    "call": 0.2
+   },
+   "K9s": {
+    "call": 0.45
+   },
+   "QQ": {
+    "allin": 0.65,
+    "call": 0.3
+   },
+   "QJs": {
+    "call": 0.65
+   },
+   "QJo": {
+    "call": 0.25
+   },
+   "QTs": {
+    "call": 0.4
+   },
+   "Q9s": {
+    "call": 0.2
+   },
+   "JJ": {
+    "allin": 0.5,
+    "call": 0.45
+   },
+   "JTs": {
+    "call": 0.6
+   },
+   "J9s": {
+    "call": 0.2
+   },
+   "TT": {
+    "call": 0.85
+   },
+   "T9s": {
+    "call": 0.4
+   },
+   "98s": {
+    "call": 0.25
+   },
+   "87s": {
+    "call": 0.2
+   },
+   "76s": {
+    "call": 0.2
+   }
+  },
+  "T40_VS_3BET_UTG_vs_CO": {
+   "22": {
+    "call": 0.2
+   },
+   "33": {
+    "call": 0.25
+   },
+   "44": {
+    "call": 0.3
+   },
+   "55": {
+    "call": 0.35
+   },
+   "66": {
+    "call": 0.4
+   },
+   "77": {
+    "call": 0.5
+   },
+   "88": {
+    "call": 0.65
+   },
+   "99": {
+    "call": 0.85
+   },
+   "AA": {
+    "allin": 1
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 0.65,
+    "call": 0.3
+   },
+   "AQs": {
+    "allin": 0.5,
+    "call": 0.45
+   },
+   "AQo": {
+    "call": 0.65
+   },
+   "AJs": {
+    "call": 0.85
+   },
+   "AJo": {
+    "call": 0.3
+   },
+   "ATs": {
+    "call": 0.65
+   },
+   "ATo": {
+    "call": 0.25
+   },
+   "A9s": {
+    "call": 0.35
+   },
+   "A8s": {
+    "call": 0.3
+   },
+   "A7s": {
+    "call": 0.25
+   },
+   "A6s": {
+    "call": 0.25
+   },
+   "A5s": {
+    "allin": 0.15
+   },
+   "A4s": {
+    "allin": 0.15
+   },
+   "A3s": {
+    "call": 0.15
+   },
+   "A2s": {
+    "call": 0.15
+   },
+   "KK": {
+    "allin": 1
+   },
+   "KQs": {
+    "call": 0.85
+   },
+   "KQo": {
+    "call": 0.35
+   },
+   "KJs": {
+    "call": 0.7
+   },
+   "KJo": {
+    "call": 0.25
+   },
+   "KTs": {
+    "call": 0.45
+   },
+   "KTo": {
+    "call": 0.2
+   },
+   "K9s": {
+    "call": 0.45
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "call": 0.7
+   },
+   "QJo": {
+    "call": 0.25
+   },
+   "QTs": {
+    "call": 0.45
+   },
+   "Q9s": {
+    "call": 0.2
+   },
+   "JJ": {
+    "allin": 0.5,
+    "call": 0.45
+   },
+   "JTs": {
+    "call": 0.65
+   },
+   "J9s": {
+    "call": 0.2
+   },
+   "TT": {
+    "call": 0.85
+   },
+   "T9s": {
+    "call": 0.45
+   },
+   "98s": {
+    "call": 0.25
+   },
+   "87s": {
+    "call": 0.2
+   },
+   "76s": {
+    "call": 0.2
+   }
+  },
+  "T40_VS_3BET_UTG_vs_BTN": {
+   "22": {
+    "call": 0.2
+   },
+   "33": {
+    "call": 0.25
+   },
+   "44": {
+    "call": 0.3
+   },
+   "55": {
+    "call": 0.35
+   },
+   "66": {
+    "call": 0.4
+   },
+   "77": {
+    "call": 0.55
+   },
+   "88": {
+    "call": 0.7
+   },
+   "99": {
+    "call": 0.85
+   },
+   "AA": {
+    "allin": 1
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 0.65,
+    "call": 0.3
+   },
+   "AQs": {
+    "allin": 0.5,
+    "call": 0.45
+   },
+   "AQo": {
+    "call": 0.7
+   },
+   "AJs": {
+    "call": 0.85
+   },
+   "AJo": {
+    "call": 0.3
+   },
+   "ATs": {
+    "call": 0.7
+   },
+   "ATo": {
+    "call": 0.25
+   },
+   "A9s": {
+    "call": 0.35
+   },
+   "A8s": {
+    "call": 0.3
+   },
+   "A7s": {
+    "call": 0.25
+   },
+   "A6s": {
+    "call": 0.25
+   },
+   "A5s": {
+    "allin": 0.15
+   },
+   "A4s": {
+    "allin": 0.15
+   },
+   "A3s": {
+    "call": 0.15
+   },
+   "A2s": {
+    "call": 0.15
+   },
+   "KK": {
+    "allin": 1
+   },
+   "KQs": {
+    "call": 0.85
+   },
+   "KQo": {
+    "call": 0.35
+   },
+   "KJs": {
+    "call": 0.7
+   },
+   "KJo": {
+    "call": 0.25
+   },
+   "KTs": {
+    "call": 0.45
+   },
+   "KTo": {
+    "call": 0.2
+   },
+   "K9s": {
+    "call": 0.45
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "call": 0.7
+   },
+   "QJo": {
+    "call": 0.25
+   },
+   "QTs": {
+    "call": 0.45
+   },
+   "Q9s": {
+    "call": 0.2
+   },
+   "JJ": {
+    "allin": 0.5,
+    "call": 0.45
+   },
+   "JTs": {
+    "call": 0.7
+   },
+   "J9s": {
+    "call": 0.2
+   },
+   "TT": {
+    "call": 0.85
+   },
+   "T9s": {
+    "call": 0.45
+   },
+   "98s": {
+    "call": 0.25
+   },
+   "87s": {
+    "call": 0.2
+   },
+   "76s": {
+    "call": 0.2
+   }
+  },
+  "T40_VS_3BET_UTG_vs_SB": {
+   "22": {
+    "call": 0.2
+   },
+   "33": {
+    "call": 0.25
+   },
+   "44": {
+    "call": 0.3
+   },
+   "55": {
+    "call": 0.35
+   },
+   "66": {
+    "call": 0.5
+   },
+   "77": {
+    "call": 0.65
+   },
+   "88": {
+    "call": 0.85
+   },
+   "99": {
+    "call": 0.85
+   },
+   "AA": {
+    "allin": 1
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 0.65,
+    "call": 0.3
+   },
+   "AQs": {
+    "allin": 0.15,
+    "call": 0.7
+   },
+   "AQo": {
+    "call": 0.6
+   },
+   "AJs": {
+    "call": 0.85
+   },
+   "AJo": {
+    "call": 0.45
+   },
+   "ATs": {
+    "call": 0.85
+   },
+   "ATo": {
+    "call": 0.25
+   },
+   "A9s": {
+    "call": 0.45
+   },
+   "A8s": {
+    "call": 0.3
+   },
+   "A7s": {
+    "call": 0.25
+   },
+   "A6s": {
+    "call": 0.25
+   },
+   "A5s": {
+    "allin": 0.2
+   },
+   "A4s": {
+    "allin": 0.15
+   },
+   "A3s": {
+    "call": 0.15
+   },
+   "A2s": {
+    "call": 0.15
+   },
+   "KK": {
+    "allin": 1
+   },
+   "KQs": {
+    "call": 0.85
+   },
+   "KQo": {
+    "call": 0.45
+   },
+   "KJs": {
+    "call": 0.85
+   },
+   "KJo": {
+    "call": 0.25
+   },
+   "KTs": {
+    "call": 0.55
+   },
+   "KTo": {
+    "call": 0.2
+   },
+   "K9s": {
+    "call": 0.45
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "call": 0.85
+   },
+   "QJo": {
+    "call": 0.25
+   },
+   "QTs": {
+    "call": 0.5
+   },
+   "Q9s": {
+    "call": 0.2
+   },
+   "JJ": {
+    "allin": 0.6,
+    "call": 0.35
+   },
+   "JTs": {
+    "call": 0.85
+   },
+   "J9s": {
+    "call": 0.2
+   },
+   "TT": {
+    "call": 0.85
+   },
+   "T9s": {
+    "call": 0.55
+   },
+   "98s": {
+    "call": 0.45
+   },
+   "87s": {
+    "call": 0.2
+   },
+   "76s": {
+    "call": 0.2
+   }
+  },
+  "T40_VS_3BET_UTG_vs_BB": {
+   "22": {
+    "call": 0.2
+   },
+   "33": {
+    "call": 0.25
+   },
+   "44": {
+    "call": 0.3
+   },
+   "55": {
+    "call": 0.35
+   },
+   "66": {
+    "call": 0.5
+   },
+   "77": {
+    "call": 0.7
+   },
+   "88": {
+    "call": 0.85
+   },
+   "99": {
+    "call": 0.85
+   },
+   "AA": {
+    "allin": 1
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 0.65,
+    "call": 0.3
+   },
+   "AQs": {
+    "allin": 0.15,
+    "call": 0.7
+   },
+   "AQo": {
+    "call": 0.7
+   },
+   "AJs": {
+    "call": 0.85
+   },
+   "AJo": {
+    "call": 0.45
+   },
+   "ATs": {
+    "call": 0.85
+   },
+   "ATo": {
+    "call": 0.25
+   },
+   "A9s": {
+    "call": 0.45
+   },
+   "A8s": {
+    "call": 0.3
+   },
+   "A7s": {
+    "call": 0.25
+   },
+   "A6s": {
+    "call": 0.25
+   },
+   "A5s": {
+    "allin": 0.2
+   },
+   "A4s": {
+    "allin": 0.15
+   },
+   "A3s": {
+    "call": 0.15
+   },
+   "A2s": {
+    "call": 0.15
+   },
+   "KK": {
+    "allin": 1
+   },
+   "KQs": {
+    "call": 0.85
+   },
+   "KQo": {
+    "call": 0.45
+   },
+   "KJs": {
+    "call": 0.85
+   },
+   "KJo": {
+    "call": 0.25
+   },
+   "KTs": {
+    "call": 0.65
+   },
+   "KTo": {
+    "call": 0.2
+   },
+   "K9s": {
+    "call": 0.45
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "call": 0.85
+   },
+   "QJo": {
+    "call": 0.25
+   },
+   "QTs": {
+    "call": 0.5
+   },
+   "Q9s": {
+    "call": 0.2
+   },
+   "JJ": {
+    "allin": 0.6,
+    "call": 0.35
+   },
+   "JTs": {
+    "call": 0.85
+   },
+   "J9s": {
+    "call": 0.2
+   },
+   "TT": {
+    "call": 0.85
+   },
+   "T9s": {
+    "call": 0.65
+   },
+   "98s": {
+    "call": 0.45
+   },
+   "87s": {
+    "call": 0.2
+   },
+   "76s": {
+    "call": 0.2
+   }
+  },
+  "T40_VS_3BET_HJ_vs_CO": {
+   "22": {
+    "call": 0.25
+   },
+   "33": {
+    "call": 0.3
+   },
+   "44": {
+    "call": 0.4
+   },
+   "55": {
+    "call": 0.45
+   },
+   "66": {
+    "call": 0.45
+   },
+   "77": {
+    "call": 0.65
+   },
+   "88": {
+    "call": 0.85
+   },
+   "99": {
+    "call": 0.85
+   },
+   "AA": {
+    "allin": 1
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 0.9,
+    "call": 0.1
+   },
+   "AQs": {
+    "allin": 0.5,
+    "call": 0.45
+   },
+   "AQo": {
+    "call": 0.85
+   },
+   "AJs": {
+    "call": 0.85
+   },
+   "AJo": {
+    "call": 0.4
+   },
+   "ATs": {
+    "call": 0.85
+   },
+   "ATo": {
+    "call": 0.3
+   },
+   "A9s": {
+    "call": 0.45
+   },
+   "A9o": {
+    "call": 0.15
+   },
+   "A8s": {
+    "call": 0.4
+   },
+   "A7s": {
+    "call": 0.3
+   },
+   "A6s": {
+    "call": 0.3
+   },
+   "A5s": {
+    "allin": 0.55
+   },
+   "A4s": {
+    "allin": 0.4
+   },
+   "A3s": {
+    "allin": 0.15,
+    "call": 0.2
+   },
+   "A2s": {
+    "call": 0.2
+   },
+   "KK": {
+    "allin": 1
+   },
+   "KQs": {
+    "call": 0.85
+   },
+   "KQo": {
+    "call": 0.45
+   },
+   "KJs": {
+    "call": 0.85
+   },
+   "KJo": {
+    "call": 0.3
+   },
+   "KTs": {
+    "call": 0.5
+   },
+   "KTo": {
+    "call": 0.2
+   },
+   "K9s": {
+    "call": 0.45
+   },
+   "K8s": {
+    "call": 0.25
+   },
+   "K7s": {
+    "call": 0.2
+   },
+   "QQ": {
+    "allin": 0.85,
+    "call": 0.15
+   },
+   "QJs": {
+    "call": 0.85
+   },
+   "QJo": {
+    "call": 0.3
+   },
+   "QTs": {
+    "call": 0.5
+   },
+   "QTo": {
+    "call": 0.2
+   },
+   "Q9s": {
+    "call": 0.45
+   },
+   "Q8s": {
+    "call": 0.2
+   },
+   "JJ": {
+    "allin": 0.5,
+    "call": 0.45
+   },
+   "JTs": {
+    "call": 0.85
+   },
+   "JTo": {
+    "call": 0.25
+   },
+   "J9s": {
+    "call": 0.45
+   },
+   "TT": {
+    "call": 0.85
+   },
+   "T9s": {
+    "call": 0.5
+   },
+   "T8s": {
+    "call": 0.45
+   },
+   "98s": {
+    "call": 0.3
+   },
+   "87s": {
+    "call": 0.4
+   },
+   "76s": {
+    "call": 0.45
+   },
+   "65s": {
+    "call": 0.45
+   }
+  },
+  "T40_VS_3BET_HJ_vs_BTN": {
+   "22": {
+    "call": 0.3
+   },
+   "33": {
+    "call": 0.35
+   },
+   "44": {
+    "call": 0.4
+   },
+   "55": {
+    "call": 0.45
+   },
+   "66": {
+    "call": 0.5
+   },
+   "77": {
+    "call": 0.7
+   },
+   "88": {
+    "call": 0.85
+   },
+   "99": {
+    "call": 0.85
+   },
+   "AA": {
+    "allin": 1
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 0.75,
+    "call": 0.2
+   },
+   "AQs": {
+    "allin": 0.6,
+    "call": 0.35
+   },
+   "AQo": {
+    "call": 0.85
+   },
+   "AJs": {
+    "call": 0.85
+   },
+   "AJo": {
+    "call": 0.4
+   },
+   "ATs": {
+    "call": 0.85
+   },
+   "ATo": {
+    "call": 0.35
+   },
+   "A9s": {
+    "call": 0.45
+   },
+   "A9o": {
+    "call": 0.15
+   },
+   "A8s": {
+    "call": 0.4
+   },
+   "A7s": {
+    "call": 0.35
+   },
+   "A6s": {
+    "call": 0.35
+   },
+   "A5s": {
+    "allin": 0.35
+   },
+   "A4s": {
+    "allin": 0.3
+   },
+   "A3s": {
+    "allin": 0.15,
+    "call": 0.2
+   },
+   "A2s": {
+    "call": 0.2
+   },
+   "KK": {
+    "allin": 1
+   },
+   "KQs": {
+    "call": 0.85
+   },
+   "KQo": {
+    "call": 0.45
+   },
+   "KJs": {
+    "call": 0.85
+   },
+   "KJo": {
+    "call": 0.35
+   },
+   "KTs": {
+    "call": 0.55
+   },
+   "KTo": {
+    "call": 0.2
+   },
+   "K9s": {
+    "call": 0.45
+   },
+   "K8s": {
+    "call": 0.3
+   },
+   "K7s": {
+    "call": 0.2
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "call": 0.85
+   },
+   "QJo": {
+    "call": 0.35
+   },
+   "QTs": {
+    "call": 0.55
+   },
+   "QTo": {
+    "call": 0.2
+   },
+   "Q9s": {
+    "call": 0.45
+   },
+   "Q8s": {
+    "call": 0.2
+   },
+   "JJ": {
+    "allin": 0.6,
+    "call": 0.35
+   },
+   "JTs": {
+    "call": 0.85
+   },
+   "JTo": {
+    "call": 0.3
+   },
+   "J9s": {
+    "call": 0.45
+   },
+   "TT": {
+    "allin": 0.5,
+    "call": 0.45
+   },
+   "T9s": {
+    "call": 0.55
+   },
+   "T8s": {
+    "call": 0.45
+   },
+   "98s": {
+    "call": 0.35
+   },
+   "87s": {
+    "call": 0.4
+   },
+   "76s": {
+    "call": 0.45
+   },
+   "65s": {
+    "call": 0.45
+   }
+  },
+  "T40_VS_3BET_HJ_vs_SB": {
+   "22": {
+    "call": 0.3
+   },
+   "33": {
+    "call": 0.35
+   },
+   "44": {
+    "call": 0.4
+   },
+   "55": {
+    "call": 0.45
+   },
+   "66": {
+    "call": 0.7
+   },
+   "77": {
+    "call": 0.85
+   },
+   "88": {
+    "call": 0.85
+   },
+   "99": {
+    "call": 0.85
+   },
+   "AA": {
+    "allin": 1
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 0.85,
+    "call": 0.15
+   },
+   "AQs": {
+    "allin": 0.25,
+    "call": 0.65
+   },
+   "AQo": {
+    "call": 0.85
+   },
+   "AJs": {
+    "call": 0.85
+   },
+   "AJo": {
+    "call": 0.55
+   },
+   "ATs": {
+    "call": 0.85
+   },
+   "ATo": {
+    "call": 0.35
+   },
+   "A9s": {
+    "call": 0.55
+   },
+   "A9o": {
+    "call": 0.15
+   },
+   "A8s": {
+    "call": 0.4
+   },
+   "A7s": {
+    "call": 0.35
+   },
+   "A6s": {
+    "call": 0.35
+   },
+   "A5s": {
+    "allin": 0.45
+   },
+   "A4s": {
+    "allin": 0.35
+   },
+   "A3s": {
+    "allin": 0.2,
+    "call": 0.2
+   },
+   "A2s": {
+    "allin": 0.15,
+    "call": 0.2
+   },
+   "KK": {
+    "allin": 1
+   },
+   "KQs": {
+    "call": 0.85
+   },
+   "KQo": {
+    "call": 0.55
+   },
+   "KJs": {
+    "call": 0.85
+   },
+   "KJo": {
+    "call": 0.35
+   },
+   "KTs": {
+    "call": 0.85
+   },
+   "KTo": {
+    "call": 0.2
+   },
+   "K9s": {
+    "call": 0.45
+   },
+   "K8s": {
+    "call": 0.3
+   },
+   "K7s": {
+    "call": 0.2
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "call": 0.85
+   },
+   "QJo": {
+    "call": 0.35
+   },
+   "QTs": {
+    "call": 0.7
+   },
+   "QTo": {
+    "call": 0.2
+   },
+   "Q9s": {
+    "call": 0.45
+   },
+   "Q8s": {
+    "call": 0.2
+   },
+   "JJ": {
+    "allin": 0.65,
+    "call": 0.3
+   },
+   "JTs": {
+    "call": 0.85
+   },
+   "JTo": {
+    "call": 0.3
+   },
+   "J9s": {
+    "call": 0.45
+   },
+   "TT": {
+    "allin": 0.5,
+    "call": 0.45
+   },
+   "T9s": {
+    "call": 0.85
+   },
+   "T8s": {
+    "call": 0.45
+   },
+   "98s": {
+    "call": 0.55
+   },
+   "87s": {
+    "call": 0.45
+   },
+   "76s": {
+    "call": 0.45
+   },
+   "65s": {
+    "call": 0.45
+   }
+  },
+  "T40_VS_3BET_HJ_vs_BB": {
+   "22": {
+    "call": 0.3
+   },
+   "33": {
+    "call": 0.35
+   },
+   "44": {
+    "call": 0.4
+   },
+   "55": {
+    "call": 0.45
+   },
+   "66": {
+    "call": 0.7
+   },
+   "77": {
+    "call": 0.85
+   },
+   "88": {
+    "call": 0.85
+   },
+   "99": {
+    "call": 0.85
+   },
+   "AA": {
+    "allin": 1
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 0.85,
+    "call": 0.15
+   },
+   "AQs": {
+    "allin": 0.65,
+    "call": 0.3
+   },
+   "AQo": {
+    "call": 0.85
+   },
+   "AJs": {
+    "call": 0.85
+   },
+   "AJo": {
+    "call": 0.6
+   },
+   "ATs": {
+    "call": 0.85
+   },
+   "ATo": {
+    "call": 0.35
+   },
+   "A9s": {
+    "call": 0.6
+   },
+   "A9o": {
+    "call": 0.15
+   },
+   "A8s": {
+    "call": 0.4
+   },
+   "A7s": {
+    "call": 0.35
+   },
+   "A6s": {
+    "call": 0.35
+   },
+   "A5s": {
+    "allin": 0.45
+   },
+   "A4s": {
+    "allin": 0.35
+   },
+   "A3s": {
+    "allin": 0.2,
+    "call": 0.2
+   },
+   "A2s": {
+    "allin": 0.15,
+    "call": 0.2
+   },
+   "KK": {
+    "allin": 1
+   },
+   "KQs": {
+    "call": 0.85
+   },
+   "KQo": {
+    "call": 0.6
+   },
+   "KJs": {
+    "call": 0.85
+   },
+   "KJo": {
+    "call": 0.35
+   },
+   "KTs": {
+    "call": 0.85
+   },
+   "KTo": {
+    "call": 0.2
+   },
+   "K9s": {
+    "call": 0.45
+   },
+   "K8s": {
+    "call": 0.3
+   },
+   "K7s": {
+    "call": 0.2
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "call": 0.85
+   },
+   "QJo": {
+    "call": 0.35
+   },
+   "QTs": {
+    "call": 0.7
+   },
+   "QTo": {
+    "call": 0.2
+   },
+   "Q9s": {
+    "call": 0.45
+   },
+   "Q8s": {
+    "call": 0.2
+   },
+   "JJ": {
+    "allin": 0.65,
+    "call": 0.3
+   },
+   "JTs": {
+    "call": 0.85
+   },
+   "JTo": {
+    "call": 0.3
+   },
+   "J9s": {
+    "call": 0.45
+   },
+   "TT": {
+    "allin": 0.5,
+    "call": 0.45
+   },
+   "T9s": {
+    "call": 0.85
+   },
+   "T8s": {
+    "call": 0.45
+   },
+   "98s": {
+    "call": 0.6
+   },
+   "87s": {
+    "call": 0.45
+   },
+   "76s": {
+    "call": 0.45
+   },
+   "65s": {
+    "call": 0.45
+   }
+  },
+  "T40_VS_3BET_CO_vs_BTN": {
+   "22": {
+    "call": 0.4
+   },
+   "33": {
+    "call": 0.45
+   },
+   "44": {
+    "call": 0.5
+   },
+   "55": {
+    "call": 0.6
+   },
+   "66": {
+    "call": 0.85
+   },
+   "77": {
+    "call": 0.85
+   },
+   "88": {
+    "call": 0.85
+   },
+   "99": {
+    "call": 0.85
+   },
+   "AA": {
+    "allin": 1
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 1
+   },
+   "AQs": {
+    "allin": 0.75,
+    "call": 0.25
+   },
+   "AQo": {
+    "allin": 0.5,
+    "call": 0.45
+   },
+   "AJs": {
+    "call": 0.85
+   },
+   "AJo": {
+    "call": 0.7
+   },
+   "ATs": {
+    "call": 0.85
+   },
+   "ATo": {
+    "call": 0.45
+   },
+   "A9s": {
+    "call": 0.7
+   },
+   "A9o": {
+    "call": 0.2
+   },
+   "A8s": {
+    "call": 0.6
+   },
+   "A7s": {
+    "call": 0.45
+   },
+   "A6s": {
+    "call": 0.45
+   },
+   "A5s": {
+    "allin": 0.75
+   },
+   "A4s": {
+    "allin": 0.6
+   },
+   "A3s": {
+    "allin": 0.4,
+    "call": 0.3
+   },
+   "A2s": {
+    "allin": 0.25,
+    "call": 0.3
+   },
+   "KK": {
+    "allin": 1
+   },
+   "KQs": {
+    "call": 0.85
+   },
+   "KQo": {
+    "call": 0.7
+   },
+   "KJs": {
+    "allin": 0.15,
+    "call": 0.7
+   },
+   "KJo": {
+    "call": 0.45
+   },
+   "KTs": {
+    "call": 0.7
+   },
+   "KTo": {
+    "call": 0.3
+   },
+   "K9s": {
+    "call": 0.7
+   },
+   "K8s": {
+    "call": 0.45
+   },
+   "K7s": {
+    "call": 0.3
+   },
+   "K6s": {
+    "call": 0.2
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "call": 0.85
+   },
+   "QJo": {
+    "call": 0.45
+   },
+   "QTs": {
+    "call": 0.7
+   },
+   "QTo": {
+    "call": 0.3
+   },
+   "Q9s": {
+    "call": 0.6
+   },
+   "Q8s": {
+    "call": 0.4
+   },
+   "JJ": {
+    "allin": 0.75,
+    "call": 0.25
+   },
+   "JTs": {
+    "call": 0.85
+   },
+   "JTo": {
+    "call": 0.4
+   },
+   "J9s": {
+    "call": 0.7
+   },
+   "J8s": {
+    "call": 0.4
+   },
+   "TT": {
+    "allin": 0.5,
+    "call": 0.45
+   },
+   "T9s": {
+    "call": 0.85
+   },
+   "T9o": {
+    "call": 0.2
+   },
+   "T8s": {
+    "call": 0.5
+   },
+   "98s": {
+    "call": 0.7
+   },
+   "97s": {
+    "call": 0.45
+   },
+   "87s": {
+    "call": 0.6
+   },
+   "86s": {
+    "call": 0.3
+   },
+   "76s": {
+    "call": 0.5
+   },
+   "75s": {
+    "call": 0.2
+   },
+   "65s": {
+    "call": 0.5
+   },
+   "54s": {
+    "call": 0.45
+   }
+  },
+  "T40_VS_3BET_CO_vs_SB": {
+   "22": {
+    "call": 0.4
+   },
+   "33": {
+    "call": 0.45
+   },
+   "44": {
+    "call": 0.55
+   },
+   "55": {
+    "call": 0.65
+   },
+   "66": {
+    "call": 0.85
+   },
+   "77": {
+    "call": 0.85
+   },
+   "88": {
+    "call": 0.85
+   },
+   "99": {
+    "call": 0.85
+   },
+   "AA": {
+    "allin": 1
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 1
+   },
+   "AQs": {
+    "allin": 0.75,
+    "call": 0.25
+   },
+   "AQo": {
+    "call": 0.85
+   },
+   "AJs": {
+    "call": 0.85
+   },
+   "AJo": {
+    "call": 0.85
+   },
+   "ATs": {
+    "call": 0.85
+   },
+   "ATo": {
+    "call": 0.45
+   },
+   "A9s": {
+    "call": 0.85
+   },
+   "A9o": {
+    "call": 0.2
+   },
+   "A8s": {
+    "call": 0.65
+   },
+   "A7s": {
+    "call": 0.45
+   },
+   "A6s": {
+    "call": 0.45
+   },
+   "A5s": {
+    "allin": 0.75
+   },
+   "A4s": {
+    "allin": 0.6
+   },
+   "A3s": {
+    "allin": 0.4,
+    "call": 0.3
+   },
+   "A2s": {
+    "allin": 0.25,
+    "call": 0.3
+   },
+   "KK": {
+    "allin": 1
+   },
+   "KQs": {
+    "call": 0.85
+   },
+   "KQo": {
+    "call": 0.85
+   },
+   "KJs": {
+    "allin": 0.15,
+    "call": 0.7
+   },
+   "KJo": {
+    "call": 0.45
+   },
+   "KTs": {
+    "call": 0.85
+   },
+   "KTo": {
+    "call": 0.3
+   },
+   "K9s": {
+    "call": 0.85
+   },
+   "K8s": {
+    "call": 0.45
+   },
+   "K7s": {
+    "call": 0.3
+   },
+   "K6s": {
+    "call": 0.2
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "call": 0.85
+   },
+   "QJo": {
+    "call": 0.45
+   },
+   "QTs": {
+    "call": 0.85
+   },
+   "QTo": {
+    "call": 0.3
+   },
+   "Q9s": {
+    "call": 0.65
+   },
+   "Q8s": {
+    "call": 0.4
+   },
+   "JJ": {
+    "allin": 0.75,
+    "call": 0.25
+   },
+   "JTs": {
+    "call": 0.85
+   },
+   "JTo": {
+    "call": 0.4
+   },
+   "J9s": {
+    "call": 0.85
+   },
+   "J8s": {
+    "call": 0.4
+   },
+   "TT": {
+    "allin": 0.5,
+    "call": 0.45
+   },
+   "T9s": {
+    "call": 0.85
+   },
+   "T9o": {
+    "call": 0.2
+   },
+   "T8s": {
+    "call": 0.55
+   },
+   "98s": {
+    "call": 0.85
+   },
+   "97s": {
+    "call": 0.45
+   },
+   "87s": {
+    "call": 0.65
+   },
+   "86s": {
+    "call": 0.3
+   },
+   "76s": {
+    "call": 0.55
+   },
+   "75s": {
+    "call": 0.2
+   },
+   "65s": {
+    "call": 0.55
+   },
+   "54s": {
+    "call": 0.45
+   }
+  },
+  "T40_VS_3BET_CO_vs_BB": {
+   "22": {
+    "call": 0.45
+   },
+   "33": {
+    "call": 0.5
+   },
+   "44": {
+    "call": 0.55
+   },
+   "55": {
+    "call": 0.65
+   },
+   "66": {
+    "call": 0.85
+   },
+   "77": {
+    "call": 0.85
+   },
+   "88": {
+    "call": 0.85
+   },
+   "99": {
+    "allin": 0.5,
+    "call": 0.45
+   },
+   "AA": {
+    "allin": 1
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 1
+   },
+   "AQs": {
+    "allin": 0.75,
+    "call": 0.25
+   },
+   "AQo": {
+    "allin": 0.5,
+    "call": 0.45
+   },
+   "AJs": {
+    "allin": 0.5,
+    "call": 0.45
+   },
+   "AJo": {
+    "call": 0.85
+   },
+   "ATs": {
+    "call": 0.85
+   },
+   "ATo": {
+    "call": 0.5
+   },
+   "A9s": {
+    "call": 0.85
+   },
+   "A9o": {
+    "call": 0.25
+   },
+   "A8s": {
+    "call": 0.65
+   },
+   "A7s": {
+    "call": 0.5
+   },
+   "A6s": {
+    "call": 0.5
+   },
+   "A5s": {
+    "allin": 0.75
+   },
+   "A4s": {
+    "allin": 0.6
+   },
+   "A3s": {
+    "allin": 0.4,
+    "call": 0.35
+   },
+   "A2s": {
+    "allin": 0.25,
+    "call": 0.35
+   },
+   "KK": {
+    "allin": 1
+   },
+   "KQs": {
+    "call": 0.85
+   },
+   "KQo": {
+    "call": 0.85
+   },
+   "KJs": {
+    "allin": 0.15,
+    "call": 0.7
+   },
+   "KJo": {
+    "call": 0.5
+   },
+   "KTs": {
+    "call": 0.85
+   },
+   "KTo": {
+    "call": 0.35
+   },
+   "K9s": {
+    "call": 0.85
+   },
+   "K8s": {
+    "call": 0.5
+   },
+   "K7s": {
+    "call": 0.35
+   },
+   "K6s": {
+    "call": 0.25
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "call": 0.85
+   },
+   "QJo": {
+    "call": 0.5
+   },
+   "QTs": {
+    "call": 0.85
+   },
+   "QTo": {
+    "call": 0.35
+   },
+   "Q9s": {
+    "call": 0.65
+   },
+   "Q8s": {
+    "call": 0.45
+   },
+   "JJ": {
+    "allin": 0.75,
+    "call": 0.25
+   },
+   "JTs": {
+    "call": 0.85
+   },
+   "JTo": {
+    "call": 0.45
+   },
+   "J9s": {
+    "call": 0.85
+   },
+   "J8s": {
+    "call": 0.45
+   },
+   "TT": {
+    "allin": 0.5,
+    "call": 0.45
+   },
+   "T9s": {
+    "call": 0.85
+   },
+   "T9o": {
+    "call": 0.2
+   },
+   "T8s": {
+    "call": 0.55
+   },
+   "98s": {
+    "call": 0.85
+   },
+   "97s": {
+    "call": 0.5
+   },
+   "87s": {
+    "call": 0.65
+   },
+   "86s": {
+    "call": 0.35
+   },
+   "76s": {
+    "call": 0.55
+   },
+   "75s": {
+    "call": 0.25
+   },
+   "65s": {
+    "call": 0.55
+   },
+   "54s": {
+    "call": 0.5
+   }
+  },
+  "T40_VS_3BET_BTN_vs_SB": {
+   "22": {
+    "call": 0.7
+   },
+   "33": {
+    "call": 0.85
+   },
+   "44": {
+    "call": 0.85
+   },
+   "55": {
+    "call": 0.85
+   },
+   "66": {
+    "call": 0.85
+   },
+   "77": {
+    "call": 0.85
+   },
+   "88": {
+    "call": 0.85
+   },
+   "99": {
+    "allin": 0.5,
+    "call": 0.45
+   },
+   "AA": {
+    "allin": 1
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 1
+   },
+   "AQs": {
+    "allin": 0.9,
+    "call": 0.1
+   },
+   "AQo": {
+    "allin": 0.75,
+    "call": 0.25
+   },
+   "AJs": {
+    "allin": 0.65,
+    "call": 0.3
+   },
+   "AJo": {
+    "call": 0.85
+   },
+   "ATs": {
+    "call": 0.85
+   },
+   "ATo": {
+    "call": 0.85
+   },
+   "A9s": {
+    "call": 0.85
+   },
+   "A9o": {
+    "call": 0.7
+   },
+   "A8s": {
+    "call": 0.85
+   },
+   "A7s": {
+    "call": 0.85
+   },
+   "A6s": {
+    "call": 0.85
+   },
+   "A5s": {
+    "allin": 1
+   },
+   "A5o": {
+    "allin": 0.15
+   },
+   "A4s": {
+    "allin": 0.8
+   },
+   "A3s": {
+    "allin": 0.65,
+    "call": 0.3
+   },
+   "A2s": {
+    "allin": 0.45,
+    "call": 0.45
+   },
+   "KK": {
+    "allin": 1
+   },
+   "KQs": {
+    "call": 0.85
+   },
+   "KQo": {
+    "call": 0.85
+   },
+   "KJs": {
+    "call": 0.85
+   },
+   "KJo": {
+    "allin": 0.2,
+    "call": 0.7
+   },
+   "KTs": {
+    "call": 0.85
+   },
+   "KTo": {
+    "call": 0.85
+   },
+   "K9s": {
+    "allin": 0.25,
+    "call": 0.65
+   },
+   "K8s": {
+    "allin": 0.15,
+    "call": 0.7
+   },
+   "K7s": {
+    "call": 0.85
+   },
+   "K6s": {
+    "call": 0.7
+   },
+   "K5s": {
+    "allin": 0.2
+   },
+   "K4s": {
+    "allin": 0.15
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "call": 0.85
+   },
+   "QJo": {
+    "call": 0.85
+   },
+   "QTs": {
+    "call": 0.85
+   },
+   "QTo": {
+    "call": 0.7
+   },
+   "Q9s": {
+    "allin": 0.15,
+    "call": 0.7
+   },
+   "Q8s": {
+    "call": 0.85
+   },
+   "JJ": {
+    "allin": 0.9,
+    "call": 0.1
+   },
+   "JTs": {
+    "call": 0.85
+   },
+   "JTo": {
+    "call": 0.85
+   },
+   "J9s": {
+    "allin": 0.15,
+    "call": 0.7
+   },
+   "J8s": {
+    "call": 0.85
+   },
+   "TT": {
+    "allin": 0.7,
+    "call": 0.25
+   },
+   "T9s": {
+    "call": 0.85
+   },
+   "T9o": {
+    "call": 0.2
+   },
+   "T8s": {
+    "call": 0.85
+   },
+   "98s": {
+    "call": 0.85
+   },
+   "97s": {
+    "call": 0.85
+   },
+   "87s": {
+    "call": 0.85
+   },
+   "86s": {
+    "call": 0.85
+   },
+   "76s": {
+    "allin": 0.15,
+    "call": 0.7
+   },
+   "75s": {
+    "call": 0.7
+   },
+   "65s": {
+    "allin": 0.15,
+    "call": 0.7
+   },
+   "64s": {
+    "call": 0.35
+   },
+   "54s": {
+    "allin": 0.15,
+    "call": 0.7
+   },
+   "53s": {
+    "call": 0.2
+   }
+  },
+  "T40_VS_3BET_BTN_vs_BB": {
+   "22": {
+    "call": 0.7
+   },
+   "33": {
+    "call": 0.85
+   },
+   "44": {
+    "call": 0.85
+   },
+   "55": {
+    "call": 0.85
+   },
+   "66": {
+    "call": 0.85
+   },
+   "77": {
+    "call": 0.85
+   },
+   "88": {
+    "call": 0.85
+   },
+   "99": {
+    "allin": 0.5,
+    "call": 0.45
+   },
+   "AA": {
+    "allin": 1
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 1
+   },
+   "AQs": {
+    "allin": 0.9,
+    "call": 0.1
+   },
+   "AQo": {
+    "allin": 0.75,
+    "call": 0.25
+   },
+   "AJs": {
+    "allin": 0.65,
+    "call": 0.3
+   },
+   "AJo": {
+    "allin": 0.5,
+    "call": 0.45
+   },
+   "ATs": {
+    "call": 0.85
+   },
+   "ATo": {
+    "call": 0.85
+   },
+   "A9s": {
+    "call": 0.85
+   },
+   "A9o": {
+    "call": 0.7
+   },
+   "A8s": {
+    "call": 0.85
+   },
+   "A7s": {
+    "call": 0.85
+   },
+   "A6s": {
+    "call": 0.85
+   },
+   "A5s": {
+    "allin": 1
+   },
+   "A5o": {
+    "allin": 0.15
+   },
+   "A4s": {
+    "allin": 0.8
+   },
+   "A3s": {
+    "allin": 0.65,
+    "call": 0.3
+   },
+   "A2s": {
+    "allin": 0.45,
+    "call": 0.45
+   },
+   "KK": {
+    "allin": 1
+   },
+   "KQs": {
+    "call": 0.85
+   },
+   "KQo": {
+    "call": 0.85
+   },
+   "KJs": {
+    "call": 0.85
+   },
+   "KJo": {
+    "allin": 0.2,
+    "call": 0.7
+   },
+   "KTs": {
+    "call": 0.85
+   },
+   "KTo": {
+    "call": 0.85
+   },
+   "K9s": {
+    "allin": 0.25,
+    "call": 0.65
+   },
+   "K8s": {
+    "allin": 0.15,
+    "call": 0.7
+   },
+   "K7s": {
+    "call": 0.85
+   },
+   "K6s": {
+    "call": 0.7
+   },
+   "K5s": {
+    "allin": 0.2
+   },
+   "K4s": {
+    "allin": 0.15
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "call": 0.85
+   },
+   "QJo": {
+    "call": 0.85
+   },
+   "QTs": {
+    "call": 0.85
+   },
+   "QTo": {
+    "call": 0.7
+   },
+   "Q9s": {
+    "allin": 0.15,
+    "call": 0.7
+   },
+   "Q8s": {
+    "call": 0.85
+   },
+   "JJ": {
+    "allin": 0.9,
+    "call": 0.1
+   },
+   "JTs": {
+    "call": 0.85
+   },
+   "JTo": {
+    "call": 0.85
+   },
+   "J9s": {
+    "allin": 0.15,
+    "call": 0.7
+   },
+   "J8s": {
+    "call": 0.85
+   },
+   "TT": {
+    "allin": 0.7,
+    "call": 0.25
+   },
+   "T9s": {
+    "call": 0.85
+   },
+   "T9o": {
+    "call": 0.25
+   },
+   "T8s": {
+    "call": 0.85
+   },
+   "98s": {
+    "call": 0.85
+   },
+   "97s": {
+    "call": 0.85
+   },
+   "87s": {
+    "call": 0.85
+   },
+   "86s": {
+    "call": 0.85
+   },
+   "76s": {
+    "allin": 0.15,
+    "call": 0.7
+   },
+   "75s": {
+    "call": 0.7
+   },
+   "65s": {
+    "allin": 0.15,
+    "call": 0.7
+   },
+   "64s": {
+    "call": 0.4
+   },
+   "54s": {
+    "allin": 0.15,
+    "call": 0.7
+   },
+   "53s": {
+    "call": 0.25
+   }
+  },
+  "T40_VS_3BET_SB_vs_BB": {
+   "22": {
+    "call": 0.3
+   },
+   "33": {
+    "call": 0.45
+   },
+   "44": {
+    "call": 0.5
+   },
+   "55": {
+    "call": 0.65
+   },
+   "66": {
+    "call": 0.85
+   },
+   "77": {
+    "call": 0.85
+   },
+   "88": {
+    "allin": 0.5,
+    "call": 0.45
+   },
+   "99": {
+    "allin": 0.5,
+    "call": 0.45
+   },
+   "AA": {
+    "allin": 1
+   },
+   "AKs": {
+    "allin": 1
+   },
+   "AKo": {
+    "allin": 1
+   },
+   "AQs": {
+    "allin": 1
+   },
+   "AQo": {
+    "allin": 0.85,
+    "call": 0.15
+   },
+   "AJs": {
+    "allin": 0.7,
+    "call": 0.3
+   },
+   "AJo": {
+    "allin": 0.5,
+    "call": 0.45
+   },
+   "ATs": {
+    "allin": 0.5,
+    "call": 0.45
+   },
+   "ATo": {
+    "call": 0.65
+   },
+   "A9s": {
+    "call": 0.85
+   },
+   "A9o": {
+    "allin": 0.15,
+    "call": 0.3
+   },
+   "A8s": {
+    "call": 0.7
+   },
+   "A7s": {
+    "call": 0.65
+   },
+   "A6s": {
+    "call": 0.5
+   },
+   "A5s": {
+    "allin": 1
+   },
+   "A5o": {
+    "allin": 0.15
+   },
+   "A4s": {
+    "allin": 1
+   },
+   "A3s": {
+    "allin": 0.85,
+    "call": 0.15
+   },
+   "A2s": {
+    "allin": 0.75,
+    "call": 0.2
+   },
+   "KK": {
+    "allin": 1
+   },
+   "KQs": {
+    "call": 0.85
+   },
+   "KQo": {
+    "call": 0.85
+   },
+   "KJs": {
+    "call": 0.85
+   },
+   "KJo": {
+    "allin": 0.25,
+    "call": 0.65
+   },
+   "KTs": {
+    "call": 0.5
+   },
+   "KTo": {
+    "call": 0.45
+   },
+   "K9s": {
+    "allin": 0.35,
+    "call": 0.55
+   },
+   "K8s": {
+    "allin": 0.2,
+    "call": 0.5
+   },
+   "K7s": {
+    "call": 0.45
+   },
+   "K6s": {
+    "call": 0.3
+   },
+   "K5s": {
+    "allin": 0.25
+   },
+   "K4s": {
+    "allin": 0.2
+   },
+   "QQ": {
+    "allin": 1
+   },
+   "QJs": {
+    "call": 0.85
+   },
+   "QJo": {
+    "allin": 0.15,
+    "call": 0.7
+   },
+   "QTs": {
+    "call": 0.5
+   },
+   "QTo": {
+    "call": 0.3
+   },
+   "Q9s": {
+    "allin": 0.2,
+    "call": 0.7
+   },
+   "Q8s": {
+    "call": 0.5
+   },
+   "JJ": {
+    "allin": 1
+   },
+   "JTs": {
+    "call": 0.85
+   },
+   "JTo": {
+    "call": 0.5
+   },
+   "J9s": {
+    "allin": 0.15,
+    "call": 0.7
+   },
+   "J8s": {
+    "call": 0.45
+   },
+   "TT": {
+    "allin": 0.8,
+    "call": 0.2
+   },
+   "T9s": {
+    "call": 0.85
+   },
+   "T8s": {
+    "allin": 0.15,
+    "call": 0.7
+   },
+   "98s": {
+    "call": 0.85
+   },
+   "97s": {
+    "call": 0.65
+   },
+   "87s": {
+    "call": 0.7
+   },
+   "86s": {
+    "call": 0.45
+   },
+   "76s": {
+    "allin": 0.2,
+    "call": 0.7
+   },
+   "75s": {
+    "call": 0.3
+   },
+   "65s": {
+    "allin": 0.2,
+    "call": 0.7
+   },
+   "64s": {
+    "call": 0.15
+   },
+   "54s": {
+    "allin": 0.15,
+    "call": 0.5
+   }
+  }
+ }
+}

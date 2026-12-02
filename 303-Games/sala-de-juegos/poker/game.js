@@ -24,6 +24,7 @@
   let pushfold = null; // tablas de push/fold (pushfold.json)
   let reshove = null; // tablas de resubida all-in con 16-25 bb (reshove.json)
   let derived = null; // tablas derivadas (aproximadas): multibote, cold 4-bet, contra 4-bet y 5-bet (derived.json)
+  let depth = null; // tablas de torneo por profundidad, 16-25 y 26-59 bb (depth.json)
   let tour = null; // torneo en curso (ver tournament.js)
   let cashGame = null; // mano de la pestaña Mesa
   let tourGame = null; // mano de la pestaña Torneo
@@ -140,9 +141,15 @@
     } catch (_) {
       derived = null; // sin tablas derivadas, esos spots quedan sin evaluar
     }
+    try {
+      const response = await fetch('depth.json');
+      if (response.ok) depth = await response.json();
+    } catch (_) {
+      depth = null; // sin tablas de profundidad, el torneo entre 16 y 59 bb queda como antes
+    }
     // Tablas de referencia nuevas: las notas preflop guardadas se recalculan una vez con ellas
     if (ranges === referenceRanges && stats.rangesEdition !== referenceRanges.edition) {
-      const r = EVAL.rescoreDecisions(stats.decisions, { ...(derived ? derived.charts : {}), ...referenceRanges.charts });
+      const r = EVAL.rescoreDecisions(stats.decisions, { ...(depth ? depth.charts : {}), ...(derived ? derived.charts : {}), ...referenceRanges.charts });
       stats.rangesEdition = referenceRanges.edition;
       saveStats();
       if (r.changed) $('range-message').textContent = 'Tablas de referencia actualizadas (edición ' + referenceRanges.edition + '): ' + r.changed + ' decisiones preflop guardadas se han recalculado con ellas.';
@@ -198,8 +205,64 @@
        contra 4-bet y contra 5-bet.
      Fuera de las tablas (limps, calls en botes con 3-bet…) → chart null */
   const EARLY = ['UTG', 'HJ'];
+  // Banda de profundidad del torneo: T20 = 16-25 bb, T40 = 26-59 bb; fuera de ella, null
+  const depthBand = (eff) => (eff >= 15.5 && eff < 25.5 ? 'T20' : eff >= 25.5 && eff < 59.5 ? 'T40' : null);
+
+  /* Torneo con 16-59 bb efectivos: tablas de depth.json (apertura, contra apertura y contra 3-bet, sin calls previos).
+     Con 16-25 bb, contra una apertura el all-in sale de la tabla de resubida a tu stack exacto. */
+  function depthSpotOf(pos) {
+    if (!depth || game.mode !== 'torneo' || game.street !== 'preflop' || game.limps > 0) return null;
+    const p = seatForPosition(pos), r = game.raises, rc = game.raiseCount;
+    if (!p) return null;
+    const calls = (k) => (game.raiseCalls && game.raiseCalls[k]) || 0;
+    const make = (name, chartName, eff, band, extra) => {
+      const chart = depth.charts[chartName];
+      return chart ? { name, chartName, chart, eff: Math.round(eff * 10) / 10, band, derived: true, depth: true, ...extra } : null;
+    };
+    if (rc === 0) {
+      if (pos === 'BB') return null;
+      const eff = TOURNAMENT.effectiveStack(p.startStack, playersBehind(p).map((x) => x.startStack));
+      const band = depthBand(eff);
+      return band ? make('Apertura (torneo)', band + '_RFI_' + pos, eff, band, { villain: null, raiseTo: 1, sizing: 'open-t' }) : null;
+    }
+    if (rc === 1 && calls(1) === 0) {
+      const opener = seatForPosition(r[0].pos);
+      if (!opener || opener.allin) return null;
+      const eff = Math.min(p.startStack, opener.startStack), band = depthBand(eff);
+      if (!band) return null;
+      const spot = make('Contra apertura (torneo)', band + '_VS_OPEN_' + pos + '_vs_' + opener.pos, eff, band, { villain: opener.pos, raiseTo: r[0].to, sizing: '3bet' });
+      // 16-25 bb: el all-in con la tabla de resubida a tu stack exacto (en la BB se queda la tabla, que también paga)
+      const list = band === 'T20' && pos !== 'BB' && reshove && reshove.reshove[pos + '_vs_' + opener.pos + '_' + Math.round(eff)];
+      if (spot && list) {
+        const chart = {};
+        for (const h of new Set([...Object.keys(spot.chart), ...list])) {
+          const e = spot.chart[h] || {};
+          const jam = list.includes(h) ? (e['3bet'] ? 1 - e['3bet'] : 1) : 0;
+          const out = {};
+          if (e['3bet']) out['3bet'] = e['3bet'];
+          if (jam) out.allin = jam;
+          const call = Math.min(e.call || 0, 1 - jam - (e['3bet'] || 0));
+          if (call >= 0.1) out.call = Math.round(call * 20) / 20;
+          if (Object.keys(out).length) chart[h] = out;
+        }
+        spot.chart = chart;
+        spot.chartName += '@' + Math.round(eff);
+      }
+      return spot;
+    }
+    if (rc === 2 && r[0].pos === pos && calls(1) === 0 && calls(2) === 0) {
+      const three = seatForPosition(r[1].pos);
+      if (!three || three.allin) return null;
+      const eff = Math.min(p.startStack, three.startStack), band = depthBand(eff);
+      return band ? make('Contra 3-bet (torneo)', band + '_VS_3BET_' + pos + '_vs_' + three.pos, eff, band, { villain: three.pos, raiseTo: r[1].to, sizing: null }) : null;
+    }
+    return null;
+  }
+
   function spotOf(pos) {
     const none = { name: 'Sin evaluar · spot fuera de las tablas', chart: null, chartName: null };
+    const dspot = depthSpotOf(pos);
+    if (dspot) return dspot;
     const r = game.raises, rc = game.raiseCount;
     const callsAt = (k) => (game.raiseCalls && game.raiseCalls[k]) || 0;
     const fromDerived = (spot) => ({ ...spot, chart: (derived && derived.charts[spot.chartName]) || null, derived: true });
@@ -274,7 +337,7 @@
 
   /* ---------- Textos del feedback preflop ---------- */
 
-  const ACTION_LABEL = { fold: 'Fold', call: 'Call', check: 'Check', limp: 'Limp', raise: 'Apertura', '3bet': '3-bet', '4bet': '4-bet', '5bet': '5-bet all-in' };
+  const ACTION_LABEL = { fold: 'Fold', call: 'Call', check: 'Check', limp: 'Limp', raise: 'Apertura', '3bet': '3-bet', '4bet': '4-bet', '5bet': '5-bet all-in', allin: 'All-in' };
   const actionWord = (score) => (score >= 90 ? 'correcto' : score >= 50 ? 'aceptable (estrategia mixta)' : score > 0 ? 'impreciso' : 'error');
   const verdictClass = (score) => (score == null ? 'warn' : score >= 90 ? '' : score >= 50 ? 'warn' : 'error');
   const refText = (freq) => Object.entries(freq).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).map(([a, v]) => (ACTION_LABEL[a] || a) + ' ' + pct(v)).join(' · ') || 'Fold 100 %';
@@ -298,7 +361,9 @@
       if (s.factor < 1) html += '<p class="source">Las tablas de referencia están calculadas para ' + (s.unit === 'x' ? fmt(s.mult) + '×' : 'aperturas de ' + fmt(s.ref) + ' bb') + '; con otro tamaño la acción se evalúa con la misma tabla.</p>';
     }
     html += '<p class="score-line">→ <strong>' + result.score + '/100</strong>' + (s ? ' (acción ' + result.actionScore + ' × tamaño ' + fmt(s.factor) + ')' : '') + '</p>';
-    html += result.derived
+    html += EVAL.TOURNAMENT_SPOTS.includes(spot)
+      ? '<p class="source"><strong>Tabla de torneo por profundidad (aproximada).</strong> Los totales de apertura (y de la BB y el BTN a 40 bb) están calibrados con referencias de solver publicadas; el resto se deriva. Chip EV, sin ICM.</p>'
+      : result.derived
       ? '<p class="source"><strong>Tabla derivada (aproximada).</strong> No hay referencia publicada fiable para este spot: se deriva de las tablas de referencia con reglas explicadas en «Cómo estudiar». Úsala como orientación.</p>'
       : '<p class="source">Referencia 6-max, 100 bb, calibrada con las frecuencias de BeyondGTO (NL500). Mano a mano es aproximada: no es la salida exacta de un solver.</p>';
     return html;
@@ -307,9 +372,11 @@
   /* ---------- El porqué (coach.js) ---------- */
 
   // Equity de tu mano contra el rango con el que ha subido el rival, y qué parte de las manos es ese rango
-  async function rangeEquity(cards, spotName, heroPos, villainPos) {
+  async function rangeEquity(cards, spotName, heroPos, villainPos, band) {
     let chart, action, villainSpot;
-    if (spotName === 'Contra apertura') { chart = ranges.charts['RFI_' + villainPos]; action = 'raise'; villainSpot = 'Apertura'; }
+    if (spotName === 'Contra apertura (torneo)' && depth) { chart = depth.charts[band + '_RFI_' + villainPos]; action = 'raise'; villainSpot = 'Apertura (torneo)'; }
+    else if (spotName === 'Contra 3-bet (torneo)' && depth) { chart = depth.charts[band + '_VS_OPEN_' + villainPos + '_vs_' + heroPos]; action = '3bet'; villainSpot = 'Contra apertura (torneo)'; }
+    else if (spotName === 'Contra apertura') { chart = ranges.charts['RFI_' + villainPos]; action = 'raise'; villainSpot = 'Apertura'; }
     else if (spotName === 'Contra 3-bet') { chart = ranges.charts['VS_OPEN_' + villainPos + '_vs_' + heroPos]; action = '3bet'; villainSpot = 'Contra apertura'; }
     else if (spotName === 'Multibote') { chart = ranges.charts['RFI_' + villainPos]; action = 'raise'; villainSpot = 'Apertura'; }
     else if (spotName === 'Cold 4-bet') { chart = ranges.charts['VS_OPEN_' + villainPos + '_vs_' + game.raises[0].pos]; action = '3bet'; villainSpot = 'Contra apertura'; }
@@ -325,9 +392,9 @@
     return { equity, share: COACH.rangeStats(chart, villainSpot)[action] };
   }
 
-  async function whyPreflopHtml({ cards, hand, spotName, heroPos, villainPos, chart, result, due, pot, callers }) {
-    const re = await rangeEquity(cards, spotName, heroPos, villainPos);
-    const lines = COACH.whyPreflop({ spot: spotName, hand, heroPos, villainPos, chart, freq: result.freq, chosen: result.action, due, pot, equity: re.equity, villainRange: re.share, callers });
+  async function whyPreflopHtml({ cards, hand, spotName, heroPos, villainPos, chart, result, due, pot, callers, stack, band }) {
+    const re = await rangeEquity(cards, spotName, heroPos, villainPos, band);
+    const lines = COACH.whyPreflop({ spot: spotName, hand, heroPos, villainPos, chart, freq: result.freq, chosen: result.action, due, pot, equity: re.equity, villainRange: re.share, callers, stack, band });
     return whyHtml(lines);
   }
   const whyHtml = (lines) => '<div class="why"><p><strong>Por qué</strong></p><ul>' + lines.map((l) => '<li>' + escapeHtml(l) + '</li>').join('') + '</ul></div>';
@@ -337,6 +404,23 @@
     let t = read.label;
     if (read.draws.length) t += ' · ' + read.draws.map((d) => d.name + ' (' + d.outs + ' outs)').join(' + ');
     return t;
+  }
+
+  /* ---------- Zona de stack del torneo ---------- */
+
+  const ZONES = [
+    { min: 40, key: 'deep', name: 'Profundo', tip: 'Juego normal: abres, defiendes y haces 3-bet pequeño. Con 60 bb o más, tablas de cash; con menos, tablas de torneo a 40 bb.' },
+    { min: 25.5, key: 'mid', name: 'Medio', tip: 'Abre a 2-2,2 bb. Menos calls sin posición; el 4-bet ya es all-in. Tablas de torneo a 40 bb.' },
+    { min: 15.5, key: 'short', name: 'Corto', tip: 'Abre pequeño y, contra una apertura, resube all-in o foldea (la BB también paga). Contra un 3-bet: all-in o fold. Tablas de 20 bb.' },
+    { min: 9.5, key: 'push', name: 'Push/fold', tip: 'Si nadie ha entrado: all-in o fold. Contra un all-in: call o fold según la tabla.' },
+    { min: 0, key: 'critical', name: 'Crítico', tip: 'Cada vuelta de ciegas y antes te cuesta casi un 20 % del stack: empuja con muchas manos antes de quedarte sin fold equity.' }
+  ];
+  const zoneOf = (bb) => ZONES.find((z) => bb >= z.min);
+  // Línea de zona para el feedback del torneo: tu stack, el efectivo del spot y qué toca
+  function zoneLineHtml(stack, eff) {
+    const z = zoneOf(stack);
+    return '<p class="zone-line zone-' + z.key + '"><strong>Zona ' + z.name + ' · ' + fmt(Math.round(stack * 10) / 10) + ' bb</strong>' +
+      (eff != null && Math.abs(eff - stack) >= 1 ? ' (efectivos en este spot: ' + fmt(eff) + ' bb)' : '') + '. ' + z.tip + '</p>';
   }
 
   /* ---------- Tabla de equity postflop ---------- */
@@ -561,7 +645,7 @@
      y el deslizante sigue permitiendo cualquier importe. Las tablas y los tamaños de referencia no cambian. */
   function preflopPresets(pos, spot, raiseCount, calls, currentBet, stackPlusBet) {
     const label = (to, base) => (base ? fmt(Math.round((to / base) * 10) / 10) + '× · ' : '') + fmt(to) + (base ? '' : ' bb');
-    if (raiseCount === 0 && calls === 0) return SIZING.presets('open', pos, null, 1, stackPlusBet).map((to) => ({ label: label(to), to }));
+    if (raiseCount === 0 && calls === 0) return SIZING.presets(spot.sizing === 'open-t' ? 'open-t' : 'open', pos, null, 1, stackPlusBet).map((to) => ({ label: label(to), to }));
     if (raiseCount === 0) return [3, 4, 5].map((to) => ({ label: fmt(to + calls - 1) + ' bb', to: to + calls - 1 })); // subir contra limpers
     if (raiseCount === 1 && spot.sizing === 'squeeze') return SIZING.presets('squeeze', pos, spot.villain, currentBet, stackPlusBet, spot.callers).map((to) => ({ label: label(to, currentBet), to }));
     if (raiseCount === 1) return SIZING.presets('3bet', pos, spot.villain, currentBet, stackPlusBet).slice(1, 4).map((to) => ({ label: label(to, currentBet), to }));
@@ -665,6 +749,9 @@
 
   // Tamaño con el que sube un bot: siempre el de referencia
   function botRaiseTo(p, spot) {
+    // Torneo con 16-59 bb: contra un 3-bet no hay 4-bet pequeño, es all-in
+    if (spot && spot.depth && game.raiseCount >= 2) return p.bet + p.stack;
+    if (spot && spot.depth && game.raiseCount === 0) return SIZING.reference('open-t', p.pos, null, 1, spot.band).ref;
     if (game.raiseCount === 0) {
       if (game.calls > 0) return 3 + game.calls;
       // En el torneo, desde el nivel 4 (con ante) se abre más pequeño: 2,2 bb (2,5 desde la SB)
@@ -829,7 +916,7 @@
     // Los perfiles que no son GTO deciden con sus propias reglas; el GTO usa las frecuencias de la tabla
     const profile = p.profile || 'gto';
     const choice = PROFILES.decidePreflop(profile, {
-      hand, spot: spot.name, freq: spot.chart[hand] || {}, inRfiUtg: inChart('RFI_UTG', hand), inRfiBtn: inChart('RFI_BTN', hand)
+      hand, spot: spot.name.replace(' (torneo)', ''), freq: spot.chart[hand] || {}, inRfiUtg: inChart('RFI_UTG', hand), inRfiBtn: inChart('RFI_BTN', hand)
     });
     if (choice !== 'chart') {
       if (choice === 'fold') return { action: due > 0 ? 'fold' : 'check' };
@@ -844,6 +931,8 @@
     p.chartLabel = spot.chartName + ' · ' + (ACTION_LABEL[a] || a);
     p.rangeChart = actionRange(spot.chart, a);
     if (a === 'call') return { action: 'call' };
+    if (a === 'limp') return { action: due > 0 ? 'limp' : 'check' };
+    if (a === 'allin') return { action: 'allin' };
     return { action: 'raise', spot };
   }
 
@@ -995,7 +1084,7 @@
     if (game.street === 'preflop') {
       const spot = spotOf(hero.pos);
       presets = preflopPresets(hero.pos, spot, game.raiseCount, game.calls, game.currentBet, hero.bet + hero.stack);
-      if (spot.chart && spot.sizing) refTo = SIZING.reference(spot.sizing, hero.pos, spot.villain, spot.raiseTo, spot.callers).ref;
+      if (spot.chart && spot.sizing) refTo = SIZING.reference(spot.sizing, hero.pos, spot.villain, spot.raiseTo, spot.sizing === 'open-t' ? spot.band : spot.callers).ref;
       raiseWord = game.raiseCount === 0 ? 'Raise' : game.raiseCount === 1 ? (spot.sizing === 'squeeze' ? 'Squeeze' : '3-bet') : game.raiseCount === 2 ? '4-bet' : game.raiseCount === 3 ? '5-bet' : 'Raise';
       if (game.raiseCount === 0) multBase = null;
     } else {
@@ -1139,14 +1228,15 @@
       let d;
       if (spot.chart) {
         const isRaise = action === 'raise' || action === 'allin';
-        const result = EVAL.evaluatePreflop({ chart: spot.chart, hand, spot: spot.name, action, heroPos: hero.pos, villainPos: spot.villain, raiseTo: spot.raiseTo, sizeTo: isRaise ? target : undefined, callers: spot.callers });
+        const result = EVAL.evaluatePreflop({ chart: spot.chart, hand, spot: spot.name, action, heroPos: hero.pos, villainPos: spot.villain, raiseTo: spot.raiseTo, sizeTo: isRaise ? target : undefined, callers: spot.callers, band: spot.band });
         d = decisionRecord('mesa', hero.pos, spot, hand, result, isRaise ? target : null);
         if (feedbackMode === 'immediate') {
           box.hidden = false;
           box.className = 'feedback ' + verdictClass(result.score);
           $('action-prompt').textContent = 'Analizando la decisión…';
-          const why = await whyPreflopHtml({ cards: hero.cards, hand, spotName: spot.name, heroPos: hero.pos, villainPos: spot.villain, chart: spot.chart, result, due: Math.max(0, game.currentBet - hero.bet), pot: game.pot, callers: spot.callers });
-          const approx = game.mode === 'torneo' ? '<p class="source">Aproximación: tablas de cash a 100 bb (tienes ' + fmt(Math.round(hero.startStack)) + ' bb).</p>' : '';
+          const why = await whyPreflopHtml({ cards: hero.cards, hand, spotName: spot.name, heroPos: hero.pos, villainPos: spot.villain, chart: spot.chart, result, due: Math.max(0, game.currentBet - hero.bet), pot: game.pot, callers: spot.callers, stack: spot.eff, band: spot.band });
+          const approx = game.mode !== 'torneo' ? '' : spot.depth ? zoneLineHtml(hero.startStack, spot.eff)
+            : zoneLineHtml(hero.startStack) + '<p class="source">Aproximación: tablas de cash a 100 bb (tienes ' + fmt(Math.round(hero.startStack)) + ' bb).</p>';
           box.innerHTML = preflopFeedbackHtml({ hand, pos: hero.pos, villain: spot.villain, spot: spot.name, raiseTo: spot.raiseTo, sizeTo: target, result, callers: spot.callers }) + approx + why + exploit;
           $('range-panel').hidden = false;
           $('range-label').textContent = spot.name + ' · ' + hero.pos + (spot.villain ? ' vs ' + spot.villain : '');
@@ -1217,12 +1307,16 @@
     const hand = handKey(hero.cards);
     const spot = shortStackSpot(hero);
     const rs = !spot ? reshoveSpot(hero) : null;
+    // Te resuben all-in después de abrir (16-25 bb): tabla de call de la resubida
+    if (rs && rs.kind === 'callshove') return heroReshoveSpot(hero, rs, hand);
+    // 16-59 bb: tablas de torneo por profundidad, con la misma evaluación que la mesa
+    if (!spot && depthSpotOf(hero.pos)) return null;
     if (rs) return heroReshoveSpot(hero, rs, hand);
     if (!spot) {
       const behind = playersBehind(hero).map((x) => x.startStack);
       const eff = TOURNAMENT.effectiveStack(hero.startStack, behind);
       if (eff >= 60) return null;
-      return { unevaluated: 'Con ' + fmt(Math.round(eff)) + ' bb efectivos no hay tablas fiables (entre 16 y 59 bb la estrategia cambia mucho con la profundidad).' };
+      return { unevaluated: 'Con ' + fmt(Math.round(eff)) + ' bb efectivos este spot (limps, multibote o un all-in que no es el tuyo) no está en las tablas de torneo.' };
     }
     if (!pushfold) return { unevaluated: 'No se han podido cargar las tablas de push/fold.' };
     if (spot.kind === 'other') return { unevaluated: 'Con 15 bb o menos solo se evalúan dos spots: nadie ha entrado (all-in o fold) o te enfrentas a un único all-in (call o fold).' };
@@ -1262,7 +1356,7 @@
     let d;
     if (t.unevaluated) {
       d = { type: 'preflop', source: 'torneo', pos: hero.pos, spot: 'Torneo', hand, category: categoryOf(hand), action, score: null, note: (ACTION_LABEL[action] || action) + ' · sin evaluar' };
-      if (show) { box.hidden = false; box.className = 'feedback warn'; box.innerHTML = '<p><strong>Sin evaluar</strong></p><p>' + escapeHtml(t.unevaluated) + '</p>' + exploit; $('range-panel').hidden = true; }
+      if (show) { box.hidden = false; box.className = 'feedback warn'; box.innerHTML = zoneLineHtml(hero.startStack) + '<p><strong>Sin evaluar</strong></p><p>' + escapeHtml(t.unevaluated) + '</p>' + exploit; $('range-panel').hidden = true; }
     } else {
       // Contra un all-in, ir all-in con más fichas equivale a pagar
       const chosen = !pushLike(t) && action === 'allin' ? 'call' : action;
@@ -1279,7 +1373,7 @@
         if (show) {
           box.hidden = false;
           box.className = 'feedback ' + verdictClass(score);
-          box.innerHTML = pushfoldFeedbackHtml(t, hand, chosen, score) + '<p class="source why-loading">Calculando el porqué…</p>' + exploit;
+          box.innerHTML = zoneLineHtml(hero.startStack, t.eff) + pushfoldFeedbackHtml(t, hand, chosen, score) + '<p class="source why-loading">Calculando el porqué…</p>' + exploit;
           showPushfoldChart($('range-panel'), $('range-label'), $('range-grid'), t, hero.cards);
           $('action-prompt').textContent = 'Analizando la decisión…';
           const why = await pushfoldWhyHtml(t, hero.cards, game.pot, Math.max(0, game.currentBet - hero.bet));
@@ -2153,6 +2247,18 @@
     const hero = game && game.mode === 'torneo' && !game.finished ? game.players[0].stack + game.players[0].bet : tour.players[0].chips / level.bb;
     const chips = game && game.mode === 'torneo' && !game.finished ? Math.round(hero * level.bb) : tour.players[0].chips;
     $('tour-stack').innerHTML = fmt(Math.round(hero * 10) / 10) + ' bb<small>' + es(chips) + ' fichas</small>';
+    // Zona de stack: tus bb frente a la media de la mesa y tu puesto en fichas
+    const alive = TOURNAMENT.alive(tour);
+    const live = game && game.mode === 'torneo' && !game.finished;
+    const bbOf = (tp) => (live ? game.players[tp.id].startStack : tp.chips / level.bb);
+    const avg = alive.reduce((t, tp) => t + bbOf(tp), 0) / Math.max(1, alive.length);
+    const heroStart = live ? game.players[0].startStack : hero;
+    const rank = 1 + alive.filter((tp) => tp.id !== 0 && bbOf(tp) > heroStart + 1e-9).length;
+    const z = zoneOf(heroStart);
+    const el = $('tour-zone');
+    el.hidden = tour.players[0].chips <= 0 && !live;
+    el.className = 'tour-zone zone-' + z.key;
+    el.innerHTML = '<span class="zone-chip">' + z.name + '</span><span><strong>' + fmt(Math.round(heroStart * 10) / 10) + ' bb</strong> · media ' + fmt(Math.round(avg * 10) / 10) + ' bb · ' + rank + '.º de ' + alive.length + ' en fichas</span><span class="zone-tip">' + z.tip + '</span>';
   }
 
   // Pestaña Torneo: lobby, marcador, mesa o resultado final
