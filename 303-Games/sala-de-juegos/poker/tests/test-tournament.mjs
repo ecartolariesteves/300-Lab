@@ -72,4 +72,56 @@ assert.equal(e.players[1].place, 5);
 assert.equal(e.players[2].place, 4);
 assert.equal(T.prize(1), 65);
 assert.equal(T.prize(3), 0);
-console.log('✔ Torneo: niveles, posiciones de 6 a 2 jugadores, botón, stack efectivo, fichas conservadas y puestos');
+// 8. ICM (Malmuth-Harville)
+{
+  const close = (a, b, t = 1e-6) => Math.abs(a - b) < t;
+  const [a, b] = T.icm([3, 1], [65, 35]);
+  assert.ok(close(a, 57.5) && close(b, 42.5), 'heads-up 3:1 → 57,5 / 42,5');
+  const eq = T.icm([1, 1, 1, 1], [50, 30, 20]);
+  assert.ok(eq.every((x) => close(x, 25)), 'stacks iguales → mismo valor');
+  const v = T.icm([5000, 3000, 2000], [50, 30, 20]);
+  assert.ok(close(v.reduce((x, y) => x + y, 0), 100), 'se reparte todo el bote');
+  assert.ok(v[0] < 50 && v[2] > 20, 'el líder vale menos que sus fichas y el corto más (ICM)');
+  assert.equal(T.icm([2, 0, 1], [65, 35])[1], 0, 'un stack a 0 no cobra');
+}
+
+// 9. Torneo de 12: 2 mesas, otra mesa simulada, equilibrio, mesa final y puestos
+{
+  let seed = 7;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  const profiles = Array(11).fill('gto');
+  const s = T.create(profiles, 10, rnd, 'mtt12');
+  assert.equal(s.players.length, 6); assert.equal(s.field.length, 6); assert.equal(T.totalAlive(s), 12);
+  assert.equal(T.isFinalTable(s), false); assert.equal(T.paid(s), 3);
+  assert.deepEqual(T.FORMATS.mtt12.prizes, [50, 30, 20]);
+  const chips = () => T.alive(s).reduce((t, p) => t + p.chips, 0) + T.fieldAlive(s).reduce((t, p) => t + p.chips, 0);
+  const total = chips();
+  let final = false, hand = 1;
+  const places = [];
+  while (!s.finished && hand < 2000) {
+    const level = T.levelAt(hand, 10);
+    // Tu mesa: se simula también con el mismo modelo, moviendo fichas entre dos asientos vivos
+    const A = T.alive(s);
+    if (A.length >= 2) {
+      const [x, y] = [A[Math.floor(rnd() * A.length)], A[Math.floor(rnd() * A.length)]];
+      if (x !== y) { const amt = Math.min(x.chips, y.chips, Math.round(level.bb * (rnd() < 0.1 ? 1000 : 3))); x.chips -= amt; y.chips += amt; }
+      const start = Object.fromEntries(s.players.map((p) => [p.id, p.chips + 1]));
+      places.push(...T.eliminate(s, start).map((p) => p.place));
+    }
+    places.push(...T.simulateFieldHand(s, level, rnd).map((e) => e.place));
+    const ev = T.balance(s, rnd);
+    if (ev.some((e) => e.type === 'final')) { final = true; assert.equal(T.fieldAlive(s).length, 0); assert.ok(T.alive(s).length <= 6); }
+    if (final) assert.deepEqual(T.balance(s, rnd), [], 'en la mesa final ya no se cambia a nadie de mesa');
+    assert.ok(T.alive(s).length <= 6, 'nunca más de 6 en tu mesa');
+    if (!final && T.fieldAlive(s).length) assert.ok(Math.abs(T.alive(s).length - T.fieldAlive(s).length) <= 1, 'mesas equilibradas');
+    assert.equal(chips(), total, 'las fichas se conservan');
+    hand++;
+  }
+  assert.ok(s.finished && final, 'se llega a la mesa final y se termina');
+  const everyone = [...s.players.filter((p) => !p.empty), ...s.field, ...(s.busted || [])];
+  assert.equal(new Set(everyone.map((p) => p.uid)).size, 12, 'nadie desaparece de la clasificación');
+  assert.deepEqual([...places].sort((a, b) => a - b), [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], 'puestos del 12.º al 2.º sin repetir');
+  assert.equal(T.prize(1, 'mtt12'), 50); assert.equal(T.prize(4, 'mtt12'), 0); assert.equal(T.prize(2), 35);
+}
+
+console.log('✔ Torneo: niveles, posiciones de 6 a 2 jugadores, botón, stack efectivo, fichas conservadas y puestos; ICM; torneo de 12 con dos mesas, equilibrio y mesa final');

@@ -657,7 +657,7 @@
 
   const seatForPosition = (pos) => game.players.find((p) => p.pos === pos);
   const currentLive = () => game.players.filter((p) => !p.folded);
-  const playerName = (p) => (p.id === 0 ? 'Tú' : 'Rival ' + p.id);
+  const playerName = (p) => (p.id === 0 ? 'Tú' : p.name || 'Rival ' + p.id);
 
   function pay(p, amount) {
     const actual = Math.max(0, Math.min(p.stack, amount));
@@ -1040,7 +1040,7 @@
     const el = $('seat-' + p.id);
     el.className = 'seat seat-' + p.id + (p.folded ? ' folded' : '') + (p.out ? ' out' : '') + (active ? ' active' : '');
     if (p.out) {
-      el.innerHTML = '<strong>' + playerName(p) + '</strong><span>Eliminado · ' + p.place + '.º</span>';
+      el.innerHTML = p.empty ? '<span>Asiento libre</span>' : '<strong>' + playerName(p) + '</strong><span>Eliminado · ' + p.place + '.º</span>';
       return;
     }
     const isButton = p.pos === 'BTN' || (game.headsUp && p.pos === 'SB');
@@ -1051,7 +1051,7 @@
     const profile = p.id !== 0 && showRivalProfiles && p.profile ? '<span class="seat-profile">' + PROFILES.LABELS[p.profile] + '</span>' : '';
     const chart = game.finished && game.showdown && p.id !== 0 && !p.folded && p.chartLabel ? '<span class="seat-chart">' + p.chartLabel + '</span>' : '';
     const last = p.lastAction ? '<span class="seat-action">' + p.lastAction + '</span>' : '';
-    el.innerHTML = dealer + '<strong>' + (p.id === 0 ? 'TÚ' : 'Rival ' + p.id) + ' · ' + p.pos + '</strong>' + profile +
+    el.innerHTML = dealer + '<strong>' + (p.id === 0 ? 'TÚ' : playerName(p)) + ' · ' + p.pos + '</strong>' + profile +
       '<span>' + (p.allin ? 'All-in' : fmt(p.stack) + ' bb') + '</span>' +
       (p.bet > 0 && !game.finished ? '<span class="seat-bet">' + fmt(p.bet) + ' bb</span>' : '') + last + cards + chart;
   }
@@ -1237,7 +1237,9 @@
           const why = await whyPreflopHtml({ cards: hero.cards, hand, spotName: spot.name, heroPos: hero.pos, villainPos: spot.villain, chart: spot.chart, result, due: Math.max(0, game.currentBet - hero.bet), pot: game.pot, callers: spot.callers, stack: spot.eff, band: spot.band });
           const approx = game.mode !== 'torneo' ? '' : spot.depth ? zoneLineHtml(hero.startStack, spot.eff)
             : zoneLineHtml(hero.startStack) + '<p class="source">Aproximación: tablas de cash a 100 bb (tienes ' + fmt(Math.round(hero.startStack)) + ' bb).</p>';
-          box.innerHTML = preflopFeedbackHtml({ hand, pos: hero.pos, villain: spot.villain, spot: spot.name, raiseTo: spot.raiseTo, sizeTo: target, result, callers: spot.callers }) + approx + why + exploit;
+          const nearMoney = game.mode === 'torneo' && tour && TOURNAMENT.isFinalTable(tour) && TOURNAMENT.totalAlive(tour) <= TOURNAMENT.paid(tour) + 2;
+          const icmNote = nearMoney ? '<p class="source"><strong>Cerca de los premios:</strong> esta tabla es en fichas (sin ICM). Con ICM se juega algo más tight, sobre todo al pagar subidas y all-ins de stacks que te cubren.</p>' : '';
+          box.innerHTML = preflopFeedbackHtml({ hand, pos: hero.pos, villain: spot.villain, spot: spot.name, raiseTo: spot.raiseTo, sizeTo: target, result, callers: spot.callers }) + approx + icmNote + why + exploit;
           $('range-panel').hidden = false;
           $('range-label').textContent = spot.name + ' · ' + hero.pos + (spot.villain ? ' vs ' + spot.villain : '');
           renderRangeGrid($('range-grid'), spot.chart, hero.cards);
@@ -1367,6 +1369,22 @@
           ? 'con 16-25 bb esta referencia solo cubre resubir all-in o foldear; pagar la apertura o resubir sin ir all-in no se evalúa.'
           : 'con 15 bb o menos, la referencia es all-in o fold.';
         if (show) { box.hidden = false; box.className = 'feedback warn'; box.innerHTML = '<p><strong>Sin evaluar</strong> · ' + why + '</p><p>Según la tabla ' + t.table + ', con ' + hand + ' resubir all-in ' + (t.correct === 'allin' ? 'sería correcto' : 'no entra en la referencia') + '.</p>' + exploit; }
+      } else if (icmApplies(t)) {
+        // Todos los vivos están en tu mesa: la referencia es el ICM (valor en premios), no las fichas
+        $('action-prompt').textContent = 'Calculando el ICM…';
+        const r = await icmEvaluate(t);
+        const loss = Math.max(r.evAct, r.evFold) - (chosen === 'fold' ? r.evFold : r.evAct);
+        const score = loss <= 0.05 ? 100 : loss <= 0.25 ? 75 : loss <= 0.75 ? 40 : 0;
+        d = pushfoldRecord('torneo', t, hand, chosen, score);
+        d.icm = true; d.correct = r.best;
+        d.note = d.note.replace(/ → \d+\/100$/, '') + ' · ICM: ' + (r.best === 'fold' ? 'Fold' : r.act === 'allin' ? 'All-in' : 'Call') + ' → ' + score + '/100';
+        if (show) {
+          box.hidden = false;
+          box.className = 'feedback ' + verdictClass(score);
+          box.innerHTML = zoneLineHtml(hero.startStack, t.eff) + icmFeedbackHtml(t, r, hand, chosen, score) + exploit;
+          showPushfoldChart($('range-panel'), $('range-label'), $('range-grid'), t, hero.cards);
+          $('range-label').textContent += ' · tabla en fichas (sin ICM)';
+        }
       } else {
         const score = chosen === t.correct ? 100 : 0;
         d = pushfoldRecord('torneo', t, hand, chosen, score);
@@ -1376,7 +1394,9 @@
           box.innerHTML = zoneLineHtml(hero.startStack, t.eff) + pushfoldFeedbackHtml(t, hand, chosen, score) + '<p class="source why-loading">Calculando el porqué…</p>' + exploit;
           showPushfoldChart($('range-panel'), $('range-label'), $('range-grid'), t, hero.cards);
           $('action-prompt').textContent = 'Analizando la decisión…';
-          const why = await pushfoldWhyHtml(t, hero.cards, game.pot, Math.max(0, game.currentBet - hero.bet));
+          // Contra un all-in mayor que tu stack solo pagas lo que tienes, y el sobrante del rival no cuenta en el bote
+          const excess = Math.max(0, game.currentBet - (hero.bet + hero.stack));
+          const why = await pushfoldWhyHtml(t, hero.cards, game.pot - excess, Math.min(hero.stack, Math.max(0, game.currentBet - hero.bet)));
           const loading = box.querySelector('.why-loading');
           if (loading) loading.outerHTML = why;
         }
@@ -1384,6 +1404,98 @@
     }
     game.decisions.push(d);
     if (d.score != null && feedbackMode === 'immediate') saveDecision(d);
+  }
+
+  /* ---------- ICM: push/fold y pagar all-ins cuando todos están en tu mesa ---------- */
+
+  const icmApplies = (t) => !!tour && TOURNAMENT.isFinalTable(tour) && ['push', 'call', 'callshove'].includes(t.kind) && !!pushfold;
+  const pp = (v) => (Math.round(v * 10) / 10).toLocaleString('es-ES', { minimumFractionDigits: 1 }) + '\u00a0%';
+
+  /* Valor en premios (% del bote de premios, Malmuth-Harville) de foldear y de ir all-in / pagar.
+     Rivales: los rangos de las tablas en fichas (los mismos con los que juegan los bots); sin overcalls.
+     Si todos foldean ante tu all-in ganas lo que hay en el bote; si foldeas, el bote se lo lleva la BB
+     (o quien empujó). */
+  async function icmEvaluate(t) {
+    const hero = game.players[0];
+    const live = game.players.filter((p) => !p.out);
+    const S = live.map((p) => p.startStack), C = live.map((p) => p.contribution);
+    const prizes = TOURNAMENT.formatOf(tour).prizes;
+    const iH = live.indexOf(hero);
+    const pot = C.reduce((a, b) => a + b, 0);
+    const base = () => live.map((_, i) => S[i] - C[i]);
+    const val = (finals) => TOURNAMENT.icm(finals.map((x) => Math.max(0, x)), prizes)[iH];
+    // Tú contra un rival, todo dentro: commit = lo que pone cada uno; el resto del bote es dinero muerto
+    const showdown = (iV, commit) => {
+      const dead = pot - C[iH] - C[iV];
+      const win = base(), lose = base();
+      win[iH] = S[iH] + commit + dead; win[iV] = S[iV] - commit;
+      lose[iH] = S[iH] - commit; lose[iV] = S[iV] + commit + dead;
+      return [win, lose];
+    };
+    const clampStack = (x) => Math.max(4, Math.min(15, Math.round(x)));
+    const rangeOf = (list) => ENGINE.expandChart(PUSHFOLD.toChart(list, 'raise'), hero.cards);
+    const out = { prizes };
+    if (t.kind === 'push') {
+      const fold = base();
+      const iBB = live.findIndex((p) => p.pos === 'BB');
+      fold[iBB >= 0 ? iBB : 0] += pot;
+      out.evFold = val(fold);
+      const behind = playersBehind(hero);
+      let noCall = 1, ev = 0;
+      out.callers = [];
+      for (let k = 0; k < behind.length; k++) {
+        const v = behind[k], iV = live.indexOf(v);
+        const res = PUSHFOLD.callSpot(pushfold, { stackBb: clampStack(Math.min(S[iH], S[iV])), pusherBehind: behind.length, callerOffset: k + 1, hand: 'AA' });
+        const list = (res && res.list) || [];
+        const pc = PUSHFOLD.share(list);
+        const eq = list.length ? await equityAsync(hero.cards, rangeOf(list), [], 1500, 17 + k) : 0;
+        const [w, l] = showdown(iV, Math.min(S[iH], S[iV]));
+        ev += noCall * pc * (eq * val(w) + (1 - eq) * val(l));
+        out.callers.push({ pos: v.pos, share: pc, eq });
+        noCall *= 1 - pc;
+      }
+      const steal = base();
+      steal[iH] += pot;
+      ev += noCall * val(steal);
+      out.evAct = ev; out.act = 'allin'; out.foldAll = noCall;
+    } else {
+      const pusher = t.kind === 'call' ? t.pusherPlayer : seatForPosition(t.shover);
+      const iV = live.indexOf(pusher);
+      const list = t.kind === 'call' ? pushfold.push[t.pusher + '_' + t.stack] || [] : (reshove && reshove.reshove[t.shover + '_vs_' + t.pos + '_' + t.stack]) || [];
+      const eq = list.length ? await equityAsync(hero.cards, rangeOf(list), [], 2500, 29) : 0.5;
+      const fold = base();
+      fold[iV] += pot;
+      out.evFold = val(fold);
+      const commit = Math.min(S[iH], S[iV]);
+      const [w, l] = showdown(iV, commit);
+      out.evAct = eq * val(w) + (1 - eq) * val(l);
+      out.act = 'call'; out.eq = eq; out.pusherShare = PUSHFOLD.share(list);
+      // Equity que hace falta para pagar: en fichas y con ICM (la diferencia es la prima de riesgo)
+      const dead = pot - C[iH] - C[iV];
+      out.needChip = (commit - C[iH]) / (2 * commit + dead);
+      out.needIcm = (out.evFold - val(l)) / Math.max(1e-9, val(w) - val(l));
+    }
+    out.best = out.evAct > out.evFold ? out.act : 'fold';
+    out.heroNow = TOURNAMENT.icm(live.map((_, i) => S[i]), prizes)[iH];
+    return out;
+  }
+
+  function icmFeedbackHtml(t, r, hand, chosen, score) {
+    const label = (a) => (a === 'allin' ? 'All-in' : a === 'call' ? 'Call' : 'Fold');
+    const verdict = score === 100 ? '✓ Correcto' : score >= 75 ? 'Casi igual' : score >= 40 ? 'Impreciso' : '✗ Error';
+    let html = '<p><strong>' + verdict + ' · ' + score + '/100 · ICM</strong> · ' + hand + '</p>' +
+      '<p>Valor en premios (del bote de premios, ' + r.prizes.join('/') + ' %): <strong>' + label(r.act) + ' ' + pp(r.evAct) + '</strong> · <strong>Fold ' + pp(r.evFold) + '</strong>. ' +
+      'Mejor: ' + label(r.best) + ' (diferencia de ' + (Math.round(Math.abs(r.evAct - r.evFold) * 10) / 10).toLocaleString('es-ES') + ' puntos). Ahora tu stack vale el ' + pp(r.heroNow) + ' del bote de premios.</p>';
+    html += '<p>En fichas, sin ICM, la tabla ' + t.table + ' dice ' + label(t.correct) + (t.correct === r.best ? ': aquí el ICM no cambia la decisión.' : ': <strong>aquí el ICM cambia la decisión</strong>.') + '</p>';
+    if (r.act === 'call') {
+      html += '<p>Para pagar necesitas <strong>' + pct(r.needIcm) + '</strong> de equity con ICM, frente a ' + pct(r.needChip) + ' solo en fichas: una prima de riesgo de ' +
+        Math.round((r.needIcm - r.needChip) * 100) + ' puntos, porque perder te elimina o te deja muy corto y ganar no te da el mismo valor. Contra su rango (' + pct(r.pusherShare) + ' de las manos) tienes ' + pct(r.eq) + '.</p>';
+    } else {
+      const parts = r.callers.map((c) => c.pos + ' paga ' + pct(c.share) + ' (tu equity ' + pct(c.eq) + ')');
+      html += '<p>Todos foldean el ' + pct(r.foldAll) + ' de las veces. ' + escapeHtml(parts.join(' · ')) + '.</p>';
+    }
+    html += '<p class="source">ICM (Malmuth-Harville) con los stacks de la mesa. Rivales: rangos de las tablas en fichas (los mismos que usan los bots), sin overcalls; un rival real en la burbuja pagaría algo menos.</p>';
+    return html;
   }
 
   /* ---------- Push/fold: textos comunes a la mesa del torneo y al entrenamiento ---------- */
@@ -2002,7 +2114,7 @@
     }
     tableRows($('stats-pushfold'), pfRows, ['Spot', 'Nota', '']);
     tableRows($('stats-tournaments'), (stats.tournaments || []).slice(0, 10).map((t) =>
-      [t.date, t.place + '.º' + (t.prize ? ' · ' + t.prize + ' %' : ''), t.hands + ' manos', 'push/fold ' + (t.pushfold == null ? '—' : t.pushfold + '/100')]), ['Fecha', 'Puesto', 'Manos', 'Nota']);
+      [t.date, t.place + '.º de ' + (t.entrants || 6) + (t.prize ? ' · ' + t.prize + ' %' : ''), t.hands + ' manos', 'push/fold ' + (t.pushfold == null ? '—' : t.pushfold + '/100')]), ['Fecha', 'Puesto', 'Manos', 'Nota']);
 
     const leaks = computeLeaks();
     $('stats-leaks').innerHTML = leaks.length
@@ -2164,12 +2276,20 @@
   function loadTour() {
     try {
       const data = JSON.parse(safeGet(STORAGE_TOURNAMENT) || 'null');
-      if (data && Array.isArray(data.players) && data.players.length === 6) tour = data;
+      if (data && Array.isArray(data.players) && data.players.length === 6) {
+        tour = data;
+        tour.format = tour.format || 'sng6';
+        tour.field = tour.field || [];
+        tour.players.forEach((p) => { if (!p.name && !p.empty) p.name = p.id === 0 ? 'Tú' : 'Rival ' + p.id; });
+      }
     } catch (_) { tour = null; }
   }
 
   function newTournament() {
-    tour = TOURNAMENT.create(PROFILES.assign(rivalMode), Number($('tournament-level-speed').value) || 10);
+    const format = $('tournament-format').value === 'sng6' ? 'sng6' : 'mtt12';
+    // 12 jugadores: 11 rivales, con el reparto de perfiles repetido (2 GTO, Roca, Station y Maníaco por cada 5)
+    const profiles = format === 'mtt12' ? [...PROFILES.assign(rivalMode), ...PROFILES.assign(rivalMode), ...PROFILES.assign(rivalMode)].slice(0, 11) : PROFILES.assign(rivalMode);
+    tour = TOURNAMENT.create(profiles, Number($('tournament-level-speed').value) || 10, Math.random, format);
     tourGame = null;
     $('tour-result').hidden = true;
     saveTour();
@@ -2185,7 +2305,8 @@
     game.headsUp = TOURNAMENT.alive(tour).length === 2;
     game.players = tour.players.map((tp, id) => {
       const p = newPlayer(id, seats[id] || '', deal.hands[id], tp.alive ? tp.chips / level.bb : 0, tp.profile);
-      if (!tp.alive) { p.out = true; p.folded = true; p.place = tp.place; }
+      p.name = tp.name;
+      if (!tp.alive) { p.out = true; p.folded = true; p.place = tp.place; p.empty = !!tp.empty; }
       return p;
     });
     game.startChips = Object.fromEntries(tour.players.map((p) => [p.id, p.chips]));
@@ -2200,7 +2321,20 @@
     const finals = Object.fromEntries(game.players.map((p) => [p.id, p.out ? 0 : p.stack]));
     TOURNAMENT.settleChips(tour, finals, game.level.bb);
     const out = TOURNAMENT.eliminate(tour, game.startChips);
-    const names = out.map((p) => (p.id === 0 ? 'Tú' : 'Rival ' + p.id) + ' (' + p.place + '.º)');
+    const names = out.map((p) => (p.id === 0 ? 'Tú' : p.name || 'Rival ' + p.id) + ' (' + p.place + '.º)');
+    // Torneo de 12: una mano en la otra mesa, equilibrio de mesas y mesa final
+    const news = [];
+    if (tour.format === 'mtt12' && tour.players[0].alive && !tour.finished) {
+      for (const e of TOURNAMENT.simulateFieldHand(tour, game.level)) news.push('En la otra mesa cae ' + e.name + ' (' + e.place + '.º).');
+      for (const e of TOURNAMENT.balance(tour)) {
+        if (e.type === 'arrive') news.push(e.name + ' se sienta en tu mesa.');
+        if (e.type === 'leave') news.push(e.name + ' se cambia a la otra mesa para equilibrar.');
+        if (e.type === 'final') news.push('¡Mesa final! Quedan ' + TOURNAMENT.totalAlive(tour) + ' jugadores; cobran 3.');
+      }
+    }
+    const left = TOURNAMENT.totalAlive(tour), paidN = TOURNAMENT.paid(tour);
+    if (!tour.finished && (out.length || news.length) && left === paidN + 1) news.push('Burbuja: el próximo eliminado se queda sin premio.');
+    if (!tour.finished && (out.length || news.length) && left === paidN) news.push('¡En premios! Ya cobran todos los que quedan.');
     tour.decisions.push(...game.decisions.filter((d) => d.score != null).map((d) => ({ type: d.type, score: d.score })));
     tour.hand++;
     if (!tour.finished) TOURNAMENT.moveButton(tour);
@@ -2213,7 +2347,7 @@
     }
     const chips = hero.chips.toLocaleString('es-ES');
     $('hand-summary').textContent = $('table-status').textContent + ' Tus fichas: ' + chips + ' (' + (net >= 0 ? '+' : '') + fmt(net) + ' bb).' +
-      (names.length ? ' Eliminados: ' + names.join(', ') + '.' : '') + (tour.finished ? '' : ' Pulsa «Nueva mano» (o N) para seguir.');
+      (names.length ? ' Eliminados: ' + names.join(', ') + '.' : '') + (news.length ? ' ' + news.join(' ') : '') + (tour.finished ? '' : ' Pulsa «Nueva mano» (o N) para seguir.');
     saveTour();
     renderTournament();
   }
@@ -2229,7 +2363,7 @@
     const pf = tour.decisions.filter((d) => d.type === 'pushfold');
     const pre = tour.decisions.filter((d) => d.type === 'preflop');
     const mean = (list) => (list.length ? Math.round(list.reduce((a, d) => a + d.score, 0) / list.length) : null);
-    tour.summary = { place, hands: tour.hand - 1, pushfold: mean(pf), preflop: mean(pre), prize: TOURNAMENT.prize(place) };
+    tour.summary = { place, hands: tour.hand - 1, pushfold: mean(pf), preflop: mean(pre), prize: TOURNAMENT.prize(place, tour.format), format: tour.format, entrants: TOURNAMENT.FORMATS[tour.format].entrants };
     stats.tournaments = stats.tournaments || [];
     stats.tournaments.unshift({ date: new Date().toISOString().slice(0, 10), ...tour.summary });
     stats.tournaments = stats.tournaments.slice(0, 50);
@@ -2243,22 +2377,38 @@
     const es = (n) => n.toLocaleString('es-ES');
     $('tour-level').textContent = level.level;
     $('tour-blinds').innerHTML = es(level.sb) + '/' + es(level.bb) + (level.ante ? '<small>ante ' + es(level.ante) + '</small>' : '');
-    $('tour-players').textContent = TOURNAMENT.alive(tour).length;
+    $('tour-players').textContent = TOURNAMENT.totalAlive(tour) + (tour.format === 'mtt12' ? '/12' : '');
     const hero = game && game.mode === 'torneo' && !game.finished ? game.players[0].stack + game.players[0].bet : tour.players[0].chips / level.bb;
     const chips = game && game.mode === 'torneo' && !game.finished ? Math.round(hero * level.bb) : tour.players[0].chips;
     $('tour-stack').innerHTML = fmt(Math.round(hero * 10) / 10) + ' bb<small>' + es(chips) + ' fichas</small>';
     // Zona de stack: tus bb frente a la media de la mesa y tu puesto en fichas
-    const alive = TOURNAMENT.alive(tour);
     const live = game && game.mode === 'torneo' && !game.finished;
-    const bbOf = (tp) => (live ? game.players[tp.id].startStack : tp.chips / level.bb);
-    const avg = alive.reduce((t, tp) => t + bbOf(tp), 0) / Math.max(1, alive.length);
+    // Todos los vivos del torneo (tu mesa y la otra), en bb al empezar la mano
+    const everyone = [...TOURNAMENT.alive(tour).map((tp) => ({ hero: tp.id === 0, bb: live && game.players[tp.id] ? game.players[tp.id].startStack : tp.chips / level.bb })),
+      ...TOURNAMENT.fieldAlive(tour).map((fp) => ({ hero: false, bb: fp.chips / level.bb, field: true }))];
+    const alive = everyone;
+    const avg = everyone.reduce((t, x) => t + x.bb, 0) / Math.max(1, everyone.length);
     const heroStart = live ? game.players[0].startStack : hero;
-    const rank = 1 + alive.filter((tp) => tp.id !== 0 && bbOf(tp) > heroStart + 1e-9).length;
+    const rank = 1 + everyone.filter((x) => !x.hero && x.bb > heroStart + 1e-9).length;
     const z = zoneOf(heroStart);
     const el = $('tour-zone');
     el.hidden = tour.players[0].chips <= 0 && !live;
     el.className = 'tour-zone zone-' + z.key;
-    el.innerHTML = '<span class="zone-chip">' + z.name + '</span><span><strong>' + fmt(Math.round(heroStart * 10) / 10) + ' bb</strong> · media ' + fmt(Math.round(avg * 10) / 10) + ' bb · ' + rank + '.º de ' + alive.length + ' en fichas</span><span class="zone-tip">' + z.tip + '</span>';
+    el.innerHTML = '<span class="zone-chip">' + z.name + '</span><span><strong>' + fmt(Math.round(heroStart * 10) / 10) + ' bb</strong> · media ' + fmt(Math.round(avg * 10) / 10) + ' bb · ' + rank + '.º de ' + alive.length + ' en fichas</span><span class="zone-tip">' + z.tip + '</span>' +
+      '<span class="zone-tip zone-status">' + tournamentStatus(level) + '</span>';
+  }
+
+  // Situación del torneo: mesas, premios, burbuja e ICM
+  function tournamentStatus(level) {
+    const f = TOURNAMENT.formatOf(tour), left = TOURNAMENT.totalAlive(tour), paidN = f.prizes.length;
+    const prizes = 'cobran ' + paidN + ' (' + f.prizes.join('/') + ' %)';
+    const stage = left === paidN + 1 ? '<strong>Burbuja:</strong> el próximo eliminado no cobra. ' : left <= paidN ? '<strong>En premios.</strong> ' : '';
+    if (!TOURNAMENT.isFinalTable(tour)) {
+      const F = TOURNAMENT.fieldAlive(tour);
+      const fAvg = F.reduce((t, p) => t + p.chips, 0) / Math.max(1, F.length) / level.bb;
+      return 'Mesa 1 de 2 · en la otra quedan ' + F.length + ' (media ' + fmt(Math.round(fAvg * 10) / 10) + ' bb). Con 6 vivos se forma la mesa final; ' + prizes + '. Push/fold en fichas (chip EV).';
+    }
+    return stage + (tour.format === 'mtt12' ? 'Mesa final · ' : '') + prizes + '. <strong>ICM activo</strong> en push/fold y en pagar all-ins: cada ficha que pierdes vale más que la que ganas.';
   }
 
   // Pestaña Torneo: lobby, marcador, mesa o resultado final
@@ -2275,12 +2425,15 @@
       const s = tour.summary;
       res.hidden = false;
       res.innerHTML = '<h3>' + (s.place === 1 ? '¡Has ganado el torneo!' : 'Torneo terminado · ' + s.place + '.º puesto') + '</h3>' +
-        '<p>' + s.hands + ' manos · premio ' + (s.prize ? s.prize + ' % (simulado)' : 'fuera de premios') +
+        '<p>' + (s.entrants || 6) + ' jugadores · ' + s.hands + ' manos · premio ' + (s.prize ? s.prize + ' % (simulado)' : 'fuera de premios') +
         ' · nota push/fold ' + (s.pushfold == null ? '—' : s.pushfold + '/100') + ' · nota preflop ' + (s.preflop == null ? '—' : s.preflop + '/100') + '</p>';
     } else res.hidden = true;
-    $('tournament-players').innerHTML = tour ? tour.players.map((p) =>
-      '<p>' + (p.id === 0 ? '<strong>Tú</strong>' : 'Rival ' + p.id + (showRivalProfiles ? ' · ' + PROFILES.LABELS[p.profile] : '')) + ' · ' +
-      (p.alive ? p.chips.toLocaleString('es-ES') + ' fichas' : 'eliminado (' + p.place + '.º)') + '</p>').join('') : '';
+    const isHero = (p) => p.uid === 0 || (p.uid === undefined && p.id === 0);
+    const label = (p) => (isHero(p) ? '<strong>Tú</strong>' : (p.name || 'Rival ' + p.id) + (showRivalProfiles && p.profile ? ' · ' + PROFILES.LABELS[p.profile] : ''));
+    const rows = tour ? [...tour.players.filter((p) => !p.empty).map((p) => ({ p, where: '' })), ...(tour.field || []).map((p) => ({ p, where: ' · otra mesa' })), ...(tour.busted || []).map((p) => ({ p, where: '' }))] : [];
+    rows.sort((a, b) => (b.p.alive - a.p.alive) || (b.p.chips - a.p.chips) || ((a.p.place || 0) - (b.p.place || 0)));
+    $('tournament-players').innerHTML = rows.map(({ p, where }) => '<p>' + label(p) + ' · ' +
+      (p.alive ? p.chips.toLocaleString('es-ES') + ' fichas' + where : 'eliminado (' + p.place + '.º)') + '</p>').join('');
   }
 
   /* ---------- Pestañas Mesa y Torneo: comparten la mesa ---------- */
