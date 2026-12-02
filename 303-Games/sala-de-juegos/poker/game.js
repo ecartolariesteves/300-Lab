@@ -23,6 +23,7 @@
   let cashProfiles = null; // perfiles de los 5 bots de la Mesa; se sortean de nuevo al cambiar el tipo de rivales
   let pushfold = null; // tablas de push/fold (pushfold.json)
   let reshove = null; // tablas de resubida all-in con 16-25 bb (reshove.json)
+  let derived = null; // tablas derivadas (aproximadas): multibote, cold 4-bet, contra 4-bet y 5-bet (derived.json)
   let tour = null; // torneo en curso (ver tournament.js)
   let cashGame = null; // mano de la pestaña Mesa
   let tourGame = null; // mano de la pestaña Torneo
@@ -133,9 +134,15 @@
       if (custom) { validateRanges(custom); ranges = custom; rangeSource = 'Rangos propios · ' + (custom.name || 'sin nombre'); }
     } catch (_) { safeSet(STORAGE_RANGES, ''); }
     $('range-source').textContent = rangeSource;
+    try {
+      const response = await fetch('derived.json');
+      if (response.ok) derived = await response.json();
+    } catch (_) {
+      derived = null; // sin tablas derivadas, esos spots quedan sin evaluar
+    }
     // Tablas de referencia nuevas: las notas preflop guardadas se recalculan una vez con ellas
     if (ranges === referenceRanges && stats.rangesEdition !== referenceRanges.edition) {
-      const r = EVAL.rescoreDecisions(stats.decisions, referenceRanges.charts);
+      const r = EVAL.rescoreDecisions(stats.decisions, { ...(derived ? derived.charts : {}), ...referenceRanges.charts });
       stats.rangesEdition = referenceRanges.edition;
       saveStats();
       if (r.changed) $('range-message').textContent = 'Tablas de referencia actualizadas (edición ' + referenceRanges.edition + '): ' + r.changed + ' decisiones preflop guardadas se han recalculado con ellas.';
@@ -185,23 +192,49 @@
 
   /* ---------- Spots preflop de la mesa ---------- */
 
-  // Qué tabla corresponde al jugador que actúa ahora. Fuera de las tablas (limps, multibote, 5-bet…) → null
+  /* Qué tabla corresponde al jugador que actúa ahora.
+     - Tablas de referencia (ranges.json): apertura, contra apertura y contra 3-bet, sin calls previos.
+     - Tablas derivadas, aproximadas (derived.json): multibote (apertura + calls), cold 4-bet,
+       contra 4-bet y contra 5-bet.
+     Fuera de las tablas (limps, calls en botes con 3-bet…) → chart null */
+  const EARLY = ['UTG', 'HJ'];
   function spotOf(pos) {
     const none = { name: 'Sin evaluar · spot fuera de las tablas', chart: null, chartName: null };
-    if (game.calls > 0) return none;
-    if (game.raiseCount === 0) {
+    const r = game.raises, rc = game.raiseCount;
+    const callsAt = (k) => (game.raiseCalls && game.raiseCalls[k]) || 0;
+    const fromDerived = (spot) => ({ ...spot, chart: (derived && derived.charts[spot.chartName]) || null, derived: true });
+    if (game.limps > 0) return none;
+    if (rc === 0) {
       if (pos === 'BB') return none;
       return { name: 'Apertura', chartName: 'RFI_' + pos, chart: ranges.charts['RFI_' + pos], villain: null, raiseTo: 1, sizing: 'open' };
     }
-    if (game.raiseCount === 1) {
-      const opener = game.raises[0];
-      const name = 'VS_OPEN_' + pos + '_vs_' + opener.pos;
-      return { name: 'Contra apertura', chartName: name, chart: ranges.charts[name] || null, villain: opener.pos, raiseTo: opener.to, sizing: '3bet' };
+    if (rc === 1) {
+      const opener = r[0], n = callsAt(1);
+      if (n === 0) {
+        const name = 'VS_OPEN_' + pos + '_vs_' + opener.pos;
+        return { name: 'Contra apertura', chartName: name, chart: ranges.charts[name] || null, villain: opener.pos, raiseTo: opener.to, sizing: '3bet' };
+      }
+      return fromDerived({ name: 'Multibote', chartName: 'MW_' + pos + '_vs_' + opener.pos + '_' + Math.min(n, 2) + 'c', villain: opener.pos, raiseTo: opener.to, sizing: 'squeeze', callers: n });
     }
-    if (game.raiseCount === 2 && game.raises[0].pos === pos) {
-      const tb = game.raises[1];
-      const name = 'VS_3BET_' + pos + '_vs_' + tb.pos;
-      return { name: 'Contra 3-bet', chartName: name, chart: ranges.charts[name] || null, villain: tb.pos, raiseTo: tb.to, sizing: '4bet' };
+    // Con calls dentro de un bote con 3-bet o más, no hay tabla
+    for (let k = 1; k <= rc; k++) if (callsAt(k) > 0) return none;
+    if (rc === 2) {
+      if (r[0].pos === pos) {
+        const name = 'VS_3BET_' + pos + '_vs_' + r[1].pos;
+        return { name: 'Contra 3-bet', chartName: name, chart: ranges.charts[name] || null, villain: r[1].pos, raiseTo: r[1].to, sizing: '4bet' };
+      }
+      if (r[1].pos === pos) return none;
+      return fromDerived({ name: 'Cold 4-bet', chartName: 'COLD4_' + (EARLY.includes(r[0].pos) ? 'tight' : 'wide'), villain: r[1].pos, raiseTo: r[1].to, sizing: '4bet' });
+    }
+    // Contra 4-bet: hiciste 3-bet y te resuben. Más amplio si el 4-bet viene del que abrió tarde
+    if (rc === 3 && r[1].pos === pos) {
+      const tier = r[2].pos === r[0].pos && !EARLY.includes(r[0].pos) ? 'wide' : 'tight';
+      const ip = SIZING.inPosition(pos, r[2].pos) ? 'ip' : 'oop';
+      return fromDerived({ name: 'Contra 4-bet', chartName: 'VS_4BET_' + tier + '_' + ip, villain: r[2].pos, raiseTo: r[2].to, sizing: null });
+    }
+    // Contra 5-bet: hiciste 4-bet y el rival va all-in. Más amplio si la mano la abrió una posición tardía
+    if (rc === 4 && r[2].pos === pos) {
+      return fromDerived({ name: 'Contra 5-bet', chartName: 'VS_5BET_' + (EARLY.includes(r[0].pos) ? 'tight' : 'wide'), villain: r[3].pos, raiseTo: r[3].to, sizing: null });
     }
     return none;
   }
@@ -216,6 +249,7 @@
   /* ---------- Tabla 13×13 ---------- */
 
   function renderRangeGrid(container, chart, cards) {
+    if (container.id === 'range-grid') setRangeMode('chart');
     container.replaceChildren();
     const hero = cards ? handKey(cards) : null;
     for (let i = 0; i < 13; i++) for (let j = 0; j < 13; j++) {
@@ -240,7 +274,7 @@
 
   /* ---------- Textos del feedback preflop ---------- */
 
-  const ACTION_LABEL = { fold: 'Fold', call: 'Call', check: 'Check', limp: 'Limp', raise: 'Apertura', '3bet': '3-bet', '4bet': '4-bet' };
+  const ACTION_LABEL = { fold: 'Fold', call: 'Call', check: 'Check', limp: 'Limp', raise: 'Apertura', '3bet': '3-bet', '4bet': '4-bet', '5bet': '5-bet all-in' };
   const actionWord = (score) => (score >= 90 ? 'correcto' : score >= 50 ? 'aceptable (estrategia mixta)' : score > 0 ? 'impreciso' : 'error');
   const verdictClass = (score) => (score == null ? 'warn' : score >= 90 ? '' : score >= 50 ? 'warn' : 'error');
   const refText = (freq) => Object.entries(freq).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).map(([a, v]) => (ACTION_LABEL[a] || a) + ' ' + pct(v)).join(' · ') || 'Fold 100 %';
@@ -249,8 +283,8 @@
   /* Ejemplo:
      "BB contra BTN con A5s · 3-bet: correcto (referencia 3-bet 70 % · Fold 30 %)
       Tamaño: 7,5 bb (3×) es demasiado pequeño, la referencia es 10 bb (4×). Sin posición… → 60/100" */
-  function preflopFeedbackHtml({ hand, pos, villain, spot, raiseTo, sizeTo, result }) {
-    const who = pos + (villain ? ' contra ' + villain : '') + ' con ' + hand;
+  function preflopFeedbackHtml({ hand, pos, villain, spot, raiseTo, sizeTo, result, callers }) {
+    const who = pos + (villain ? ' contra ' + villain : '') + (callers ? ' + ' + callers + ' call' + (callers > 1 ? 's' : '') : '') + ' con ' + hand + (result.derived ? ' · ' + spot : '');
     if (result.action === 'limp') {
       return '<p><strong>' + who + ' · Limp: error → 0/100</strong></p><p>' + result.note + ' Referencia: ' + refText(result.freq) + '.</p>';
     }
@@ -264,7 +298,9 @@
       if (s.factor < 1) html += '<p class="source">Las tablas de referencia están calculadas para ' + (s.unit === 'x' ? fmt(s.mult) + '×' : 'aperturas de ' + fmt(s.ref) + ' bb') + '; con otro tamaño la acción se evalúa con la misma tabla.</p>';
     }
     html += '<p class="score-line">→ <strong>' + result.score + '/100</strong>' + (s ? ' (acción ' + result.actionScore + ' × tamaño ' + fmt(s.factor) + ')' : '') + '</p>';
-    html += '<p class="source">Referencia 6-max, 100 bb, calibrada con las frecuencias de BeyondGTO (NL500). Mano a mano es aproximada: no es la salida exacta de un solver.</p>';
+    html += result.derived
+      ? '<p class="source"><strong>Tabla derivada (aproximada).</strong> No hay referencia publicada fiable para este spot: se deriva de las tablas de referencia con reglas explicadas en «Cómo estudiar». Úsala como orientación.</p>'
+      : '<p class="source">Referencia 6-max, 100 bb, calibrada con las frecuencias de BeyondGTO (NL500). Mano a mano es aproximada: no es la salida exacta de un solver.</p>';
     return html;
   }
 
@@ -275,6 +311,13 @@
     let chart, action, villainSpot;
     if (spotName === 'Contra apertura') { chart = ranges.charts['RFI_' + villainPos]; action = 'raise'; villainSpot = 'Apertura'; }
     else if (spotName === 'Contra 3-bet') { chart = ranges.charts['VS_OPEN_' + villainPos + '_vs_' + heroPos]; action = '3bet'; villainSpot = 'Contra apertura'; }
+    else if (spotName === 'Multibote') { chart = ranges.charts['RFI_' + villainPos]; action = 'raise'; villainSpot = 'Apertura'; }
+    else if (spotName === 'Cold 4-bet') { chart = ranges.charts['VS_OPEN_' + villainPos + '_vs_' + game.raises[0].pos]; action = '3bet'; villainSpot = 'Contra apertura'; }
+    else if (spotName === 'Contra 4-bet') { chart = ranges.charts['VS_3BET_' + villainPos + '_vs_' + heroPos]; action = '4bet'; villainSpot = 'Contra 3-bet'; }
+    else if (spotName === 'Contra 5-bet' && derived) {
+      const tier = EARLY.includes(game.raises[0].pos) ? 'tight' : 'wide';
+      chart = derived.charts['VS_4BET_' + tier + '_' + (SIZING.inPosition(villainPos, heroPos) ? 'ip' : 'oop')]; action = '5bet'; villainSpot = 'Contra 4-bet';
+    }
     else return { equity: null, share: null };
     if (!chart) return { equity: null, share: null };
     const range = ENGINE.expandChart(actionRange(chart, action) || FULL_RANGE, cards);
@@ -282,9 +325,9 @@
     return { equity, share: COACH.rangeStats(chart, villainSpot)[action] };
   }
 
-  async function whyPreflopHtml({ cards, hand, spotName, heroPos, villainPos, chart, result, due, pot }) {
+  async function whyPreflopHtml({ cards, hand, spotName, heroPos, villainPos, chart, result, due, pot, callers }) {
     const re = await rangeEquity(cards, spotName, heroPos, villainPos);
-    const lines = COACH.whyPreflop({ spot: spotName, hand, heroPos, villainPos, chart, freq: result.freq, chosen: result.action, due, pot, equity: re.equity, villainRange: re.share });
+    const lines = COACH.whyPreflop({ spot: spotName, hand, heroPos, villainPos, chart, freq: result.freq, chosen: result.action, due, pot, equity: re.equity, villainRange: re.share, callers });
     return whyHtml(lines);
   }
   const whyHtml = (lines) => '<div class="why"><p><strong>Por qué</strong></p><ul>' + lines.map((l) => '<li>' + escapeHtml(l) + '</li>').join('') + '</ul></div>';
@@ -294,6 +337,107 @@
     let t = read.label;
     if (read.draws.length) t += ' · ' + read.draws.map((d) => d.name + ' (' + d.outs + ' outs)').join(' + ');
     return t;
+  }
+
+  /* ---------- Tabla de equity postflop ---------- */
+
+  // La tabla de la mesa tiene dos modos: tabla de referencia preflop o equity postflop
+  function setRangeMode(mode) {
+    const equity = mode === 'equity';
+    $('range-title').textContent = equity ? 'Equity en el ' + STREET[game.street].toLowerCase() + ' · 13×13' : 'Tabla de referencia · 13×13';
+    $('range-views').hidden = !equity;
+    $('range-legend').hidden = equity;
+    $('equity-legend').hidden = !equity;
+    $('villain-legend').hidden = true;
+    $('range-note').hidden = !equity;
+  }
+  const eqBucket = (v) => (v >= 0.8 ? 'eq5' : v >= 0.6 ? 'eq4' : v >= 0.45 ? 'eq3' : v >= 0.3 ? 'eq2' : v >= 0.15 ? 'eq1' : 'eq0');
+
+  // Peso de cada una de las 169 manos dentro de un rango de combinaciones (0-1, respecto a todas sus combinaciones)
+  function rangeShareByHand(combos) {
+    const out = {};
+    for (const c of combos) { const h = handKey(c.cards); out[h] = (out[h] || 0) + (c.weight || 1); }
+    for (const h of Object.keys(out)) out[h] /= h.length === 2 ? 6 : h[2] === 's' ? 4 : 12;
+    return out;
+  }
+
+  function drawGrid(container, cellClass, title, heroHand) {
+    container.replaceChildren();
+    for (let i = 0; i < 13; i++) for (let j = 0; j < 13; j++) {
+      const hand = EVAL.handAt(i, j);
+      const cell = document.createElement('span');
+      cell.className = 'range-cell ' + cellClass(hand);
+      if (hand === heroHand) cell.classList.add('hero-hand');
+      cell.textContent = hand;
+      cell.title = title(hand);
+      container.append(cell);
+    }
+  }
+
+  /* Tras una decisión postflop: equity de cada mano posible en este board contra el rango estimado del rival
+     (su rango preflop según su perfil, estrechado con sus acciones), y el propio rango estimado del rival. */
+  async function showEquityPanel(r, cards) {
+    const villain = r.villain;
+    if (!villain) return;
+    const combos = villainCombos(villain);
+    const board = game.board.slice(), handNo = game.handNo;
+    const heroHand = handKey(cards);
+    $('range-panel').hidden = false;
+    setRangeMode('equity');
+    $('range-label').textContent = 'contra ' + villain.pos + (villain.profile && showRivalProfiles ? ' (' + PROFILES.LABELS[villain.profile] + ')' : '');
+    $('range-grid').replaceChildren();
+    $('range-note').innerHTML = '<p class="source">Calculando la equity de cada mano…</p>';
+    // Lo que se muestra se fija ahora: mientras se calcula, la mano sigue y el rival puede actuar otra vez
+    const preflopCombos = ENGINE.expandChart(villain.rangeChart || FULL_RANGE, board).length;
+    const steps = (villain.postLog || []).map((x) => STREET[x.boardLen === 3 ? 'flop' : x.boardLen === 4 ? 'turn' : 'river'] + ': ' + ({ bet: 'apuesta', raise: 'sube', call: 'paga', check: 'pasa' }[x.kind]));
+    const token = (game.equityToken = (game.equityToken || 0) + 1);
+    const eq = await engineAsync('classEquities', [combos, board, 120, handNo * 13 + board.length]);
+    // Si mientras tanto ha empezado otra mano o has decidido en otra calle, este cálculo ya no se pinta
+    if (game.handNo !== handNo || game.equityToken !== token) return;
+    const share = rangeShareByHand(combos);
+    // Percentil: qué parte de las manos posibles (por combinaciones) tiene menos equity que la tuya
+    let below = 0, total = 0;
+    for (const [h, v] of Object.entries(eq)) {
+      const n = h.length === 2 ? 6 : h[2] === 's' ? 4 : 12;
+      total += n; if (v < r.equity) below += n;
+    }
+    const view = { eq, share, heroHand };
+    game.lastEquity = { view, note: '' };
+    const note = '<p><strong>Tu ' + escapeHtml(cardText(cards)) + ': ' + pct(r.equity) + ' de equity</strong> contra el rango estimado de ' + villain.pos +
+      '. En este board, tu mano está por encima del ' + pct(total ? below / total : 0) + ' de las manos posibles.</p>' +
+
+      '<p>Rango estimado: ' + combos.length + ' combinaciones de las ' + preflopCombos + ' con las que llegó al flop' +
+      (steps.length ? ' (después de: ' + escapeHtml(steps.join(' · ')) + ')' : '') + '. ' +
+      (villain.profile && showRivalProfiles ? escapeHtml(PROFILE_RANGE_NOTE[villain.profile] || '') : '') + '</p>' +
+      '<p class="source">Cada casilla es la media de todas las combinaciones de esa mano (los palos cuentan: con color posible, unas tienen proyecto y otras no), por eso la de tu mano puede no coincidir con tu combinación exacta. ' +
+      'Equity por Monte Carlo contra ese rango (no es un solver): el rango del rival es una estimación según su perfil y sus acciones. ' +
+      (r.multiway ? 'En un bote con varios rivales tu equity real es menor. ' : '') + 'Toca «Rango estimado del rival» para ver qué manos le quedan.</p>';
+    game.lastEquity.note = note;
+    renderEquityView('equity');
+  }
+
+  const PROFILE_RANGE_NOTE = {
+    gto: 'Perfil GTO aprox.: su rango se estrecha de forma equilibrada con cada acción.',
+    roca: 'Perfil Roca: cuando apuesta o sube casi siempre tiene una mano fuerte; cuando paga, la mitad superior de su rango.',
+    station: 'Perfil Station: paga con casi todo, así que pagar no te dice mucho de su mano; cuando apuesta sí suele tener algo.',
+    maniaco: 'Perfil Maníaco: apuesta y sube con mucho rango y bastantes faroles; sus apuestas no significan tanta fuerza.'
+  };
+
+  function renderEquityView(mode) {
+    const le = game && game.lastEquity;
+    if (!le) return;
+    const { eq, share, heroHand } = le.view;
+    document.querySelectorAll('#range-views .range-view').forEach((b) => { const on = b.dataset.view === mode; b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on)); });
+    $('equity-legend').hidden = mode !== 'equity';
+    $('villain-legend').hidden = mode !== 'villain';
+    if (mode === 'equity') {
+      drawGrid($('range-grid'), (h) => (eq[h] == null ? 'blocked' : eqBucket(eq[h])), (h) => h + (eq[h] == null ? ' · imposible con este board' : ' · equity ' + pct(eq[h])), heroHand);
+    } else {
+      drawGrid($('range-grid'), (h) => { const w = share[h] || 0; return w >= 0.6 ? 'vr3' : w >= 0.25 ? 'vr2' : w > 0 ? 'vr1' : ''; },
+        (h) => h + ' · ' + (share[h] ? pct(Math.min(1, share[h])) + ' de sus combinaciones siguen en el rango' : 'fuera de su rango'), heroHand);
+    }
+    $('range-note').hidden = false;
+    $('range-note').innerHTML = le.note;
   }
 
   /* ---------- Barra de acciones (mesa y entrenamiento) ---------- */
@@ -419,6 +563,7 @@
     const label = (to, base) => (base ? fmt(Math.round((to / base) * 10) / 10) + '× · ' : '') + fmt(to) + (base ? '' : ' bb');
     if (raiseCount === 0 && calls === 0) return SIZING.presets('open', pos, null, 1, stackPlusBet).map((to) => ({ label: label(to), to }));
     if (raiseCount === 0) return [3, 4, 5].map((to) => ({ label: fmt(to + calls - 1) + ' bb', to: to + calls - 1 })); // subir contra limpers
+    if (raiseCount === 1 && spot.sizing === 'squeeze') return SIZING.presets('squeeze', pos, spot.villain, currentBet, stackPlusBet, spot.callers).map((to) => ({ label: label(to, currentBet), to }));
     if (raiseCount === 1) return SIZING.presets('3bet', pos, spot.villain, currentBet, stackPlusBet).slice(1, 4).map((to) => ({ label: label(to, currentBet), to }));
     if (raiseCount === 2) return SIZING.presets('4bet', pos, spot.villain, currentBet, stackPlusBet).map((to) => ({ label: label(to, currentBet), to }));
     return [];
@@ -451,7 +596,12 @@
     if (action === 'check') { game.acted.add(p.id); p.lastAction = 'Check'; log(p, 'Check'); return true; }
     if (action === 'call' || action === 'limp') {
       pay(p, Math.max(0, game.currentBet - p.bet));
-      if (game.street === 'preflop') game.calls++;
+      if (game.street === 'preflop') {
+        game.calls++;
+        // Limps (nadie había subido) y calls a cada subida, para saber qué tabla aplica
+        if (game.raiseCount === 0) game.limps++;
+        else game.raiseCalls[game.raiseCount] = (game.raiseCalls[game.raiseCount] || 0) + 1;
+      }
       game.acted.add(p.id);
       p.lastAction = (action === 'limp' ? 'Limp' : 'Call') + (p.allin ? ' · all-in' : '');
       log(p, p.lastAction + ' ' + fmt(p.bet) + ' bb');
@@ -521,6 +671,7 @@
       if (game.mode === 'torneo' && game.level.level >= 4) return p.pos === 'SB' ? 2.5 : 2.2;
       return SIZING.reference('open', p.pos).ref;
     }
+    if (game.raiseCount === 1 && spot.sizing === 'squeeze') return SIZING.reference('squeeze', p.pos, spot.villain, game.currentBet, spot.callers).ref;
     if (game.raiseCount === 1) return SIZING.reference('3bet', p.pos, spot.villain, game.currentBet).ref;
     if (game.raiseCount === 2) return SIZING.reference('4bet', p.pos, spot.villain, game.currentBet).ref;
     return p.bet + p.stack;
@@ -656,8 +807,9 @@
     if (short) return short;
     const re = botReshove(p, hand);
     if (re) return re;
-    // Fuera de las tablas: botes con limp, multibote o 5-bet. Regla simple con manos premium.
-    if (game.calls > 0 || game.raiseCount >= 3 || (game.raiseCount === 2 && game.raises[0].pos !== p.pos)) {
+    const spot = spotOf(p.pos);
+    // Fuera de las tablas: botes con limp o calls en botes con 3-bet. Regla simple con manos premium.
+    if (!spot.chart && (game.calls > 0 || game.raiseCount >= 3 || (game.raiseCount === 2 && game.raises[0].pos !== p.pos))) {
       if (game.raiseCount === 0) {
         // Contra limpers: la BB pasa gratis; el resto sube (aísla) con su rango de apertura
         if (p.pos === 'BB') return premium ? { action: 'raise' } : { action: 'check' };
@@ -673,7 +825,6 @@
       if (game.raiseCount === 1 && game.calls > 0) return limpedPotDefense(p, hand, due);
       return { action: due > 0 ? 'fold' : 'check' };
     }
-    const spot = spotOf(p.pos);
     if (!spot.chart) return { action: due > 0 ? 'fold' : 'check' };
     // Los perfiles que no son GTO deciden con sus propias reglas; el GTO usa las frecuencias de la tabla
     const profile = p.profile || 'gto';
@@ -767,6 +918,19 @@
   }
 
   function botAction(p) {
+    const potBefore = game.pot, betBefore = game.currentBet;
+    botActionInner(p);
+    // Postflop: se apunta qué hizo y con qué tamaño, para estimar su rango (tabla de equity del héroe)
+    if (game.street !== 'preflop' && !p.folded) {
+      const raw = (p.lastAction || '').split(' ')[0].toLowerCase();
+      const kind = raw === 'all-in' ? (betBefore > EPS ? 'raise' : 'bet') : raw;
+      if (['bet', 'raise', 'call', 'check'].includes(kind)) {
+        const added = Math.max(0, p.bet - betBefore);
+        (p.postLog = p.postLog || []).push({ boardLen: game.board.length, kind, ratio: potBefore > 0 ? added / potBefore : 1 });
+      }
+    }
+  }
+  function botActionInner(p) {
     let decision = game.street === 'preflop' ? botPreflop(p) : botPostflop(p);
     let { action } = decision, target = null;
     if (action === 'raise' && game.street !== 'preflop') target = Math.max(game.currentBet * 3, game.currentBet + game.lastRaiseSize);
@@ -831,8 +995,8 @@
     if (game.street === 'preflop') {
       const spot = spotOf(hero.pos);
       presets = preflopPresets(hero.pos, spot, game.raiseCount, game.calls, game.currentBet, hero.bet + hero.stack);
-      if (spot.chart) refTo = SIZING.reference(spot.sizing, hero.pos, spot.villain, spot.raiseTo).ref;
-      raiseWord = game.raiseCount === 0 ? 'Raise' : game.raiseCount === 1 ? '3-bet' : game.raiseCount === 2 ? '4-bet' : 'Raise';
+      if (spot.chart && spot.sizing) refTo = SIZING.reference(spot.sizing, hero.pos, spot.villain, spot.raiseTo, spot.callers).ref;
+      raiseWord = game.raiseCount === 0 ? 'Raise' : game.raiseCount === 1 ? (spot.sizing === 'squeeze' ? 'Squeeze' : '3-bet') : game.raiseCount === 2 ? '4-bet' : game.raiseCount === 3 ? '5-bet' : 'Raise';
       if (game.raiseCount === 0) multBase = null;
     } else {
       presets = BETTING.postflopPresets({ pot: game.pot, currentBet: game.currentBet, heroBet: hero.bet, minTo: legal.minTo, maxTo: legal.maxTo })
@@ -848,32 +1012,60 @@
 
   /* ---------- Mesa: decisiones del héroe ---------- */
 
-  function equityAsync(hero, range, board, iterations, seed) {
+  // Ejecuta una función de engine.js en un Web Worker para que la página no se congele
+  function engineAsync(fn, args) {
     return new Promise((resolve) => {
-      if (typeof Worker === 'undefined' || typeof Blob === 'undefined') { resolve(ENGINE.equity(hero, range, board, iterations, seed)); return; }
+      const direct = () => resolve(ENGINE[fn](...args));
+      if (typeof Worker === 'undefined' || typeof Blob === 'undefined') { direct(); return; }
       let worker, url;
-      const fallback = () => { if (worker) worker.terminate(); if (url) URL.revokeObjectURL(url); resolve(ENGINE.equity(hero, range, board, iterations, seed)); };
+      const fallback = () => { if (worker) worker.terminate(); if (url) URL.revokeObjectURL(url); direct(); };
       try {
-        // El cálculo va en un Web Worker para que la página no se congele
         const engineUrl = new URL('engine.js', location.href).href;
-        const source = 'importScripts(' + JSON.stringify(engineUrl) + ');self.onmessage=(e)=>{const d=e.data;self.postMessage(PokerEngine.equity(d.hero,d.range,d.board,d.iterations,d.seed));};';
+        const source = 'importScripts(' + JSON.stringify(engineUrl) + ');self.onmessage=(e)=>{self.postMessage(PokerEngine[e.data.fn](...e.data.args));};';
         url = URL.createObjectURL(new Blob([source], { type: 'text/javascript' }));
         worker = new Worker(url);
         worker.onmessage = (event) => { worker.terminate(); URL.revokeObjectURL(url); resolve(event.data); };
         worker.onerror = fallback;
-        worker.postMessage({ hero, range, board, iterations, seed });
+        worker.postMessage({ fn, args });
       } catch (_) { fallback(); }
     });
   }
+  const equityAsync = (hero, range, board, iterations, seed) => engineAsync('equity', [hero, range, board, iterations, seed]);
 
-  // Postflop: equity contra el rango del rival que más ha mostrado, y comparación con las pot odds
+  /* Rango estimado de un rival postflop: su rango preflop (la tabla con la que jugó, según su perfil)
+     estrechado con cada acción que ha hecho después del flop, según su perfil.
+     Se calcula al pedirlo, repasando sus acciones calle a calle. */
+  function villainCombos(p) {
+    const log = p.postLog || [];
+    const key = log.length + ':' + game.board.length;
+    if (p.rangeCache && p.rangeCache.key === key) return p.rangeCache.combos;
+    let combos = ENGINE.expandChart(p.rangeChart || FULL_RANGE, game.board);
+    if (!combos.length) combos = ENGINE.expandChart(FULL_RANGE, game.board);
+    const random = ENGINE.rng(game.handNo * 97 + p.id);
+    for (const step of log) {
+      const board = game.runout.slice(0, step.boardLen);
+      const strength = combos.map((c) => strengthVsRandom(c.cards, board, 16, random));
+      combos = PROFILES.narrowRange(combos, strength, step.kind, step.ratio, p.profile || 'gto');
+    }
+    const dead = new Set(game.board);
+    combos = combos.filter((c) => !dead.has(c.cards[0]) && !dead.has(c.cards[1]));
+    p.rangeCache = { key, combos };
+    return combos;
+  }
+  // Rival de referencia para el héroe: el que ha apostado o subido en esta calle; si no, el último agresor; si no, el primero
+  function mainVillain() {
+    const opponents = game.players.filter((p) => p.id !== 0 && !p.folded);
+    return opponents.find((p) => game.currentBet > EPS && Math.abs(p.bet - game.currentBet) < EPS) ||
+      opponents.find((p) => p.pos === game.prevAggressor) || opponents[0] || null;
+  }
+
   async function evaluatePostflop(action, target) {
     const hero = game.players[0];
     const opponents = game.players.filter((p) => p.id !== 0 && !p.folded);
-    const rangePlayer = opponents.find((p) => p.rangeChart) || opponents[0];
-    const dead = [...hero.cards, ...game.board];
-    let villainRange = ENGINE.expandChart((rangePlayer && rangePlayer.rangeChart) || FULL_RANGE, dead);
-    if (!villainRange.length) villainRange = ENGINE.expandChart(FULL_RANGE, dead);
+    const rangePlayer = mainVillain();
+    const mine = new Set(hero.cards);
+    let villainRange = rangePlayer ? villainCombos(rangePlayer).filter((c) => !mine.has(c.cards[0]) && !mine.has(c.cards[1])) : [];
+    if (!villainRange.length) villainRange = ENGINE.expandChart(FULL_RANGE, [...hero.cards, ...game.board]);
     const equity = await equityAsync(hero.cards, villainRange, game.board, 4000, game.handNo * 101 + game.board.length);
     const due = Math.max(0, game.currentBet - hero.bet);
     const out = { equity, due, villain: rangePlayer, multiway: opponents.length > 1 };
@@ -947,15 +1139,15 @@
       let d;
       if (spot.chart) {
         const isRaise = action === 'raise' || action === 'allin';
-        const result = EVAL.evaluatePreflop({ chart: spot.chart, hand, spot: spot.name, action, heroPos: hero.pos, villainPos: spot.villain, raiseTo: spot.raiseTo, sizeTo: isRaise ? target : undefined });
+        const result = EVAL.evaluatePreflop({ chart: spot.chart, hand, spot: spot.name, action, heroPos: hero.pos, villainPos: spot.villain, raiseTo: spot.raiseTo, sizeTo: isRaise ? target : undefined, callers: spot.callers });
         d = decisionRecord('mesa', hero.pos, spot, hand, result, isRaise ? target : null);
         if (feedbackMode === 'immediate') {
           box.hidden = false;
           box.className = 'feedback ' + verdictClass(result.score);
           $('action-prompt').textContent = 'Analizando la decisión…';
-          const why = await whyPreflopHtml({ cards: hero.cards, hand, spotName: spot.name, heroPos: hero.pos, villainPos: spot.villain, chart: spot.chart, result, due: Math.max(0, game.currentBet - hero.bet), pot: game.pot });
+          const why = await whyPreflopHtml({ cards: hero.cards, hand, spotName: spot.name, heroPos: hero.pos, villainPos: spot.villain, chart: spot.chart, result, due: Math.max(0, game.currentBet - hero.bet), pot: game.pot, callers: spot.callers });
           const approx = game.mode === 'torneo' ? '<p class="source">Aproximación: tablas de cash a 100 bb (tienes ' + fmt(Math.round(hero.startStack)) + ' bb).</p>' : '';
-          box.innerHTML = preflopFeedbackHtml({ hand, pos: hero.pos, villain: spot.villain, spot: spot.name, raiseTo: spot.raiseTo, sizeTo: target, result }) + approx + why + exploit;
+          box.innerHTML = preflopFeedbackHtml({ hand, pos: hero.pos, villain: spot.villain, spot: spot.name, raiseTo: spot.raiseTo, sizeTo: target, result, callers: spot.callers }) + approx + why + exploit;
           $('range-panel').hidden = false;
           $('range-label').textContent = spot.name + ' · ' + hero.pos + (spot.villain ? ' vs ' + spot.villain : '');
           renderRangeGrid($('range-grid'), spot.chart, hero.cards);
@@ -966,7 +1158,7 @@
         d.note = (ACTION_LABEL[result.action] || action) + (d.sizeTo ? ' a ' + fmt(d.sizeTo) + ' bb' : '') + ' → ' + result.score + '/100';
       } else {
         d = { type: 'preflop', source: 'mesa', pos: hero.pos, spot: spot.name, hand, category: categoryOf(hand), action, score: null, verdict: spot.name, note: (ACTION_LABEL[action] || action) + ' · sin evaluar' };
-        if (feedbackMode === 'immediate') { box.hidden = false; box.className = 'feedback warn'; box.innerHTML = '<p><strong>Sin evaluar</strong></p><p>Esta situación (limps, multibote o 5-bet) no está en las tablas de referencia.</p>'; $('range-panel').hidden = true; }
+        if (feedbackMode === 'immediate') { box.hidden = false; box.className = 'feedback warn'; box.innerHTML = '<p><strong>Sin evaluar</strong></p><p>Esta situación (botes con limp, o calls dentro de un bote con 3-bet o más) no está en las tablas.</p>'; $('range-panel').hidden = true; }
       }
       game.decisions.push(d);
       if (feedbackMode === 'immediate' && d.score != null) saveDecision(d);
@@ -977,6 +1169,8 @@
       const opponents = game.players.filter((p) => p.id !== 0 && !p.folded).length;
       const read = COACH.readHand(hero.cards, game.board, { facingBet: game.currentBet > hero.bet, opponents });
       if (feedbackMode === 'immediate') { box.hidden = false; box.className = 'feedback ' + (r.scored ? verdictClass(r.score) : ''); box.innerHTML = postflopFeedbackHtml(r, action, read) + exploit; }
+      // Tabla de equity por mano contra el rango estimado del rival (no bloquea la mano)
+      if (feedbackMode === 'immediate') showEquityPanel(r, hero.cards);
       const label = action === 'allin' ? 'All-in' : ACTION_LABEL[action] || (action === 'bet' ? 'Bet' : 'Raise');
       const d = { type: 'postflop', source: 'mesa', pos: hero.pos, spot: game.street, hand, category: categoryOf(hand), action, score: r.scored ? r.score : null,
         note: STREET[game.street] + ': ' + label + (target ? ' a ' + fmt(target) + ' bb' : '') + ' · equity ' + pct(r.equity) + (r.scored ? ' · pot odds ' + pct(r.potOdds) + ' → ' + r.score + '/100' : r.breakeven != null ? ' · el farol necesita ' + pct(r.breakeven) + ' de fold' : '') };
@@ -1178,7 +1372,7 @@
   // Registro de una decisión preflop evaluada (mesa o entrenamiento)
   function decisionRecord(source, pos, spot, hand, result, sizeTo) {
     return {
-      type: 'preflop', source, pos, rival: spot.villain || null, spot: spot.name, hand, category: categoryOf(hand),
+      type: 'preflop', source, pos, rival: spot.villain || null, spot: spot.name, chart: spot.chartName || null, derived: !!spot.derived, hand, category: categoryOf(hand),
       action: result.action, score: result.score, actionScore: result.actionScore, verdict: result.verdict,
       sizingSpot: result.sizing ? spot.sizing : null, sizingScore: result.sizing ? Math.round(result.sizing.factor * 100) : null,
       sizeTo: result.sizing ? sizeTo : null
@@ -1191,7 +1385,7 @@
   function baseGame(extra) {
     return {
       lastResult: 0, finished: false, showdown: false, busy: false, headsUp: false,
-      street: 'preflop', pot: 0, currentBet: 1, lastRaiseSize: 1, raiseCount: 0, calls: 0, raises: [], acted: new Set(),
+      street: 'preflop', pot: 0, currentBet: 1, lastRaiseSize: 1, raiseCount: 0, calls: 0, limps: 0, raiseCalls: [], raises: [], acted: new Set(),
       board: [], runout: [], players: [], decisions: [], log: [], heroRange: null, spr: null, lastPreflop: null,
       ...extra
     };
@@ -1386,15 +1580,17 @@
   const TRAINING_TYPES = {
     rfi: { spot: 'Apertura', sizing: 'open', heroes: ['UTG', 'HJ', 'CO', 'BTN', 'SB'] },
     '3bet': { spot: 'Contra apertura', sizing: '3bet', heroes: ['HJ', 'CO', 'BTN', 'SB', 'BB'] },
-    def: { spot: 'Contra 3-bet', sizing: '4bet', heroes: ['UTG', 'HJ', 'CO', 'BTN', 'SB'] }
+    def: { spot: 'Contra 3-bet', sizing: '4bet', heroes: ['UTG', 'HJ', 'CO', 'BTN', 'SB'] },
+    mw: { spot: 'Multibote', sizing: 'squeeze', heroes: ['CO', 'BTN', 'SB', 'BB'], derived: true }
   };
-  const SPOT_TO_TYPE = { 'Apertura': 'rfi', 'Contra apertura': '3bet', 'Contra 3-bet': 'def' };
+  const SPOT_TO_TYPE = { 'Apertura': 'rfi', 'Contra apertura': '3bet', 'Contra 3-bet': 'def', 'Multibote': 'mw' };
 
   // Rivales posibles: en "3-bet" el que abre antes que tú; en "defensa" el que te resube después
   function validRivals(type, hero) {
     const i = POS.indexOf(hero);
     if (type === '3bet') return POS.slice(0, i);
     if (type === 'def') return POS.slice(i + 1);
+    if (type === 'mw') return POS.slice(0, Math.max(0, i - 1)); // tiene que caber al menos un call entre medias
     return [];
   }
 
@@ -1462,6 +1658,7 @@
       if (!TRAINING_TYPES[type].heroes.includes(hero)) hero = 'random';
     }
     const t = TRAINING_TYPES[type];
+    if (t.derived && !derived) { message.textContent = 'No se han podido cargar las tablas derivadas (derived.json).'; return; }
     if (hero === 'random' || !t.heroes.includes(hero)) {
       const options = rival !== 'random' ? t.heroes.filter((h) => validRivals(type, h).includes(rival)) : t.heroes;
       hero = random(options.length ? options : t.heroes);
@@ -1472,7 +1669,7 @@
 
     // Situación: apuestas de cada uno antes de que hables
     const bets = { SB: 0.5, BB: 1 };
-    let chartName, raiseTo = 1, currentBet = 1, lastRaiseSize = 1, raiseCount = 0, story, villain = rival, openTo;
+    let chartName, raiseTo = 1, currentBet = 1, lastRaiseSize = 1, raiseCount = 0, story, villain = rival, openTo, callers = 0;
     if (type === 'rfi') {
       chartName = 'RFI_' + hero;
       story = 'Nadie ha entrado. Estás en ' + hero + '.';
@@ -1482,6 +1679,17 @@
       bets[rival] = openTo;
       raiseTo = currentBet = openTo; lastRaiseSize = openTo - 1; raiseCount = 1;
       story = rival + ' abre a ' + fmt(openTo) + ' bb y los demás foldean. Estás en ' + hero + '.';
+    } else if (type === 'mw') {
+      // Abre el rival y pagan 1 o 2 jugadores de los que hay entre él y tú
+      const between = POS.slice(POS.indexOf(rival) + 1, POS.indexOf(hero));
+      callers = between.length > 1 && Math.random() < 0.35 ? 2 : 1;
+      const callerSeats = [...between].sort(() => Math.random() - 0.5).slice(0, callers).sort((a, b) => POS.indexOf(a) - POS.indexOf(b));
+      chartName = 'MW_' + hero + '_vs_' + rival + '_' + callers + 'c';
+      openTo = SIZING.reference('open', rival).ref;
+      bets[rival] = openTo;
+      for (const c of callerSeats) bets[c] = openTo;
+      raiseTo = currentBet = openTo; lastRaiseSize = openTo - 1; raiseCount = 1;
+      story = rival + ' abre a ' + fmt(openTo) + ' bb, ' + callerSeats.join(' y ') + ' paga' + (callers > 1 ? 'n' : '') + ' y los demás foldean. Estás en ' + hero + '.';
     } else {
       chartName = 'VS_3BET_' + hero + '_vs_' + rival;
       openTo = SIZING.reference('open', hero).ref;
@@ -1490,7 +1698,7 @@
       raiseTo = currentBet = threeBet; lastRaiseSize = threeBet - openTo; raiseCount = 2;
       story = 'Abres desde ' + hero + ' a ' + fmt(openTo) + ' bb y ' + rival + ' te hace 3-bet a ' + fmt(threeBet) + ' bb.';
     }
-    const chart = ranges.charts[chartName];
+    const chart = (t.derived ? derived.charts : ranges.charts)[chartName];
     const spotName = t.spot;
 
     // Reparto: solo manos dudosas (o de la categoría de la fuga) si se ha pedido
@@ -1506,16 +1714,16 @@
     const heroBet = bets[hero] || 0;
     const pot = Object.values(bets).reduce((a, b) => a + b, 0);
     const label = spotName + ' · ' + hero + (villain ? ' vs ' + villain : '') + (category ? ' · repaso de fuga: ' + category : '') + (doubtful ? ' · mano dudosa' : '');
-    training = { type, hero, villain, chart, chartName, spotName, sizing: t.sizing, raiseTo, cards, hand, label, done: false, pot, due: currentBet - heroBet };
+    training = { type, hero, villain, chart, chartName, spotName, sizing: t.sizing, raiseTo, cards, hand, label, done: false, pot, due: currentBet - heroBet, callers, derived: !!t.derived };
 
     message.innerHTML = '<strong>' + escapeHtml(label) + '</strong><br>' + escapeHtml(story) + ' Bote: ' + fmt(pot) + ' bb.';
     $('training-cards').replaceChildren(...cards.map(makeCard));
     const player = { bet: heroBet, stack: 100 - heroBet };
-    const spot = { villain };
+    const spot = { villain, sizing: t.sizing, callers };
     const presets = preflopPresets(hero, spot, raiseCount, 0, currentBet, 100);
     bars.entrenamiento = renderBetBar({
       el: $('training-actions'), player, currentBet, lastRaiseSize, street: 'preflop', raiseCount, canRaise: true, pot, presets,
-      refTo: SIZING.reference(t.sizing, hero, villain, raiseTo).ref, raiseWord: raiseCount === 0 ? 'Raise' : raiseCount === 1 ? '3-bet' : '4-bet',
+      refTo: SIZING.reference(t.sizing, hero, villain, raiseTo, callers).ref, raiseWord: raiseCount === 0 ? 'Raise' : raiseCount === 1 ? (type === 'mw' ? 'Squeeze' : '3-bet') : '4-bet',
       multBase: raiseCount ? currentBet : null,
       onAction: (action, to) => answerTraining(action, to)
     });
@@ -1529,12 +1737,12 @@
     training.done = true;
     const tr = training;
     const isRaise = action === 'raise' || action === 'allin';
-    const result = EVAL.evaluatePreflop({ chart: tr.chart, hand: tr.hand, spot: tr.spotName, action, heroPos: tr.hero, villainPos: tr.villain, raiseTo: tr.raiseTo, sizeTo: isRaise ? to : undefined });
+    const result = EVAL.evaluatePreflop({ chart: tr.chart, hand: tr.hand, spot: tr.spotName, action, heroPos: tr.hero, villainPos: tr.villain, raiseTo: tr.raiseTo, sizeTo: isRaise ? to : undefined, callers: tr.callers });
     const box = $('training-feedback');
     box.hidden = false;
     box.className = 'feedback ' + verdictClass(result.score);
-    box.innerHTML = preflopFeedbackHtml({ hand: tr.hand, pos: tr.hero, villain: tr.villain, spot: tr.spotName, raiseTo: tr.raiseTo, sizeTo: to, result }) + '<p class="source why-loading">Calculando el porqué…</p>';
-    whyPreflopHtml({ cards: tr.cards, hand: tr.hand, spotName: tr.spotName, heroPos: tr.hero, villainPos: tr.villain, chart: tr.chart, result, due: tr.due, pot: tr.pot }).then((html) => {
+    box.innerHTML = preflopFeedbackHtml({ hand: tr.hand, pos: tr.hero, villain: tr.villain, spot: tr.spotName, raiseTo: tr.raiseTo, sizeTo: to, result, callers: tr.callers }) + '<p class="source why-loading">Calculando el porqué…</p>';
+    whyPreflopHtml({ cards: tr.cards, hand: tr.hand, spotName: tr.spotName, heroPos: tr.hero, villainPos: tr.villain, chart: tr.chart, result, due: tr.due, pot: tr.pot, callers: tr.callers }).then((html) => {
       if (training !== tr) return; // ya se ha repartido otro spot
       const loading = box.querySelector('.why-loading');
       if (loading) loading.outerHTML = html;
@@ -1551,7 +1759,7 @@
     streak.last.push(result.score);
     if (streak.last.length > 20) streak.last.shift();
     renderStreak();
-    saveDecision(decisionRecord('entrenamiento', tr.hero, { name: tr.spotName, villain: tr.villain, sizing: tr.sizing }, tr.hand, result, isRaise ? to : null));
+    saveDecision(decisionRecord('entrenamiento', tr.hero, { name: tr.spotName, villain: tr.villain, sizing: tr.sizing, chartName: tr.chartName, derived: tr.derived }, tr.hand, result, isRaise ? to : null));
   }
 
   /* ---------- Entrenamiento de push/fold ----------
@@ -2012,6 +2220,7 @@
     $('deal-training').addEventListener('click', startTraining);
     $('next-training').addEventListener('click', startTraining);
     $('training-spot').addEventListener('change', refreshTrainingFilters);
+    document.querySelectorAll('#range-views .range-view').forEach((b) => b.addEventListener('click', () => renderEquityView(b.dataset.view)));
     $('training-position').addEventListener('change', refreshTrainingFilters);
     $('import-ranges').addEventListener('click', importRanges);
     $('restore-ranges').addEventListener('click', restoreRanges);

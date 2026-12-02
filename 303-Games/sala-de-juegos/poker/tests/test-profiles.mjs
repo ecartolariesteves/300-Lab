@@ -114,4 +114,14 @@ assert.match(P.exploitLine('roca', true), /foldea manos medias/);
 assert.equal(P.exploitLine('gto', true), '');
 assert.deepEqual(P.reshoveStacks('roca', 24), { shove: 25, call: 25 });
 assert.deepEqual(P.reshoveStacks('maniaco', 17), { shove: 16, call: 17 });
-console.log('✔ Perfiles: reparto mixto, GTO equilibrado (tamaño único, semifaroles, c-bet), rango del héroe estrechado, faroles, push/fold y resubida');
+// Estrechar el rango de un rival según su perfil: 100 combinaciones con fuerza 99..0
+{
+  const combos = Array.from({ length: 100 }, (_, i) => ({ cards: ['x' + i, 'y' + i], weight: 1 }));
+  const strength = combos.map((_, i) => 1 - i / 100);
+  const n = (profile, action) => P.narrowRange(combos, strength, action, 0.66, profile).length;
+  assert.ok(n('roca', 'bet') < n('gto', 'bet') && n('gto', 'bet') < n('maniaco', 'bet'), 'la Roca apuesta con menos manos y el Maníaco con más');
+  assert.equal(n('roca', 'bet'), 25, 'la Roca solo apuesta con el 25 % superior, sin faroles');
+  assert.ok(n('station', 'call') >= 90 && n('roca', 'call') === 50, 'el Station paga casi con todo; la Roca con la mitad superior');
+  assert.equal(n('station', 'check'), 100, 'pasar no elimina manos (solo rebaja el peso de las más fuertes)');
+}
+console.log('✔ Perfiles: reparto mixto, GTO equilibrado (tamaño único, semifaroles, c-bet), rango del héroe estrechado, faroles, push/fold, resubida y rango de cada perfil postflop');

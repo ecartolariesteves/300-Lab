@@ -58,13 +58,15 @@
         return random() < 0.5 ? 'limp' : 'raise';
       }
       if (hand === 'AA' || hand === 'KK') return 'raise';
-      if (spot === 'Contra apertura') return inRfiBtn ? 'call' : 'fold';
+      if (spot === 'Contra apertura' || spot === 'Multibote') return inRfiBtn ? 'call' : 'fold';
+      // Ante 3-bets en frío, 4-bets y all-ins hasta el Station se aprieta: paga solo lo que la tabla juega
+      if (spot === 'Cold 4-bet' || spot === 'Contra 4-bet' || spot === 'Contra 5-bet') return continues ? 'call' : 'fold';
       return continues || inRfiBtn ? 'call' : 'fold';
     }
     if (profile === 'maniaco') {
       // Abre como desde el botón en cualquier posición y convierte calls en 3-bets
       if (spot === 'Apertura') return inRfiBtn ? 'raise' : 'fold';
-      if (spot === 'Contra apertura') {
+      if (spot === 'Contra apertura' || spot === 'Multibote') {
         if (freq['3bet'] > 0) return 'raise';
         if (freq.call > 0) return random() < 0.6 ? 'raise' : 'call';
         return 'fold';
@@ -129,8 +131,9 @@
      - Pagar: se quita el 30 % más débil, que habría foldeado.
      - Pasar: se rebaja el peso del 15 % más fuerte (con lo mejor se suele apostar).
      Devuelve el rango nuevo. Nunca lo deja vacío. */
-  function narrowRange(combos, strength, action, ratio = 0.5) {
+  function narrowRange(combos, strength, action, ratio = 0.5, profile = 'gto') {
     if (!combos.length) return combos;
+    if (profile !== 'gto') return narrowByProfile(combos, strength, action, ratio, profile);
     const order = combos.map((c, i) => i).sort((a, b) => strength[b] - strength[a]);
     const rank = new Array(combos.length);
     order.forEach((i, k) => { rank[i] = k / combos.length; }); // 0 = la más fuerte
@@ -140,6 +143,33 @@
       let factor = 1;
       if (action === 'bet' || action === 'raise' || action === 'allin') factor = q < keepTop ? 1 : q > 0.88 ? 0.5 : 0;
       else if (action === 'call') factor = q >= 0.7 ? 0 : 1;
+      else if (action === 'check') factor = q < 0.15 ? 0.5 : 1;
+      return { ...c, weight: c.weight * factor };
+    }).filter((c) => c.weight > 0);
+    return out.length ? out : combos;
+  }
+
+  /* Lo mismo para un rival con perfil: lo que revela cada acción depende de cómo juega.
+     - Roca: apuesta y sube solo con lo mejor (25 % superior, sin faroles); paga con la mitad superior.
+     - Station: paga con casi todo (solo quita el 10 % más débil); cuando apuesta, tiene algo (60 % superior).
+     - Maníaco: apuesta y sube con mucho (80 % superior y bastantes faroles); paga con el 85 % superior.
+     Pasar se trata como en el GTO. */
+  function narrowByProfile(combos, strength, action, ratio, profile) {
+    const order = combos.map((c, i) => i).sort((a, b) => strength[b] - strength[a]);
+    const rank = new Array(combos.length);
+    order.forEach((i, k) => { rank[i] = k / combos.length; });
+    const aggressive = action === 'bet' || action === 'raise' || action === 'allin';
+    const P = {
+      roca: { top: 0.25, bluff: 0, call: 0.5 },
+      station: { top: 0.6, bluff: 0.2, call: 0.9 },
+      maniaco: { top: 0.8, bluff: 0.7, call: 0.85 }
+    }[profile];
+    if (!P) return narrowRange(combos, strength, action, ratio);
+    const out = combos.map((c, i) => {
+      const q = rank[i];
+      let factor = 1;
+      if (aggressive) factor = q < P.top ? 1 : q > 0.88 ? P.bluff : 0;
+      else if (action === 'call') factor = q < P.call ? 1 : 0;
       else if (action === 'check') factor = q < 0.15 ? 0.5 : 1;
       return { ...c, weight: c.weight * factor };
     }).filter((c) => c.weight > 0);

@@ -9,7 +9,10 @@
   root.PokerCoach = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this, function (EVAL, SIZING) {
   const ORDER = ['UTG', 'HJ', 'CO', 'BTN', 'SB', 'BB'];
-  const NAME = { fold: 'fold', call: 'call', raise: 'abrir', '3bet': '3-bet', '4bet': '4-bet' };
+  const NAME = { fold: 'fold', call: 'call', raise: 'abrir', '3bet': '3-bet', '4bet': '4-bet', '5bet': '5-bet all-in' };
+  // Nombre de la subida y de la siguiente en cada spot
+  const RAISE = { 'Contra 3-bet': ['4-bet', '5-bet'], 'Cold 4-bet': ['4-bet', '5-bet'], 'Contra 4-bet': ['5-bet all-in', 'call del all-in'], 'Multibote': ['squeeze', '4-bet'] };
+  const VILLAIN_RANGE = { 'Contra apertura': 'apertura', 'Multibote': 'apertura', 'Contra 3-bet': '3-bet', 'Cold 4-bet': '3-bet', 'Contra 4-bet': '4-bet', 'Contra 5-bet': 'all-in' };
   const pct = (v) => Math.round(v * 100) + '\u00a0%';
   const fmt = (v) => (Math.round(v * 100) / 100).toLocaleString('es-ES', { maximumFractionDigits: 2 });
 
@@ -109,33 +112,40 @@
     } else {
       // Precio y equity
       if (due > 0) lines.push('Pagar cuesta ' + fmt(due) + ' bb para un bote final de ' + fmt(pot + due) + ' bb: necesitas al menos ' + pct(need) + ' de equity para que el call no pierda dinero.');
-      if (equity != null) lines.push('Contra el rango de ' + (spot === 'Contra 3-bet' ? '3-bet' : 'apertura') + ' de ' + villainPos + (villainRange != null ? ' (' + pct(villainRange) + ' de las manos)' : '') + ', tu ' + hand + ' tiene ' + pct(equity) + ' de equity.');
+      if (spot === 'Multibote') lines.push('Ya ha' + (ctx.callers > 1 ? 'n pagado ' + ctx.callers + ' jugadores' : ' pagado un jugador') + ': el bote es mayor, pero tu mano tiene que superar a más rivales. Los que pagan suelen tener rangos limitados (sin las mejores manos), y por eso el squeeze funciona: se hace más grande (una apertura más por cada call) y con manos que van por delante. Para pagar sirven las manos que ganan botes grandes con varios jugadores (parejas para ligar trío, suited); las offsuit que pueden estar dominadas pierden valor.');
+      if (spot === 'Cold 4-bet') lines.push('Hay apertura y 3-bet antes que tú: los dos rangos son fuertes. El cold 4-bet es casi solo valor (QQ+, AK) con algún farol de As suited, que bloquea AA y AK. Pagar en frío es raro: te quedas entre dos jugadores con rangos fuertes y puede volver a subir el que abrió.');
+      if (spot === 'Contra 4-bet') lines.push('A 100 bb, después de un 4-bet el siguiente paso (5-bet) es all-in. Pagar deja un bote enorme con poco stack detrás: solo se paga con manos que juegan bien ese bote (QQ-JJ, AK, AQs en posición).');
+      if (spot === 'Contra 5-bet') lines.push('El rival va all-in. Ya no hay más decisiones: pagas si tu equity contra su rango de all-in supera el precio. Con 4-bet de unas 22 bb, pagas unas 78 bb para un bote de unas 200: hace falta en torno a un 39\u00a0%.');
+      if (equity != null) lines.push('Contra el rango de ' + (VILLAIN_RANGE[spot] || 'apertura') + ' de ' + villainPos + (villainRange != null ? ' (' + pct(villainRange) + ' de las manos)' : '') + ', tu ' + hand + ' tiene ' + pct(equity) + ' de equity.');
       // Posición
       if (heroPos === 'BB' && spot === 'Contra apertura') lines.push('Desde la BB ya tienes 1 bb puesta y cierras la acción: pagas barato, por eso se defienden muchas manos aunque juegues sin posición.');
       else if (ip) lines.push('Tendrás posición contra ' + villainPos + ': hablas el último en el flop, turn y river, y así realizas más equity de la que dice el número.');
       else lines.push('Jugarás sin posición contra ' + villainPos + ': hablas primero en cada calle y realizas menos equity. Por eso sin posición se paga poco y se prefiere 3-bet o fold.');
       // Motivo de la acción de referencia
-      const raiseName = spot === 'Contra 3-bet' ? '4-bet' : '3-bet';
+      const [raiseName, nextName] = RAISE[spot] || ['3-bet', '4-bet'];
       if (ref === 'fold') {
         if (equity != null && equity + 0.02 < need) lines.push('Fold: tu equity (' + pct(equity) + ') no llega al ' + pct(need) + ' que exige el precio.');
         else {
           // La equity bruta supera el precio, pero no se realiza entera
           const parts = ['Fold' + (equity != null ? ': tu equity bruta (' + pct(equity) + ') supera el precio, pero ese número supone que ves las 5 cartas sin más apuestas, y no es así' : '') + '.'];
           parts.push(foldReason(hand));
-          if (behind.length && spot === 'Contra apertura') parts.push('Además quedan por hablar ' + behind.join(' y ') + ', que pueden hacer squeeze (3-bet): si pasa, foldeas y pierdes lo que pagaste.');
-          if (spot === 'Contra 3-bet') parts.push('Lo que ya pusiste al abrir no cuenta: ese dinero ya está en el bote.');
+          if (behind.length && (spot === 'Contra apertura' || spot === 'Multibote')) parts.push('Además quedan por hablar ' + behind.join(' y ') + ', que pueden hacer squeeze (3-bet): si pasa, foldeas y pierdes lo que pagaste.');
+          if (spot === 'Contra 3-bet' || spot === 'Contra 4-bet' || spot === 'Contra 5-bet') parts.push('Lo que ya pusiste antes no cuenta: ese dinero ya está en el bote.');
           parts.push('Por eso la referencia juega estas manos solo a veces o con 3-bet las mejores, y foldea el resto.');
           lines.push(parts.join(' '));
         }
       } else if (ref === 'call') {
         const price = equity == null ? 'tienes precio' : equity >= need ? 'tienes precio (' + pct(equity) + ' frente al ' + pct(need) + ' necesario)'
           : 'tu equity bruta (' + pct(equity) + ') queda algo por debajo del precio (' + pct(need) + '), pero se paga por lo que ganas después cuando ligas (pot odds implícitas)';
-        lines.push('Call: ' + price + (ip ? ' y juegas con posición' : '') + '. ' + categoryReason(hand) + '. Hacer ' + raiseName + ' convertiría la mano en un farol: foldearían las peores y solo te pagarían las mejores.');
+        if (spot === 'Contra 5-bet') lines.push('Call: ' + price + '. Contra un all-in no hay más calles de apuestas: la equity se realiza entera.');
+        else lines.push('Call: ' + price + (ip ? ' y juegas con posición' : '') + '. ' + categoryReason(hand) + '. Hacer ' + raiseName + ' convertiría la mano en un farol: foldearían las peores y solo te pagarían las mejores.');
       } else {
         const value = (equity != null && equity >= 0.55) || ['AA', 'KK', 'QQ', 'AKs', 'AKo'].includes(hand);
         lines.push(value
           ? raiseName + ' por valor: vas por delante del rango de ' + villainPos + (equity != null ? ' (' + pct(equity) + ')' : '') + ', así que subes para que te paguen manos peores y el bote crezca cuando eres favorito.'
-          : raiseName + ' como farol: ' + blockerText(hand) + '. Ganas el bote cuando foldean y, si te pagan, la mano tiene juego. Ante un ' + (spot === 'Contra 3-bet' ? '5-bet' : '4-bet') + ' se foldea sin problema.');
+          : spot === 'Contra 4-bet'
+            ? '5-bet all-in como farol: ' + blockerText(hand) + '. Ganas el bote cuando foldean y, si te pagan, aún tienes algo de equity (un As suited contra QQ-KK gana alrededor de un 30\u00a0%).'
+            : raiseName + ' como farol: ' + blockerText(hand) + '. Ganas el bote cuando foldean y, si te pagan, la mano tiene juego. Ante un ' + nextName + ' se foldea sin problema.');
       }
     }
     if (second[0] && second[1] >= 0.2) lines.push('Es una mano mixta: la referencia hace ' + NAME[ref] + ' el ' + pct(refFreq) + ' y ' + NAME[second[0]] + ' el ' + pct(second[1]) + '. Las dos opciones valen casi lo mismo.');

@@ -7,8 +7,15 @@
   root.PokerEvaluation = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this, function (PokerSizing) {
   const RANKS = 'AKQJT98765432';
-  const SPOT_ACTIONS = { 'Apertura': ['raise'], 'Contra apertura': ['call', '3bet'], 'Contra 3-bet': ['call', '4bet'] };
-  const SIZING_SPOT = { 'Apertura': 'open', 'Contra apertura': '3bet', 'Contra 3-bet': '4bet' };
+  const SPOT_ACTIONS = {
+    'Apertura': ['raise'], 'Contra apertura': ['call', '3bet'], 'Contra 3-bet': ['call', '4bet'],
+    // Spots con tablas derivadas (aproximadas, derived.json)
+    'Multibote': ['call', '3bet'], 'Cold 4-bet': ['call', '4bet'], 'Contra 4-bet': ['call', '5bet'], 'Contra 5-bet': ['call']
+  };
+  const SIZING_SPOT = { 'Apertura': 'open', 'Contra apertura': '3bet', 'Contra 3-bet': '4bet', 'Multibote': 'squeeze', 'Cold 4-bet': '4bet' };
+  const DERIVED_SPOTS = ['Multibote', 'Cold 4-bet', 'Contra 4-bet', 'Contra 5-bet'];
+  // Nombre de la subida en cada spot
+  const RAISE_NAME = { 'Contra apertura': '3bet', 'Contra 3-bet': '4bet', 'Multibote': '3bet', 'Cold 4-bet': '4bet', 'Contra 4-bet': '5bet', 'Contra 5-bet': 'call' };
 
   // Frecuencias de la tabla para una mano, con el fold como resto hasta 1
   function frequencies(chart, hand, spot) {
@@ -23,7 +30,7 @@
      una subida es 'raise' en la apertura, '3bet' contra una apertura y '4bet' contra un 3-bet.
      En la v1 este paso faltaba y todos los 3-bets puntuaban 0. */
   function chartAction(action, spot) {
-    if (action === 'raise' || action === 'bet' || action === 'allin') return spot === 'Contra apertura' ? '3bet' : spot === 'Contra 3-bet' ? '4bet' : 'raise';
+    if (action === 'raise' || action === 'bet' || action === 'allin') return RAISE_NAME[spot] || 'raise';
     return action;
   }
 
@@ -37,9 +44,10 @@
   const verdictOf = (score) => (score >= 90 ? 'Correcta' : score >= 50 ? 'Aceptable (estrategia mixta)' : score > 0 ? 'Imprecisa' : 'Error');
 
   /* Evalúa una decisión preflop dentro de las tablas.
-     ctx: { chart, hand, spot, action, heroPos, villainPos, raiseTo (apuesta a la que te enfrentas), sizeTo (tu subida) } */
+     ctx: { chart, hand, spot, action, heroPos, villainPos, raiseTo (apuesta a la que te enfrentas), sizeTo (tu subida),
+            callers (jugadores que pagaron la apertura, para el squeeze) } */
   function evaluatePreflop(ctx) {
-    const { chart, hand, spot, heroPos, villainPos, raiseTo, sizeTo } = ctx;
+    const { chart, hand, spot, heroPos, villainPos, raiseTo, sizeTo, callers = 0 } = ctx;
     const freq = frequencies(chart, hand, spot);
     // Limp: pagar 1 bb sin que nadie haya subido. La referencia juega raise o fold.
     if (ctx.action === 'limp') {
@@ -50,11 +58,11 @@
     const a = actionScore(action, freq);
     let sizing = null, score = a.score;
     const isRaise = action === 'raise' || action === '3bet' || action === '4bet';
-    if (isRaise && Number.isFinite(sizeTo)) {
-      sizing = PokerSizing.sizingFactor(SIZING_SPOT[spot], heroPos, villainPos, raiseTo, sizeTo);
+    if (isRaise && Number.isFinite(sizeTo) && SIZING_SPOT[spot]) {
+      sizing = PokerSizing.sizingFactor(SIZING_SPOT[spot], heroPos, villainPos, raiseTo, sizeTo, callers);
       score = PokerSizing.combinedScore(a.score, sizing.factor);
     }
-    return { evaluated: true, freq, action, actionScore: a.score, score, verdict: verdictOf(score), actionVerdict: a.verdict, sizing };
+    return { evaluated: true, freq, action, actionScore: a.score, score, verdict: verdictOf(score), actionVerdict: a.verdict, sizing, derived: DERIVED_SPOTS.includes(spot) };
   }
 
   /* ¿Es una mano "dudosa"? Son las que más enseñan:
@@ -91,6 +99,7 @@
      Conserva la nota de tamaño que ya tenía (sizingScore) y solo cambia la parte de la acción.
      Devuelve { changed, skipped }: skipped = decisiones sin tabla (p. ej. guardadas sin rival). */
   function chartNameOf(d) {
+    if (d.chart) return d.chart;
     if (d.spot === 'Apertura') return 'RFI_' + d.pos;
     if (!d.rival) return null;
     if (d.spot === 'Contra apertura') return 'VS_OPEN_' + d.pos + '_vs_' + d.rival;
@@ -114,5 +123,5 @@
     return { changed, skipped };
   }
 
-  return { RANKS, SPOT_ACTIONS, frequencies, chartAction, actionScore, verdictOf, evaluatePreflop, isDoubtful, handAt, bluffBreakeven, spr, potOdds, chartNameOf, rescoreDecisions };
+  return { RANKS, SPOT_ACTIONS, DERIVED_SPOTS, frequencies, chartAction, actionScore, verdictOf, evaluatePreflop, isDoubtful, handAt, bluffBreakeven, spr, potOdds, chartNameOf, rescoreDecisions };
 });
